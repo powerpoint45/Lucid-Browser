@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.9.3" type="configured_issues">
+    <config id="ExtraTranslation" severity="error"/>
+    <config id="MissingTranslation" severity="ignore"/>
+    <config id="StringFormatCount" severity="error"/>
+    <config id="UnusedQuantity" severity="error"/>
+
+</incidents>

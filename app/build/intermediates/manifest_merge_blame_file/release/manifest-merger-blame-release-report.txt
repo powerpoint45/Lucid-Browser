@@ -1,0 +1,310 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.powerpoint45.lucidbrowserpro"
+4    android:versionCode="69"
+5    android:versionName="6.99" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="19"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+11-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:7:5-78
+11-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:7:22-76
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:8:5-66
+12-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:8:22-64
+13    <uses-permission android:name="com.android.browser.permission.READ_HISTORY_BOOKMARKS" />
+13-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:9:5-93
+13-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:9:22-90
+14
+15    <permission
+15-->[androidx.core:core:1.9.0] /home/michael/.gradle/caches/transforms-3/80ecb3125b3fdd8b05d35979627b84fb/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+16        android:name="com.powerpoint45.lucidbrowserpro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+16-->[androidx.core:core:1.9.0] /home/michael/.gradle/caches/transforms-3/80ecb3125b3fdd8b05d35979627b84fb/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+17        android:protectionLevel="signature" />
+17-->[androidx.core:core:1.9.0] /home/michael/.gradle/caches/transforms-3/80ecb3125b3fdd8b05d35979627b84fb/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+18
+19    <uses-permission android:name="com.powerpoint45.lucidbrowserpro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+19-->[androidx.core:core:1.9.0] /home/michael/.gradle/caches/transforms-3/80ecb3125b3fdd8b05d35979627b84fb/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+19-->[androidx.core:core:1.9.0] /home/michael/.gradle/caches/transforms-3/80ecb3125b3fdd8b05d35979627b84fb/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+20
+21    <application
+21-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:12:5-116:19
+22        android:name="androidx.multidex.MultiDexApplication"
+23        android:allowBackup="true"
+23-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:13:9-35
+24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+24-->[androidx.core:core:1.9.0] /home/michael/.gradle/caches/transforms-3/80ecb3125b3fdd8b05d35979627b84fb/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+25        android:extractNativeLibs="true"
+26        android:hardwareAccelerated="true"
+26-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:14:9-43
+27        android:icon="@drawable/ic_launcher"
+27-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:15:9-45
+28        android:label="@string/label"
+28-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:16:9-38
+29        android:usesCleartextTraffic="true" >
+29-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:17:9-44
+30        <activity
+30-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:20:9-52:20
+31            android:name="com.powerpoint45.lucidbrowser.MainActivity"
+31-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:23:13-70
+32            android:configChanges="orientation|keyboardHidden|screenSize"
+32-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:24:13-74
+33            android:exported="true"
+33-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:28:13-36
+34            android:label="@string/label"
+34-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:21:13-42
+35            android:launchMode="singleTask"
+35-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:25:13-44
+36            android:stateNotNeeded="true"
+36-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:26:13-42
+37            android:theme="@style/AppTheme" >
+37-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:27:13-44
+38            <intent-filter>
+38-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:30:13-34:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:31:17-69
+39-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:31:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:33:17-77
+41-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:33:27-74
+42            </intent-filter>
+43            <intent-filter>
+43-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:36:13-43:29
+44                <action android:name="android.intent.action.WEB_SEARCH" />
+44-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:37:17-75
+44-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:37:25-72
+45
+46                <category android:name="android.intent.category.DEFAULT" />
+46-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:17-76
+46-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:27-73
+47                <category android:name="android.intent.category.BROWSABLE" />
+47-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:39:17-78
+47-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:39:27-75
+48
+49                <data android:scheme="*" />
+49-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:17-44
+49-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:23-41
+50                <data android:scheme="http" />
+50-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:17-44
+50-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:23-41
+51                <data android:scheme="https" />
+51-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:17-44
+51-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:23-41
+52            </intent-filter>
+53            <intent-filter>
+53-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:45:13-51:29
+54                <action android:name="android.intent.action.VIEW" />
+54-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:46:17-69
+54-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:46:25-66
+55
+56                <category android:name="android.intent.category.DEFAULT" />
+56-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:17-76
+56-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:27-73
+57                <category android:name="android.intent.category.BROWSABLE" />
+57-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:39:17-78
+57-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:39:27-75
+58
+59                <data android:scheme="http" />
+59-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:17-44
+59-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:23-41
+60                <data android:scheme="https" />
+60-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:17-44
+60-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:40:23-41
+61            </intent-filter>
+62        </activity>
+63        <activity
+63-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:56:9-66:20
+64            android:name="com.powerpoint45.lucidbrowser.BookmarksActivity"
+64-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:58:13-75
+65            android:configChanges="orientation|keyboardHidden|screenSize"
+65-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:59:13-74
+66            android:exported="false"
+66-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:61:13-37
+67            android:label="@string/bookmarks"
+67-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:57:13-46
+68            android:theme="@style/BookmarksThemeDark" >
+68-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:60:13-54
+69            <intent-filter>
+69-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:62:13-65:29
+70                <action android:name="com.powerpoint45.lucidbrowser.BookmarksActivity" />
+70-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:63:17-90
+70-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:63:25-87
+71
+72                <category android:name="android.intent.category.DEFAULT" />
+72-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:17-76
+72-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:27-73
+73            </intent-filter>
+74        </activity>
+75        <activity
+75-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:68:9-78:20
+76            android:name="com.powerpoint45.lucidbrowser.HistoryActivity"
+76-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:70:13-73
+77            android:configChanges="orientation|keyboardHidden|screenSize"
+77-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:71:13-74
+78            android:exported="false"
+78-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:73:13-37
+79            android:label="@string/history"
+79-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:69:13-44
+80            android:theme="@style/BookmarksThemeDark" >
+80-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:72:13-54
+81            <intent-filter>
+81-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:62:13-65:29
+82                <action android:name="com.powerpoint45.lucidbrowser.BookmarksActivity" />
+82-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:63:17-90
+82-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:63:25-87
+83
+84                <category android:name="android.intent.category.DEFAULT" />
+84-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:17-76
+84-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:27-73
+85            </intent-filter>
+86        </activity>
+87        <activity
+87-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:80:9-90:20
+88            android:name="com.powerpoint45.lucidbrowser.SettingsV2"
+88-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:84:13-68
+89            android:configChanges="orientation|keyboardHidden|screenSize"
+89-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:85:13-74
+90            android:exported="false"
+90-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:83:13-37
+91            android:label="@string/menu_settings"
+91-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:81:13-50
+92            android:theme="@style/NewAppTheme" >
+92-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:82:13-47
+93            <intent-filter>
+93-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:86:13-89:29
+94                <action android:name="com.powerpoint45.lucidbrowser.SettingsV2" />
+94-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:87:17-83
+94-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:87:25-80
+95
+96                <category android:name="android.intent.category.DEFAULT" />
+96-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:17-76
+96-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:27-73
+97            </intent-filter>
+98        </activity>
+99        <activity
+99-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:92:9-102:20
+100            android:name="com.powerpoint45.lucidbrowser.ImportBookmarksActivity"
+100-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:96:13-81
+101            android:configChanges="orientation|keyboardHidden|screenSize"
+101-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:97:13-74
+102            android:exported="false"
+102-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:95:13-37
+103            android:label="@string/import_bookmarks_external"
+103-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:93:13-62
+104            android:theme="@style/NewAppTheme" >
+104-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:94:13-47
+105            <intent-filter>
+105-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:98:13-101:29
+106                <action android:name="com.powerpoint45.lucidbrowser.ImportBookmarksActivity" />
+106-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:99:17-96
+106-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:99:25-93
+107
+108                <category android:name="android.intent.category.DEFAULT" />
+108-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:17-76
+108-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:27-73
+109            </intent-filter>
+110        </activity>
+111        <activity
+111-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:104:9-114:20
+112            android:name="com.powerpoint45.lucidbrowser.OpenFileActivity"
+112-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:108:13-74
+113            android:configChanges="orientation|keyboardHidden|screenSize"
+113-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:109:13-74
+114            android:exported="false"
+114-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:107:13-37
+115            android:label="@string/import_bookmarks"
+115-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:105:13-53
+116            android:theme="@style/NewAppTheme" >
+116-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:106:13-47
+117            <intent-filter>
+117-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:110:13-113:29
+118                <action android:name="com.powerpoint45.lucidbrowser.OpenFileActivity" />
+118-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:111:17-89
+118-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:111:25-86
+119
+120                <category android:name="android.intent.category.DEFAULT" />
+120-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:17-76
+120-->/home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:38:27-73
+121            </intent-filter>
+122        </activity>
+123
+124        <service
+124-->[androidx.room:room-runtime:2.6.1] /home/michael/.gradle/caches/transforms-3/174e2957876b77b4ebd280255e3d7ebb/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+125            android:name="androidx.room.MultiInstanceInvalidationService"
+125-->[androidx.room:room-runtime:2.6.1] /home/michael/.gradle/caches/transforms-3/174e2957876b77b4ebd280255e3d7ebb/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+126            android:directBootAware="true"
+126-->[androidx.room:room-runtime:2.6.1] /home/michael/.gradle/caches/transforms-3/174e2957876b77b4ebd280255e3d7ebb/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+127            android:exported="false" />
+127-->[androidx.room:room-runtime:2.6.1] /home/michael/.gradle/caches/transforms-3/174e2957876b77b4ebd280255e3d7ebb/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+128
+129        <provider
+129-->[androidx.emoji2:emoji2:1.2.0] /home/michael/.gradle/caches/transforms-3/59e7ff404b0e0c287007e238ab305d59/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+130            android:name="androidx.startup.InitializationProvider"
+130-->[androidx.emoji2:emoji2:1.2.0] /home/michael/.gradle/caches/transforms-3/59e7ff404b0e0c287007e238ab305d59/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
+131            android:authorities="com.powerpoint45.lucidbrowserpro.androidx-startup"
+131-->[androidx.emoji2:emoji2:1.2.0] /home/michael/.gradle/caches/transforms-3/59e7ff404b0e0c287007e238ab305d59/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
+132            android:exported="false" >
+132-->[androidx.emoji2:emoji2:1.2.0] /home/michael/.gradle/caches/transforms-3/59e7ff404b0e0c287007e238ab305d59/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+133            <meta-data
+133-->[androidx.emoji2:emoji2:1.2.0] /home/michael/.gradle/caches/transforms-3/59e7ff404b0e0c287007e238ab305d59/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+134                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+134-->[androidx.emoji2:emoji2:1.2.0] /home/michael/.gradle/caches/transforms-3/59e7ff404b0e0c287007e238ab305d59/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+135                android:value="androidx.startup" />
+135-->[androidx.emoji2:emoji2:1.2.0] /home/michael/.gradle/caches/transforms-3/59e7ff404b0e0c287007e238ab305d59/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+136            <meta-data
+136-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/michael/.gradle/caches/transforms-3/1b195f2d51eaf2fe0df831650232d5d2/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+137                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+137-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/michael/.gradle/caches/transforms-3/1b195f2d51eaf2fe0df831650232d5d2/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+138                android:value="androidx.startup" />
+138-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/michael/.gradle/caches/transforms-3/1b195f2d51eaf2fe0df831650232d5d2/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+139            <meta-data
+139-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+140                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+140-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+141                android:value="androidx.startup" />
+141-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+142        </provider>
+143
+144        <receiver
+144-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+145            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+145-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+146            android:directBootAware="false"
+146-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+147            android:enabled="true"
+147-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+148            android:exported="true"
+148-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+149            android:permission="android.permission.DUMP" >
+149-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+150            <intent-filter>
+150-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+151                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+151-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+151-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+152            </intent-filter>
+153            <intent-filter>
+153-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+154                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+154-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+154-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+155            </intent-filter>
+156            <intent-filter>
+156-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+157                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+157-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+157-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+158            </intent-filter>
+159            <intent-filter>
+159-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+160                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+160-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+160-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/michael/.gradle/caches/transforms-3/57bf1a73683a7614dd37211c0e0f2a71/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+161            </intent-filter>
+162        </receiver>
+163    </application>
+164
+165</manifest>

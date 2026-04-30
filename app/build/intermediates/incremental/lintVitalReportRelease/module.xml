@@ -1,0 +1,26 @@
+<lint-module
+    format="1"
+    dir="/home/michael/StudioProjects/LucidBrowserDonate/app"
+    name=":app"
+    type="APP"
+    maven="LucidBrowserDonate:app:"
+    agpVersion="8.1.0"
+    buildFolder="build"
+    bootClassPath="/home/michael/Android/Sdk/platforms/android-33/android.jar:/home/michael/Android/Sdk/build-tools/33.0.1/core-lambda-stubs.jar"
+    javaSourceLevel="1.8"
+    compileTarget="android-33"
+    neverShrinking="true">
+  <lintOptions
+      disable="MissingTranslation"
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true">
+    <severities>
+      <severity
+        id="MissingTranslation"
+        severity="IGNORE" />
+    </severities>
+  </lintOptions>
+  <variant name="release"/>
+</lint-module>

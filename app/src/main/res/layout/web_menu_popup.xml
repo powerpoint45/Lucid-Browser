@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/openinnewtab"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button"
+        android:padding="10dp"
+        android:onClick="webviewActionClicked"
+        android:text="@string/openinnewtab"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/copyurl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button"
+        android:padding="10dp"
+        android:onClick="webviewActionClicked"
+        android:text="@string/copyurl" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/saveimage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button"
+        android:padding="10dp"
+        android:onClick="webviewActionClicked"
+        android:text="@string/saveimage" />
+
+</LinearLayout>

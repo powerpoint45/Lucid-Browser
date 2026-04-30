@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>  
+	<string name="sslIdMismatchMessage" formatted="false">The webpage at\n\n%1s\n\nhas a SSL certificate that is only valid for %2s.</string>
+	<string name="sslExpiredMessage" formatted="false">The webpage at\n\n%1s\n\nhas an expired SSL certificate. It expired after %2s.</string>
+	<string name="sslNotYetValidMessage" formatted="false">The webpage at\n\n%1s\n\nhas an SSL certificate that is not yet valid. It will be valid from %2s.</string>
+	<string name="sslUntrustedMessage" formatted="false">The webpage at\n\n%s\n\nhas a self-signed SSL certificate.</string>
+
+	<string name="sidebar_dark">Dark</string>
+	<string name="sidebar_light">Light</string>
+	<string name="menu_settings">Settings</string>
+	<string name="wallpaper_instructions">Select action</string>
+	<string name="search">Search</string>
+	<string name="bookmarks">Bookmarks</string>
+	<string name="home">Home</string>
+	<string name="set_home">Set as Homepage</string>
+	<string name="share">Share</string>
+	<string name="saveimage">Save Image</string>
+	<string name="openinnewtab">Open in New Tab</string>
+	<string name="mainsettingstitle">Main Settings</string>
+	<string name="sidebarsettingstitle">Sidebar Settings</string>
+	<string name="advancedsettingstitle">Advanced Settings</string>
+	<string name="websettingstitle">Browser Settings</string>
+
+	<string name="fullscreentitle">Fullscreen</string>
+	<string name="fullscreensummary">Show or hide the Status Bar</string>
+	<string name="transparentnavtitle">Transparent Navigation Bar</string>
+	<string name="transparentnavsummary">Enable or Disable transparent Navigation Bar</string>
+	<string name="transparentstatustitle">Transparent Status Bar</string>
+	<string name="transparentstatussummary">Enable or Disable transparent Status Bar</string>
+	<string name="sidebarthemetitle">Sidebar Theme</string>
+	<string name="sidebarthemesummary">Set the Sidebar Theme</string>
+	<string name="resettitle">Restore settings to default</string>
+	<string name="resetsummary">Reset all the settings to their default value</string>
+	<string name="showbackgroundonurlbartitle">Show Backdrop on URL bar</string>
+	<string name="showbackgroundonurlbarsummary">Adds a backdrop to the URL bar</string>
+	<string name="clearhistorytitle">Clear History</string>
+	<string name="clearcachetitle">Clear Cache</string>
+	<string name="clearcookiestitle">Clear Cookies</string>
+	<string name="complete">action completed</string>
+	<string name="failed">action failed</string>
+	<string name="savedimage">saved image to</string>
+	<string name="cat_title_appearance">Appearance</string>
+	<string name="cat_title_tools">Tools</string>
+	<string name="cat_title_setup">Setup</string>
+	<string name="urlbarcolortitle">URL bar color</string>
+	<string name="urlbarcolorsummary">Set the background color of the URL bar</string>
+	<string name="clearonexittitle">Clear browser traces on exit</string>
+	<string name="clearonexitsummary">Exiting browser clears history, cache and cookies</string>
+	<string name="sidebar_custom">Custom</string>
+	<string name="sidebarcolortitle">Sidebar Color</string>
+	<string name="sidebarcolorsummary">Set the color of the sidebar</string>
+	<string name="sidebartextcolortitle">Sidebar Text Color</string>
+	<string name="sidebartextcolorsummary">Set the text color of the sidebar</string>
+	<string name="desktopviewtitle">Enable Desktop View</string>
+	<string name="desktopviewsummary">Display web pages like a desktop browser</string>
+	<string name="cat_title_content">Content</string>
+	<string name="enablecookies">Allow Cookies</string>
+	<string name="enableimages">Load Images</string>
+	<string name="urlbardefault">Enter Search or Address</string>
+	<string name="font_size_title">Font Size</string>
+	<string name="font_size_summary">Set the text font size</string>
+	<string name="sidebar_switched_title">Switch sidebar location</string>
+	<string name="sidebar_switched_summary">Sidebars will switch sides on the screen</string>
+	<string name="exit">Exit</string>
+	<string name="copyurl">Copy Link</string>
+	<string name="remove">Remove</string>
+	<string name="sslUntrustedTitle">SSL Certificate is not trusted</string>
+	<string name="sslIdMismatchTitle">SSL Certificate not valid for this webpage</string>
+	
+	<string name="sslExpiredTitle">SSL Certificate has expired</string>
+
+	<string name="sslNotYetValidTitle">SSL Certificate is not yet valid</string>
+	
+	<string name="sslWebsiteWarning">The webpage is possibly unsafe as the certificate cannot be verified. Please proceed with caution.</string>
+	<string name="sslProceedQuestion">Do you want to accept this certificate?</string>
+	<string name="close_tabs_on_exit_title">Close Tabs on Exit</string>
+	<string name="close_tabs_on_exit_summary">Exiting browser closes all tabs</string>
+	<string name="edit">Edit</string>
+	<string name="edit_bookmark">Edit Bookmark</string>
+	<string name="toggle_desktop_mode">Toggle Desktop Mode</string>
+	<string name="find_in_page">Find in Page</string>
+	<string name="confirm_exit_text">Are you sure you want to exit?</string>
+	<string name="exit_confirmation_title">Exit Confirmation</string>
+	<string name="exit_confirmation_summary">Check to enable an exit confirmation</string>
+	<string name="holoDarkTitle">Use dark Theme</string>
+	<string name="holoDarkSummary">Check to use a dark theme in settings and bookmarks (Will restart settings to apply theme)</string>
+	<string name="remove_browsing_traces">Remove browser traces…</string>
+	<string name="disable_suggestions_title">Disable search suggestions</string>
+	<string name="add_bookmark_folder">Add new Folder</string>
+	<string name="add_bookmark_folder_hint">Enter name of new Folder…</string>
+	<string name="edit_bookmark_folder">Edit Bookmark Folder</string>
+	<string name="remove_bookmark_folder_confirm">Do you really want to remove this folder? The content of it will be deleted too.</string>
+	<string name="bookmark_move">Move</string>
+	<string name="move_here">MOVE HERE</string>
+	<string name="step_browser_sidebar_title">Browser Sidebar</string>
+	<string name="step_browser_sidebar_summary">Access the browser sidebar by swiping from the edge of the screen</string>
+
+	<string name="search_engine">Search Engine</string>
+	<string name="download_started">Download started</string>
+	<string name="choose_upload">Choose file for upload</string>
+	<string name="backup_title">Enter backup title</string>
+	<string name="history">History</string>
+
+	<!--Added 11-22-16-->
+	<string name="no_bookmarks">No bookmarks found</string>
+	<string name="export_bookmarks">Export Bookmarks</string>
+	<string name="import_bookmarks">Import Bookmarks</string>
+	<string name="import_bookmarks_external">Import Bookmarks from External Browsers</string>
+	<string name="bookmark_settings">Bookmark Settings</string>
+	<string name="delete_bookmarks">Delete All Bookmarks</string>
+
+	<!--Added 1-21-17-->
+	<string name="export_bookmarks_summary">Export bookmarks to file</string>
+	<string name="import_bookmarks_summary">Import bookmarks from file</string>
+
+	<!-- 8-13-18 Any mention of ActionBar has been changed to Search Bar -->
+	<string name="actionbarcolortitle">Search Bar Color</string>
+	<string name="actionbarcolorsummary">Set the color of the search bar</string>
+	<string name="actionbar_item_color_title">Search Bar Item Color</string>
+	<string name="actionbar_item_color_summary">Set the color of items in the search bar</string>
+
+	<!--Added 8-13-18-->
+	<string name="searchbar_settings">Search Bar Settings</string>
+	<string name="pause_history">Pause History</string>
+	<string name="resume_history">Resume History</string>
+	<string name="history_paused">History Paused</string>
+	<string name="history_active">History Active</string>
+
+	<!--Added 2-25-24-->
+	<string name="adblock_hosts_file_loaded">Ad blocking hosts file updated!</string>
+	<string name="adblock_hosts_file_failed_to_load">Error loading Ad Blocking Hosts</string>
+	<string name="toggle_adblock">Toggle Ad Blocking</string>
+	<string name="adblock_settings">Ad Blocking Settings</string>
+	<string name="update_hosts">Update Ad Blocking Hosts</string>
+	<string name="update_hosts_summary">Get the latest adblocking hosts file</string>
+	<string name="auto_update_hosts">Auto Update Ad Blocking Hosts File</string>
+	<string name="enable_ad_blocking">Activate Ad Blocking</string>
+	<string name="auto_update_hosts_summary">Update hosts file every 24 hours</string>
+	<string name="hosts_attribution">Ad blocking hosts file provided by AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">Switch between tabs quickly from the bottom of screen</string>
+	<string name="use_quick_tabs">Use Quick Tabs</string>
+
+</resources>
