@@ -140,6 +140,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 
 		
 		super.onCreate(savedInstanceState);
+
 		getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 		addPreferencesFromResource(R.xml.settings_v2);
 
