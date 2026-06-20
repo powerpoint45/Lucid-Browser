@@ -2,6 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
+    android:background="@color/surface_dark"
     android:orientation="vertical">
 
     <LinearLayout
@@ -9,34 +10,34 @@
         android:id="@+id/pad"
         android:layout_width="match_parent"
         android:fitsSystemWindows="true"
-        android:background="@color/material_dark_blue"
-
-        android:layout_height="wrap_content">
-
-    </LinearLayout>
+        android:background="@color/surface_elevated"
+        android:layout_height="wrap_content"/>
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/bk_toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/actionBarSize"
         android:layout_below="@+id/pad"
-        android:background="@color/material_dark_blue"
-        />
+        android:background="@color/surface_elevated"
+        android:elevation="4dp"/>
 
+    <!-- Breadcrumb path bar -->
     <TextView
         android:id="@+id/current_location"
         android:layout_width="fill_parent"
-        android:layout_height="25dp"
+        android:layout_height="28dp"
         android:layout_below="@+id/bk_toolbar"
-        android:background="#e0e0e0"
-        android:fontFamily="sans-serif-light"
-        android:gravity="center|left"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
+        android:background="@color/surface_card"
+        android:fontFamily="sans-serif"
+        android:gravity="center|start"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:singleLine="true"
         android:text="/"
-        android:textAppearance="?android:attr/listSeparatorTextViewStyle" />
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"/>
 
+    <!-- Back to parent folder row -->
     <RelativeLayout
         android:id="@+id/folder_back"
         android:layout_width="match_parent"
@@ -44,39 +45,41 @@
         android:clickable="true"
         android:onClick="goToParentFolder"
         android:layout_below="@+id/current_location"
+        android:background="?selectableItemBackground"
         android:visibility="gone">
 
         <TextView
             android:id="@+id/bookmark_title"
             android:layout_width="match_parent"
-            android:layout_height="45dp"
+            android:layout_height="48dp"
             android:layout_alignParentTop="true"
-            android:layout_toRightOf="@+id/bookmark_icon"
-            android:background="@drawable/button"
-            android:fontFamily="sans-serif-light"
-            android:gravity="center|left"
+            android:layout_toEndOf="@+id/bookmark_icon"
+            android:fontFamily="sans-serif"
+            android:gravity="center|start"
             android:text=".."
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
             android:singleLine="true"
-            android:textAppearance="?android:attr/textAppearanceLarge" />
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"/>
 
         <ImageView
             android:id="@+id/bookmark_icon"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_alignParentLeft="true"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="10dp"
-            android:layout_marginRight="10dp"
-            android:src="@drawable/ic_action_collection" />
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="10dp"
+            android:src="@drawable/ic_action_collection"/>
+
     </RelativeLayout>
 
     <ScrollView
         android:id="@+id/bookmarks_sv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/folder_back" >
+        android:layout_below="@+id/folder_back">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -87,15 +90,20 @@
                 android:id="@+id/bookmarksfolder_list"
                 android:layout_width="fill_parent"
                 android:layout_height="match_parent"
-
+                android:divider="@color/divider_color"
+                android:dividerHeight="0.5dp"
                 android:gravity="center_horizontal"/>
 
             <views.ExpandableHeightListView
                 android:id="@+id/bookmarks_list"
                 android:layout_width="fill_parent"
                 android:layout_height="match_parent"
-                android:gravity="center_horizontal" />
+                android:divider="@color/divider_color"
+                android:dividerHeight="0.5dp"
+                android:gravity="center_horizontal"/>
+
         </LinearLayout>
+
     </ScrollView>
 
 </RelativeLayout>

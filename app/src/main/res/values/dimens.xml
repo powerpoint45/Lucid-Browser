@@ -3,6 +3,16 @@
     <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>
-    <dimen name="actionBarSize">48dp</dimen>
+    <dimen name="actionBarSize">50dp</dimen>
+
+    <!-- Modern browser chrome dimensions -->
+    <dimen name="url_bar_height">38dp</dimen>
+    <dimen name="nav_button_size">38dp</dimen>
+    <dimen name="nav_button_padding">7dp</dimen>
+    <dimen name="url_pill_corner_radius">22dp</dimen>
+    <dimen name="url_bar_horizontal_margin">4dp</dimen>
+    <dimen name="tab_chip_height">32dp</dimen>
+    <dimen name="sidebar_item_padding">14dp</dimen>
+    <dimen name="card_corner_radius">16dp</dimen>
 
 </resources>

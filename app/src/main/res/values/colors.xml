@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ── Legacy / compatibility (do not remove) ── -->
     <color name="Black_transparent_50_percent">#50000000</color>
     <color name="Black_transparent_90_percent">#E6000000</color>
     <color name="Black_transparent_dark">#80000000</color>
     <color name="White_transparent_50_percent">#85ffffff</color>
     <color name="transparent_black_percent_5">#1A000000</color>
     <color name="holo_blue_light">#ff33b5e5</color>
-    <color name="holo_red_light">#ffff4444</color>
+    <color name="holo_red_light">#ffFF5370</color>
     <color name="holo_blue_dark">#ff0099cc</color>
     <color name="gray">#454545</color>
     <color name="white">#e8e8e8</color>
@@ -14,16 +15,56 @@
     <color name="material_light_gray">#757575</color>
     <color name="card_light">#dededede</color>
     <color name="card_light_text">#ff4b4b4b</color>
+    <color name="material_dark_blue">#0A1120</color>
+    <color name="sv_backgroundColor">#F5073B6E</color>
 
-    <color name="def_url_txt">#FF2A00B3</color>
-    <color name="def_url_ab_bg">#C102EADC</color>
+    <!-- Legacy URL bar defaults (read by Settings / Properties) -->
+    <color name="def_url_txt">#FF2DD4BF</color>
+    <color name="def_url_ab_bg">#FF0A1120</color>
+    <color name="urlback">#FF0A1120</color>
+    <color name="urlfront">#A00C1825</color>
 
+    <!-- ══════════════════════════════════════════
+         AURORA THEME  —  Lucid Browser
+         Inspired by the northern lights:
+         deep midnight sky, teal → violet glow.
+         ══════════════════════════════════════════ -->
 
-    <color name="urlback">#C1DFDFDF</color>
-    <color name="urlfront">#D1FFFFFF</color>
+    <!-- Night sky backgrounds -->
+    <color name="surface_dark">#060A10</color>
+    <color name="surface_card">#0A1120</color>
+    <color name="surface_elevated">#0F1830</color>
 
-    <color name="sv_backgroundColor">#F50A39B1</color>
+    <!-- Aurora gradient poles -->
+    <color name="accent_primary">#2DD4BF</color>    <!-- teal / emerald -->
+    <color name="accent_secondary">#A855F7</color>   <!-- vivid violet -->
+    <color name="accent_mid">#6E7FFF</color>         <!-- periwinkle midpoint -->
+    <color name="accent_soft">#0D2040</color>        <!-- deep muted blue -->
 
-    <color name="material_dark_blue">#607d8b</color>
+    <!-- Ice-blue typography -->
+    <color name="text_primary">#E2F0F5</color>
+    <color name="text_secondary">#7AAEC6</color>
+    <color name="text_hint">#2E5070</color>
 
+    <!-- URL bar — midnight ocean -->
+    <color name="url_bar_bg">#0C1825</color>
+    <color name="url_bar_stroke">#1A3352</color>
+    <color name="url_text_color">#E2F0F5</color>
+    <color name="url_hint_color">#2E5070</color>
+
+    <!-- Icon chrome -->
+    <color name="icon_tint">#8FBDD6</color>
+
+    <!-- Hairline dividers -->
+    <color name="divider_color">#0D1E30</color>
+
+    <!-- Light-theme settings screen -->
+    <color name="settings_bg_light">#EDF1F7</color>
+    <color name="icon_bg_light">#E0F8F5</color>
+
+    <!-- Tab strip chips -->
+    <color name="tab_chip_unselected_bg">#0C1825</color>
+    <color name="tab_chip_unselected_text">#7AAEC6</color>
+    <color name="tab_chip_selected_bg">#2DD4BF</color>
+    <color name="tab_chip_selected_text">#060A10</color>
 </resources>

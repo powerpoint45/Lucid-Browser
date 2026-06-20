@@ -19,4 +19,8 @@
        	<attr name="colorPickerBorderColor" format="color|reference" />
     </declare-styleable>
     
+    <!-- Theme-switchable colors for settings UI -->
+    <attr name="settingsCardBorder" format="color"/>
+    <attr name="settingsIconBg" format="color"/>
+
     </resources>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">La pagina web all\'indirizzo\n\n%1s\n\nha un certificato SSL valido solo per %2s.</string>
+	<string name="sslExpiredMessage" formatted="false">La pagina web all\'indirizzo\n\n%1s\n\nha un certificato SSL scaduto. È scaduto il %2s.</string>
+	<string name="sslNotYetValidMessage" formatted="false">La pagina web all\'indirizzo\n\n%1s\n\nha un certificato SSL non ancora valido. Sarà valido dal %2s.</string>
+	<string name="sslUntrustedMessage" formatted="false">La pagina web all\'indirizzo\n\n%s\n\nha un certificato SSL autofirmato.</string>
+
+	<string name="sidebar_dark">Scuro</string>
+	<string name="sidebar_light">Chiaro</string>
+	<string name="menu_settings">Impostazioni</string>
+	<string name="wallpaper_instructions">Seleziona azione</string>
+	<string name="search">Cerca</string>
+	<string name="bookmarks">Preferiti</string>
+	<string name="home">Home</string>
+	<string name="set_home">Imposta come homepage</string>
+	<string name="share">Condividi</string>
+	<string name="saveimage">Salva immagine</string>
+	<string name="openinnewtab">Apri in nuova scheda</string>
+	<string name="mainsettingstitle">Impostazioni principali</string>
+	<string name="sidebarsettingstitle">Impostazioni della barra laterale</string>
+	<string name="advancedsettingstitle">Impostazioni avanzate</string>
+	<string name="websettingstitle">Impostazioni del browser</string>
+
+	<string name="fullscreentitle">Schermo intero</string>
+	<string name="fullscreensummary">Mostra o nascondi la barra di stato</string>
+	<string name="transparentnavtitle">Barra di navigazione trasparente</string>
+	<string name="transparentnavsummary">Abilita o disabilita la barra di navigazione trasparente</string>
+	<string name="transparentstatustitle">Barra di stato trasparente</string>
+	<string name="transparentstatussummary">Abilita o disabilita la barra di stato trasparente</string>
+	<string name="sidebarthemetitle">Tema della barra laterale</string>
+	<string name="sidebarthemesummary">Imposta il tema della barra laterale</string>
+	<string name="resettitle">Ripristina impostazioni predefinite</string>
+	<string name="resetsummary">Reimposta tutte le impostazioni ai valori predefiniti</string>
+	<string name="showbackgroundonurlbartitle">Mostra sfondo sulla barra URL</string>
+	<string name="showbackgroundonurlbarsummary">Aggiunge uno sfondo alla barra URL</string>
+	<string name="clearhistorytitle">Cancella cronologia</string>
+	<string name="clearcachetitle">Svuota cache</string>
+	<string name="clearcookiestitle">Elimina cookie</string>
+	<string name="complete">Azione completata</string>
+	<string name="failed">Azione fallita</string>
+	<string name="savedimage">Immagine salvata in</string>
+	<string name="cat_title_appearance">Aspetto</string>
+	<string name="cat_title_tools">Strumenti</string>
+	<string name="cat_title_setup">Configurazione</string>
+	<string name="urlbarcolortitle">Colore della barra URL</string>
+	<string name="urlbarcolorsummary">Imposta il colore di sfondo della barra URL</string>
+	<string name="clearonexittitle">Cancella tracce del browser all\'uscita</string>
+	<string name="clearonexitsummary">L\'uscita dal browser cancella cronologia, cache e cookie</string>
+	<string name="sidebar_custom">Personalizzato</string>
+	<string name="sidebarcolortitle">Colore della barra laterale</string>
+	<string name="sidebarcolorsummary">Imposta il colore della barra laterale</string>
+	<string name="sidebartextcolortitle">Colore del testo della barra laterale</string>
+	<string name="sidebartextcolorsummary">Imposta il colore del testo della barra laterale</string>
+	<string name="desktopviewtitle">Abilita visualizzazione desktop</string>
+	<string name="desktopviewsummary">Visualizza le pagine web come un browser desktop</string>
+	<string name="cat_title_content">Contenuto</string>
+	<string name="enablecookies">Consenti cookie</string>
+	<string name="enableimages">Carica immagini</string>
+	<string name="urlbardefault">Inserisci ricerca o indirizzo</string>
+	<string name="font_size_title">Dimensione del carattere</string>
+	<string name="font_size_summary">Imposta la dimensione del carattere del testo</string>
+	<string name="sidebar_switched_title">Cambia posizione barra laterale</string>
+	<string name="sidebar_switched_summary">Le barre laterali cambieranno lato sullo schermo</string>
+	<string name="exit">Esci</string>
+	<string name="copyurl">Copia link</string>
+	<string name="remove">Rimuovi</string>
+	<string name="sslUntrustedTitle">Il certificato SSL non è attendibile</string>
+	<string name="sslIdMismatchTitle">Il certificato SSL non è valido per questa pagina web</string>
+	<string name="sslExpiredTitle">Il certificato SSL è scaduto</string>
+	<string name="sslNotYetValidTitle">Il certificato SSL non è ancora valido</string>
+	<string name="sslWebsiteWarning">La pagina web potrebbe non essere sicura poiché il certificato non può essere verificato. Procedere con cautela.</string>
+	<string name="sslProceedQuestion">Vuoi accettare questo certificato?</string>
+	<string name="close_tabs_on_exit_title">Chiudi schede all\'uscita</string>
+	<string name="close_tabs_on_exit_summary">L\'uscita dal browser chiude tutte le schede</string>
+	<string name="edit">Modifica</string>
+	<string name="edit_bookmark">Modifica preferito</string>
+	<string name="toggle_desktop_mode">Attiva/disattiva modalità desktop</string>
+	<string name="find_in_page">Cerca nella pagina</string>
+	<string name="confirm_exit_text">Sei sicuro di voler uscire?</string>
+	<string name="exit_confirmation_title">Conferma uscita</string>
+	<string name="exit_confirmation_summary">Seleziona per abilitare una conferma di uscita</string>
+	<string name="holoDarkTitle">Usa tema scuro</string>
+	<string name="holoDarkSummary">Seleziona per usare un tema scuro nelle impostazioni e nei preferiti (Le impostazioni si riavvieranno per applicare il tema)</string>
+	<string name="remove_browsing_traces">Rimuovi tracce del browser…</string>
+	<string name="disable_suggestions_title">Disabilita suggerimenti di ricerca</string>
+	<string name="add_bookmark_folder">Aggiungi nuova cartella</string>
+	<string name="add_bookmark_folder_hint">Inserisci il nome della nuova cartella…</string>
+	<string name="edit_bookmark_folder">Modifica cartella preferiti</string>
+	<string name="remove_bookmark_folder_confirm">Vuoi davvero rimuovere questa cartella? Anche il suo contenuto verrà eliminato.</string>
+	<string name="bookmark_move">Sposta</string>
+	<string name="move_here">SPOSTA QUI</string>
+	<string name="step_browser_sidebar_title">Barra laterale del browser</string>
+	<string name="step_browser_sidebar_summary">Accedi alla barra laterale del browser scorrendo dal bordo dello schermo</string>
+
+	<string name="search_engine">Motore di ricerca</string>
+	<string name="download_started">Download avviato</string>
+	<string name="downloads">Download</string>
+	<string name="no_downloads_yet">Nessun download ancora</string>
+	<string name="file_not_found">File non trovato — potrebbe essere stato spostato o eliminato</string>
+	<string name="no_app_to_open">Nessuna app disponibile per aprire questo tipo di file</string>
+	<string name="clear_all_downloads_confirm">Rimuovere tutta la cronologia dei download?</string>
+	<string name="clear_all">Cancella tutto</string>
+	<string name="clear_downloads_title">Cancella cronologia download</string>
+	<string name="choose_upload">Scegli file da caricare</string>
+	<string name="backup_title">Inserisci titolo backup</string>
+	<string name="history">Cronologia</string>
+
+	<string name="no_bookmarks">Nessun preferito trovato</string>
+	<string name="export_bookmarks">Esporta preferiti</string>
+	<string name="import_bookmarks">Importa preferiti</string>
+	<string name="import_bookmarks_external">Importa preferiti da browser esterni</string>
+	<string name="bookmark_settings">Impostazioni preferiti</string>
+	<string name="delete_bookmarks">Elimina tutti i preferiti</string>
+
+	<string name="export_bookmarks_summary">Esporta preferiti su file</string>
+	<string name="import_bookmarks_summary">Importa preferiti da file</string>
+
+	<string name="actionbarcolortitle">Colore della barra di ricerca</string>
+	<string name="actionbarcolorsummary">Imposta il colore della barra di ricerca</string>
+	<string name="actionbar_item_color_title">Colore degli elementi della barra di ricerca</string>
+	<string name="actionbar_item_color_summary">Imposta il colore degli elementi nella barra di ricerca</string>
+
+	<string name="searchbar_settings">Impostazioni della barra di ricerca</string>
+	<string name="pause_history">Metti in pausa la cronologia</string>
+	<string name="resume_history">Riprendi la cronologia</string>
+	<string name="history_paused">Cronologia in pausa</string>
+	<string name="history_active">Cronologia attiva</string>
+
+	<string name="adblock_hosts_file_loaded">File hosts per il blocco degli annunci aggiornato!</string>
+	<string name="adblock_hosts_file_failed_to_load">Errore nel caricamento degli host per il blocco degli annunci</string>
+	<string name="toggle_adblock">Attiva/disattiva blocco annunci</string>
+	<string name="adblock_settings">Impostazioni blocco annunci</string>
+	<string name="update_hosts">Aggiorna host blocco annunci</string>
+	<string name="update_hosts_summary">Ottieni il file hosts di blocco annunci più recente</string>
+	<string name="auto_update_hosts">Aggiorna automaticamente il file hosts</string>
+	<string name="enable_ad_blocking">Attiva blocco annunci</string>
+	<string name="auto_update_hosts_summary">Aggiorna il file hosts ogni 24 ore</string>
+	<string name="hosts_attribution">File hosts per il blocco degli annunci fornito da AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">Passa rapidamente da una scheda all\'altra dal fondo dello schermo</string>
+	<string name="use_quick_tabs">Usa schede rapide</string>
+
+	<string name="new_tab_title">Nuova scheda</string>
+	<string name="new_tab_welcome">Dove vuoi andare?</string>
+	<string name="quick_links">Link rapidi</string>
+	<string name="new_tab_empty_hint">Apri una scheda o digita un indirizzo sopra</string>
+	<string name="tab_count_label">%1$d scheda</string>
+	<string name="private_browsing">Privato</string>
+	<string name="security_secure">Sicuro</string>
+	<string name="security_insecure">Non sicuro</string>
+	<string name="new_window">Nuova scheda</string>
+
+	<string name="settings_section_app_desc">Schermo intero, schede, tema scuro, esci</string>
+	<string name="settings_section_browser_desc">Immagini, cookie, dimensione carattere, motore di ricerca</string>
+	<string name="settings_section_urlbar_desc">Colori, sfondo, completamento automatico</string>
+	<string name="settings_section_sidebar_desc">Tema, layout, cassetto schede</string>
+	<string name="settings_section_adblock_desc">Blocca annunci, aggiorna filtro hosts</string>
+	<string name="settings_section_bookmarks_desc">Importa, esporta, gestisci preferiti</string>
+	<string name="settings_section_advanced_desc">Reimposta tutte le impostazioni ai valori predefiniti</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

@@ -1,34 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical" >
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="180dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/popup_card_bg"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:clipToOutline="true">
 
-    <androidx.appcompat.widget.AppCompatButton
+    <TextView
         android:id="@+id/openinnewtab"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/button"
-        android:padding="10dp"
+        android:layout_height="44dp"
+        android:background="?selectableItemBackground"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:gravity="center|start"
         android:onClick="webviewActionClicked"
+        android:fontFamily="sans-serif"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"
         android:text="@string/openinnewtab"/>
 
-    <androidx.appcompat.widget.AppCompatButton
+    <TextView
         android:id="@+id/copyurl"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/button"
-        android:padding="10dp"
+        android:layout_height="44dp"
+        android:background="?selectableItemBackground"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:gravity="center|start"
         android:onClick="webviewActionClicked"
-        android:text="@string/copyurl" />
+        android:fontFamily="sans-serif"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"
+        android:text="@string/copyurl"/>
 
-    <androidx.appcompat.widget.AppCompatButton
+    <TextView
         android:id="@+id/saveimage"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/button"
-        android:padding="10dp"
+        android:layout_height="44dp"
+        android:background="?selectableItemBackground"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:gravity="center|start"
         android:onClick="webviewActionClicked"
-        android:text="@string/saveimage" />
+        android:fontFamily="sans-serif"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"
+        android:text="@string/saveimage"/>
 
 </LinearLayout>

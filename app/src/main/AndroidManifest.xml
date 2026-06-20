@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:versionCode="77"
-    android:versionName="7.7">
+    android:versionCode="80"
+    android:versionName="8">
     
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.INTERNET"/>
@@ -77,15 +77,28 @@
         </activity>
         
         <activity
+            android:label="@string/downloads"
+            android:theme="@style/BookmarksThemeDark"
+            android:exported="false"
+            android:name="com.powerpoint45.lucidbrowser.DownloadsActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"/>
+
+        <activity
+            android:label="@string/menu_settings"
+            android:theme="@style/SettingsActivityDark"
+            android:exported="false"
+            android:name="com.powerpoint45.lucidbrowser.SettingsActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"/>
+
+        <activity
             android:label="@string/menu_settings"
             android:theme="@style/NewAppTheme"
-
             android:exported="false"
-            android:name="com.powerpoint45.lucidbrowser.SettingsV2" 
+            android:name="com.powerpoint45.lucidbrowser.SettingsV2"
             android:configChanges="orientation|keyboardHidden|screenSize">
-            <intent-filter >
-                <action android:name="com.powerpoint45.lucidbrowser.SettingsV2" />
-                <category android:name="android.intent.category.DEFAULT" />
+            <intent-filter>
+                <action android:name="com.powerpoint45.lucidbrowser.SettingsV2"/>
+                <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
 

@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Build;
@@ -20,7 +22,9 @@ import android.webkit.WebBackForwardList;
 import android.webkit.WebSettings;
 import android.webkit.WebSettings.PluginState;
 import android.webkit.WebView;
+import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import com.powerpoint45.lucidbrowser.CustomWebViewClient;
@@ -301,7 +305,29 @@ public class CustomWebView extends WebView {
 										.replace("https://", ""));
 					}
 				}
+				updateSecurityIcon(activityRef.get().barHolder.findViewById(R.id.browser_security_icon), url);
 			}
+		}
+	}
+
+	private void updateSecurityIcon(ImageView icon, String url) {
+		if (icon == null) return;
+		if (url.startsWith("https://")) {
+			icon.setImageResource(R.drawable.ic_lock);
+
+			final PorterDuffColorFilter colorFilter
+					= new PorterDuffColorFilter(Properties.appProp.primaryIntColor, PorterDuff.Mode.SRC_IN);
+
+			icon.getDrawable().setColorFilter(colorFilter);
+
+			icon.setAlpha(0.55f);
+			icon.setVisibility(View.VISIBLE);
+		} else if (url.startsWith("file:///android_asset/")) {
+			icon.setVisibility(View.GONE);
+		} else {
+			icon.setImageResource(R.drawable.ic_lock_open);
+			icon.setAlpha(1.0f);
+			icon.setVisibility(View.VISIBLE);
 		}
 	}
 
@@ -371,28 +397,34 @@ public class CustomWebView extends WebView {
 		request.setNotificationVisibility(
 				DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
 
+		final String recordFileName = fileName;
+		final String recordUrl = url;
+		final String recordMime = mimetype != null ? mimetype : "";
+
 		new Thread("Browser download") {
 			public void run() {
-				enqueDownload(activity);
+				long downloadId = enqueDownload(activity);
+				if (downloadId > 0) {
+					database.DownloadItem item = new database.DownloadItem();
+					item.fileName = recordFileName;
+					item.url = recordUrl;
+					item.mimeType = recordMime;
+					item.downloadId = downloadId;
+					item.time = Tools.getTime();
+					database.AppDatabase.getDb(activity.getApplicationContext())
+							.downloadItemDao().insert(item);
+				}
 			}
 		}.start();
 	}
 
-	public static boolean enqueDownload(final Activity c){
-			DownloadManager manager
-					= (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
-
-			if (manager != null) {
-				c.runOnUiThread(new Runnable() {
-					@Override
-					public void run() {
-						Tools.toastString(R.string.download_started, c);
-					}
-				});
-
-				manager.enqueue(request);
-			}
-		return false;
+	public static long enqueDownload(final Activity c){
+		DownloadManager manager = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
+		if (manager != null) {
+			c.runOnUiThread(() -> Tools.toastString(R.string.download_started, c));
+			return manager.enqueue(request);
+		}
+		return -1L;
 	}
 
 	// This is to work around the fact that java.net.URI throws Exceptions

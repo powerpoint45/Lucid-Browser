@@ -1,7 +1,9 @@
 package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.http.SslCertificate;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuff.Mode;
@@ -25,9 +27,12 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import android.content.res.ColorStateList;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.widget.AppCompatAutoCompleteTextView;
+import androidx.core.widget.TextViewCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.drawerlayout.widget.DrawerLayout.DrawerListener;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -135,6 +140,153 @@ public class SetupLayouts extends MainActivity {
 		});
 
 
+		// Security icon click — show certificate info
+		View securityIcon = activity.barHolder.findViewById(R.id.browser_security_icon);
+		if (securityIcon != null) {
+			securityIcon.setOnClickListener(v -> {
+				CustomWebView wv = activity.getFocussedWebView();
+				SslCertificate cert = wv != null ? wv.getCertificate() : null;
+				AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+				if (cert != null) {
+					java.security.cert.X509Certificate x509 = getX509Certificate(cert);
+					StringBuilder msg = new StringBuilder();
+					if (x509 != null) {
+						// Version
+						msg.append("Version\n").append("V").append(x509.getVersion()).append("\n\n");
+
+						// Serial number
+						String serial = x509.getSerialNumber().toString(16).toUpperCase();
+						if (serial.length() % 2 != 0) serial = "0" + serial;
+						StringBuilder serialFmt = new StringBuilder();
+						for (int i = 0; i < serial.length(); i++) {
+							if (i > 0 && i % 2 == 0) serialFmt.append(':');
+							serialFmt.append(serial.charAt(i));
+						}
+						msg.append("Serial number\n").append(serialFmt).append("\n\n");
+
+						// Subject
+						msg.append("Subject\n").append(x509.getSubjectDN().getName()).append("\n\n");
+
+						// Subject Alternative Names
+						try {
+							java.util.Collection<java.util.List<?>> sans = x509.getSubjectAlternativeNames();
+							if (sans != null && !sans.isEmpty()) {
+								StringBuilder sanStr = new StringBuilder();
+								for (java.util.List<?> san : sans) {
+									Integer type = (Integer) san.get(0);
+									String val = san.get(1).toString();
+									if (type == 2) sanStr.append("DNS: ").append(val).append("\n");
+									else if (type == 7) sanStr.append("IP: ").append(val).append("\n");
+									else sanStr.append(val).append("\n");
+								}
+								msg.append("Subject Alternative Names\n").append(sanStr).append("\n");
+							}
+						} catch (Exception ignored) {}
+
+						// Issuer
+						msg.append("Issuer\n").append(x509.getIssuerDN().getName()).append("\n\n");
+
+						// Validity
+						msg.append("Valid from\n").append(x509.getNotBefore()).append("\n\n");
+						msg.append("Valid to\n").append(x509.getNotAfter()).append("\n\n");
+
+						// Signature algorithm
+						msg.append("Signature algorithm\n").append(x509.getSigAlgName()).append("\n\n");
+
+						// Public key — full details
+						java.security.PublicKey pk = x509.getPublicKey();
+						msg.append("Public key algorithm\n").append(pk.getAlgorithm()).append("\n\n");
+						if (pk instanceof java.security.interfaces.RSAPublicKey) {
+							java.security.interfaces.RSAPublicKey rsa = (java.security.interfaces.RSAPublicKey) pk;
+							int bits = rsa.getModulus().bitLength();
+							msg.append("Key size\n").append(bits).append("-bit\n\n");
+							msg.append("Public exponent\n").append(rsa.getPublicExponent()).append("\n\n");
+							String mod = rsa.getModulus().toString(16).toUpperCase();
+							if (mod.length() % 2 != 0) mod = "0" + mod;
+							StringBuilder modFmt = new StringBuilder();
+							for (int i = 0; i < mod.length(); i++) {
+								if (i > 0 && i % 2 == 0) modFmt.append(i % 32 == 0 ? '\n' : ':');
+								modFmt.append(mod.charAt(i));
+							}
+							msg.append("Modulus\n").append(modFmt).append("\n\n");
+						} else if (pk instanceof java.security.interfaces.ECPublicKey) {
+							java.security.interfaces.ECPublicKey ec = (java.security.interfaces.ECPublicKey) pk;
+							int bits = ec.getParams().getCurve().getField().getFieldSize();
+							msg.append("Key size\n").append(bits).append("-bit\n\n");
+							java.security.spec.ECPoint w = ec.getW();
+							msg.append("Public point X\n").append(w.getAffineX().toString(16).toUpperCase()).append("\n\n");
+							msg.append("Public point Y\n").append(w.getAffineY().toString(16).toUpperCase()).append("\n\n");
+						} else {
+							// Generic: show base64-encoded SubjectPublicKeyInfo
+							String b64 = android.util.Base64.encodeToString(pk.getEncoded(), android.util.Base64.DEFAULT);
+							msg.append("Public key (Base64)\n").append(b64).append("\n");
+						}
+
+						// Key usage
+						boolean[] ku = x509.getKeyUsage();
+						if (ku != null) {
+							String[] kuNames = {"Digital Signature","Non Repudiation","Key Encipherment",
+									"Data Encipherment","Key Agreement","Key Cert Sign","CRL Sign",
+									"Encipher Only","Decipher Only"};
+							StringBuilder kuStr = new StringBuilder();
+							for (int i = 0; i < ku.length && i < kuNames.length; i++)
+								if (ku[i]) { if (kuStr.length() > 0) kuStr.append(", "); kuStr.append(kuNames[i]); }
+							if (kuStr.length() > 0)
+								msg.append("Key usage\n").append(kuStr).append("\n\n");
+						}
+
+						// Extended key usage
+						try {
+							java.util.List<String> ekus = x509.getExtendedKeyUsage();
+							if (ekus != null && !ekus.isEmpty()) {
+								java.util.Map<String,String> oidNames = new java.util.HashMap<>();
+								oidNames.put("1.3.6.1.5.5.7.3.1","TLS Web Server Authentication");
+								oidNames.put("1.3.6.1.5.5.7.3.2","TLS Web Client Authentication");
+								oidNames.put("1.3.6.1.5.5.7.3.3","Code Signing");
+								oidNames.put("1.3.6.1.5.5.7.3.4","Email Protection");
+								StringBuilder ekuStr = new StringBuilder();
+								for (String oid : ekus) {
+									if (ekuStr.length() > 0) ekuStr.append("\n");
+									ekuStr.append(oidNames.containsKey(oid) ? oidNames.get(oid) : oid);
+								}
+								msg.append("Extended key usage\n").append(ekuStr).append("\n\n");
+							}
+						} catch (Exception ignored) {}
+
+						// Basic constraints
+						int bc = x509.getBasicConstraints();
+						msg.append("CA certificate\n").append(bc >= 0 ? "Yes" : "No").append("\n\n");
+
+						// Fingerprints
+						try {
+							byte[] der = x509.getEncoded();
+							java.security.MessageDigest sha1 = java.security.MessageDigest.getInstance("SHA-1");
+							java.security.MessageDigest sha256 = java.security.MessageDigest.getInstance("SHA-256");
+							msg.append("SHA-1 fingerprint\n").append(hexColons(sha1.digest(der))).append("\n\n");
+							msg.append("SHA-256 fingerprint\n").append(hexColons(sha256.digest(der)));
+						} catch (Exception ignored) {}
+					} else {
+						// Fallback to basic SslCertificate fields
+						SslCertificate.DName issuedTo = cert.getIssuedTo();
+						SslCertificate.DName issuedBy = cert.getIssuedBy();
+						msg.append("Subject\nCN=").append(issuedTo.getCName());
+						if (!issuedTo.getOName().isEmpty()) msg.append(", O=").append(issuedTo.getOName());
+						msg.append("\n\nIssuer\nCN=").append(issuedBy.getCName());
+						if (!issuedBy.getOName().isEmpty()) msg.append(", O=").append(issuedBy.getOName());
+						msg.append("\n\nValid from\n").append(cert.getValidNotBefore());
+						msg.append("\n\nValid to\n").append(cert.getValidNotAfter());
+					}
+					builder.setTitle(activity.getString(R.string.security_secure));
+					builder.setMessage(msg.toString());
+				} else {
+					builder.setTitle(activity.getString(R.string.security_insecure));
+					builder.setMessage("This site does not use HTTPS. Information you send could be visible to others.");
+				}
+				builder.setPositiveButton(android.R.string.ok, null);
+				builder.show();
+			});
+		}
+
 		//setup sidebar
 		colorizeSidebar(activity);
 		activity.browserListView.setAdapter(activity.browserListViewAdapter);
@@ -235,14 +387,18 @@ public class SetupLayouts extends MainActivity {
 		});
 
 		//setup swipe refresh
-		((SwipeRefreshLayout)activity.findViewById(R.id.swipe_refresh)).setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+		SwipeRefreshLayout swipeRefresh = (SwipeRefreshLayout) activity.findViewById(R.id.swipe_refresh);
+		swipeRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
 			@Override
 			public void onRefresh() {
 				if (activity.getFocussedWebView()!=null)
 					activity.getFocussedWebView().reload();
-				((SwipeRefreshLayout)activity.findViewById(R.id.swipe_refresh)).setRefreshing(false);
+				swipeRefresh.setRefreshing(false);
 			}
 		});
+		// Push the spinner below the toolbar so it doesn't render behind it
+		int toolbarH = activity.getResources().getDimensionPixelSize(R.dimen.actionBarSize);
+		swipeRefresh.setProgressViewOffset(false, toolbarH, toolbarH + 96);
 
 	}
 	
@@ -318,6 +474,8 @@ public class SetupLayouts extends MainActivity {
 		activity.actionBarControls.setColor(Properties.appProp.actionBarColor);
 		activity.barHolder.setBackgroundColor(Color.TRANSPARENT);
 		activity.barHolder.requestLayout();
+		if (activity.tabsScrollView != null)
+			activity.tabsScrollView.setBackgroundColor(Properties.appProp.actionBarColor);
 
 		if (Properties.webpageProp.showBackdrop){
 			((ImageView)activity.browserBar.findViewById(R.id.backdrop)).setColorFilter(Color.argb(255, Color.red(Properties.appProp.urlBarColor), Color.green(Properties.appProp.urlBarColor), Color.blue(Properties.appProp.urlBarColor)),PorterDuff.Mode.SRC_ATOP);
@@ -413,14 +571,18 @@ public class SetupLayouts extends MainActivity {
 			textColor = Properties.sidebarProp.sideBarTextColor;
 		}
 
-		// Apply the color to all TextViews dynamically found in the LinearLayout
+		// Apply text color and icon tint to all TextViews
+		ColorStateList iconTint = ColorStateList.valueOf(textColor);
 		for (int i = 0; i < LL.getChildCount(); i++) {
 			View child = LL.getChildAt(i);
 			if (child instanceof TextView) {
 				((TextView) child).setTextColor(textColor);
+				TextViewCompat.setCompoundDrawableTintList((TextView) child, iconTint);
 			} else if (child instanceof ViewGroup) {//Button Grouped with status Icon
 				if(((ViewGroup) child).getChildAt(0) instanceof TextView) {
-					((TextView) ((ViewGroup) child).getChildAt(0)).setTextColor(textColor);
+					TextView tv = (TextView) ((ViewGroup) child).getChildAt(0);
+					tv.setTextColor(textColor);
+					TextViewCompat.setCompoundDrawableTintList(tv, iconTint);
 				}
 			}
 		}
@@ -505,7 +667,13 @@ public class SetupLayouts extends MainActivity {
 		activity.drawerLayout.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
 		activity.contentFrame.setFitsSystemWindows(true);
 		activity.browserListView.setY(Tools.getStatusMargine(activity));
-		activity.webLayout.setY(activity.toolbar.getHeight());
+		// toolbar.getHeight() is 0 before the first layout pass — defer until measured
+		activity.toolbar.post(new Runnable() {
+			@Override
+			public void run() {
+				activity.webLayout.setY(Tools.getStatusMargine(activity));
+			}
+		});
 		
 
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -625,9 +793,32 @@ public class SetupLayouts extends MainActivity {
 			new Thread(new LoadRunner(activity)).start();
 		}
 	}
-	
-	
-	
-	
-	
+
+	private static String hexColons(byte[] bytes) {
+		StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < bytes.length; i++) {
+			if (i > 0) sb.append(':');
+			sb.append(String.format("%02X", bytes[i]));
+		}
+		return sb.toString();
+	}
+
+	/** Extracts the underlying X509Certificate from an SslCertificate. */
+	private static java.security.cert.X509Certificate getX509Certificate(SslCertificate cert) {
+		if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+			return cert.getX509Certificate();
+		}
+		// Pre-Q: pull DER bytes out of the bundle that saveState() stores
+		try {
+			android.os.Bundle bundle = SslCertificate.saveState(cert);
+			byte[] bytes = bundle.getByteArray("x509-certificate");
+			if (bytes != null) {
+				java.security.cert.CertificateFactory cf =
+						java.security.cert.CertificateFactory.getInstance("X.509");
+				return (java.security.cert.X509Certificate)
+						cf.generateCertificate(new java.io.ByteArrayInputStream(bytes));
+			}
+		} catch (Exception ignored) {}
+		return null;
+	}
 }

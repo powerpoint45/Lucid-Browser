@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<items version="2" >
+
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/63d70774a67f0bb783cdadde61c8ac0b4e446692/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="ecb496cc08dd52551fc5ec6db3bc0632e95a89bb">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_ba1b1a4085cfa5efafae2321b978ae7624652010.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/860318e564e3e841f0899c56c5567135b0c20d99/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="0d191c1a09e4892d059e5ce749e4ad4e08129e35">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_97cd5b5ebf4d8d7b2cba63803aa614d7c221ce75.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/0998b900c42243c92e9ab283faf02000e536684c/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="e2719c102dca3a7a5b02ce07f769362da6ddb4ab">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_2790428e8f2af988cc8c8b7ec70543b9b9b1dee8.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/832903cc7b22824d8e4a3d10c5962dcfb996e38c/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="3e04ac8ca644ea7baddf6fdcf72e15c79e9df94a">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_ad7fc28029bcae2c72d1855b675c9169000f6390.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/6bf9f819228186b32e0b09f0199b3d7d5d1fa053/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="7bde4c34162092e0a77e7f12dc85ed77c484cf5c">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_6aa220246b9a3a40fc787d3fb48cbcf98f096140.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/5707ceb7774a9a82d9f0721534e64a955d04e0d3/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="c03bf57f358aa10d253f21989e93bcf6014b3b17">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_24f20a6962174c5be8a0bdc8e28878f09e0246ad.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/951382b6a23d06b518dea20f1ba9a338a0b57b7e/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="0fb891e8f0cfba0513043a7bb357513d229ca2cd">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_929467edb2666444649c992447fd6448689a8e25.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/sdk/extras/android/m2repository/com/android/support/support-annotations/23.1.1/support-annotations-23.1.1.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="22.0.1"
+        sha1="8d680ba5a623724d1fb0e81c36a790f023a6cede">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/release/support-annotations-23.1.1_4066074e682e59838966a46aa420a0ae83e5c2f6.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/3704cde579b628e84bc111bc21c618c5cf09c77d/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="d7c42c80f6509b9ea4db28ca7859ffae08ec5741">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_1baf075fac1491210a16121af95c6ee17ea9f8bc.jar" />
+    </item>
+    <item
+        is-multidex="false"
+        jar="/home/michael/.android/build-cache/2899aa115ed6e46fe16bf5507cb568d47c2c6d7e/output/jars/classes.jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.2"
+        sha1="02741d05d4b697fba5e279e9881aaa1da0ca7c7f">
+        <dex dex="/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/pre-dexed/debug/classes_77cd2e3277b2e612b814954a549b36085c52b200.jar" />
+    </item>
+
+</items>

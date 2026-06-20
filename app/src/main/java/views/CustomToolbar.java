@@ -75,7 +75,7 @@ public class CustomToolbar extends Toolbar{
 
 		if(v instanceof ImageView) {
 
-			if (v.getId()!=R.id.backdrop) {
+			if (v.getId()!=R.id.backdrop && v.getId()!=R.id.browser_security_icon) {
 				((ImageView) v).getDrawable().setAlpha(255);
 				((ImageView) v).getDrawable().setColorFilter(colorFilter);
 			}

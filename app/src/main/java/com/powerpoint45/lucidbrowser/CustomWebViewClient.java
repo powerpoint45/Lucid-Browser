@@ -32,7 +32,7 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.powerpoint45.lucidbrowserpro.R;
@@ -111,7 +111,6 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                         .parse(url));
                 intent.putExtra("tabNumber", activityRef.get().getTabNumber());
                 activityRef.get().startActivity(intent);
-                System.out.println("Play Store!!");
                 return true;
             } catch (Exception e) {
                 e.printStackTrace();
@@ -386,11 +385,18 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
 
     @Override
     public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-        super.onReceivedSslError(view, handler, error);
+        // Silently cancel SSL errors from third-party subresources (ads, trackers).
+        // Only prompt the user when the error is on the same host as the main page.
+        try {
+            String errorHost = new java.net.URL(error.getUrl()).getHost();
+            String mainHost  = view.getUrl() != null ? new java.net.URL(view.getUrl()).getHost() : "";
+            if (!errorHost.equals(mainHost)) {
+                handler.cancel();
+                return;
+            }
+        } catch (Exception ignored) {}
 
         int errorCode = error.getPrimaryError();
-        System.out.println("SSL ERROR " + errorCode + " DETECTED");
-
         sslCertificateErrorDialog(view, handler, error, errorCode);
     }
 
@@ -465,69 +471,73 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                 if (host != null && !sslPreferences.contains(host)) {
 
 
-                    String sslWarning = activityRef.get().getResources().getString(
-                            R.string.sslWebsiteWarning);
-                    String proceedQuestion = activityRef.get().getResources().getString(
-                            R.string.sslProceedQuestion);
+                     String sslWarning = activityRef.get().getResources().getString(
+                             R.string.sslWebsiteWarning);
+                     String proceedQuestion = activityRef.get().getResources().getString(
+                             R.string.sslProceedQuestion);
 
-                    String urlDisplay = url;
-                    if (urlDisplay.length()>500)
-                        urlDisplay=urlDisplay.substring(0,500)+"...";
+                     String urlDisplay = url;
+                     if (urlDisplay.length()>500)
+                         urlDisplay=urlDisplay.substring(0,500)+"...";
 
-                    if (errorCode == SslError.SSL_UNTRUSTED) {
-                        msg = String.format(
-                                activityRef.get().getResources().getString(
-                                        R.string.sslUntrustedMessage), urlDisplay);
+                     if (errorCode == SslError.SSL_UNTRUSTED) {
+                         msg = String.format(
+                                 activityRef.get().getResources().getString(
+                                         R.string.sslUntrustedMessage), urlDisplay);
 
-                        title = String
-                                .format(activityRef.get().getResources().getString(
-                                        R.string.sslUntrustedTitle), urlDisplay);
-                    } else if (errorCode == SslError.SSL_IDMISMATCH) {
-                        String issuedTo = error.getCertificate().getIssuedTo()
-                                .getCName();
-                        msg = String.format(
-                                activityRef.get().getResources().getString(
-                                        R.string.sslIdMismatchMessage), urlDisplay,
-                                issuedTo);
+                         title = String
+                                 .format(activityRef.get().getResources().getString(
+                                         R.string.sslUntrustedTitle), urlDisplay);
+                     } else if (errorCode == SslError.SSL_IDMISMATCH) {
+                         String issuedTo = error.getCertificate().getIssuedTo()
+                                 .getCName();
+                         msg = String.format(
+                                 activityRef.get().getResources().getString(
+                                         R.string.sslIdMismatchMessage), urlDisplay,
+                                 issuedTo);
 
-                        title = String.format(
-                                activityRef.get().getResources().getString(
-                                        R.string.sslIdMismatchTitle), urlDisplay);
-                    } else if (errorCode == SslError.SSL_DATE_INVALID) {
+                         title = String.format(
+                                 activityRef.get().getResources().getString(
+                                         R.string.sslIdMismatchTitle), urlDisplay);
+                     } else if (errorCode == SslError.SSL_DATE_INVALID) {
 
-                        Date currentDate = Calendar.getInstance().getTime();
-                        Date expiredOn = error.getCertificate()
-                                .getValidNotAfterDate();
+                         Date currentDate = Calendar.getInstance().getTime();
+                         Date expiredOn = error.getCertificate()
+                                 .getValidNotAfterDate();
 
-                        if (currentDate.after(expiredOn)) {
+                         if (currentDate.after(expiredOn)) {
 
-                            msg = String.format(
-                                    activityRef.get().getResources().getString(
-                                            R.string.sslExpiredMessage), urlDisplay,
-                                    expiredOn.toString());
+                             msg = String.format(
+                                     activityRef.get().getResources().getString(
+                                             R.string.sslExpiredMessage), urlDisplay,
+                                     expiredOn.toString());
 
-                            title = String.format(
-                                    activityRef.get().getResources().getString(
-                                            R.string.sslExpiredTitle), urlDisplay);
-                        } else {
-                            Date validFrom = error.getCertificate()
-                                    .getValidNotBeforeDate();
-                            msg = String.format(
-                                    activityRef.get().getResources().getString(
-                                            R.string.sslNotYetValidMessage), urlDisplay,
-                                    validFrom.toString());
+                             title = String.format(
+                                     activityRef.get().getResources().getString(
+                                             R.string.sslExpiredTitle), urlDisplay);
+                         } else {
+                             Date validFrom = error.getCertificate()
+                                     .getValidNotBeforeDate();
+                             msg = String.format(
+                                     activityRef.get().getResources().getString(
+                                             R.string.sslNotYetValidMessage), urlDisplay,
+                                     validFrom.toString());
 
-                            title = String.format(
-                                    activityRef.get().getResources().getString(
-                                            R.string.sslNotYetValidTitle), urlDisplay);
+                             title = String.format(
+                                     activityRef.get().getResources().getString(
+                                             R.string.sslNotYetValidTitle), urlDisplay);
 
-                        }
+                         }
 
-                    }
+                     }
 
 
-                    showSSLSnack(msg + " " + sslWarning + "\n\n" + proceedQuestion, title, handler, host);
-                }
+                     showSSLSnack(msg + " " + sslWarning + "\n\n" + proceedQuestion, title, handler, host);
+                 } else if (host != null && sslPreferences.contains(host)) {
+                     handler.proceed();
+                 } else {
+                     handler.cancel();
+                 }
             }
         }
 
@@ -568,7 +578,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
      * @param host ssl host source of error
      */
         public void showSSLSnack(String message, String title, final SslErrorHandler handler, final String host){
-            RelativeLayout rl = (RelativeLayout) activityRef.get().getLayoutInflater().inflate(R.layout.ssl_snack, null);
+            LinearLayout rl = (LinearLayout) activityRef.get().getLayoutInflater().inflate(R.layout.ssl_snack, null);
             ((TextView)rl.findViewById(R.id.title)).setText(title);
 
             ((TextView)rl.findViewById(R.id.message)).setText(message);

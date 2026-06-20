@@ -1,56 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ssl_snack"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/ssl_snack"
-    android:background="@color/material_dark_blue">
+    android:orientation="vertical"
+    android:background="@color/surface_elevated"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="8dp">
 
     <TextView
         android:id="@+id/title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="4dp"
         android:text="@string/sslExpiredTitle"
-        android:textColor="@color/white"
-        android:textStyle="bold" />
+        android:textColor="@color/holo_red_light"
+        android:fontFamily="sans-serif-medium"
+        android:textSize="14sp"
+        android:layout_marginBottom="4dp"/>
 
     <TextView
         android:id="@+id/message"
-        android:layout_below="@id/title"
-        android:textColor="@color/white"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="4dp"
-        android:text="@string/sslNotYetValidMessage" />
+        android:text="@string/sslNotYetValidMessage"
+        android:textColor="@color/text_secondary"
+        android:fontFamily="sans-serif"
+        android:textSize="12sp"
+        android:layout_marginBottom="10dp"/>
 
     <LinearLayout
-        android:layout_below="@id/message"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
         android:weightSum="2">
-
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/cancel_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:foreground="?selectableItemBackground"
-            android:background="@color/holo_blue_dark"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
             android:layout_weight="1"
-            android:textColor="@color/white"
-            android:text="@android:string/cancel" />
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/popup_card_bg"
+            android:foreground="?selectableItemBackground"
+            android:textColor="@color/text_secondary"
+            android:fontFamily="sans-serif-medium"
+            android:textSize="13sp"
+            android:text="@android:string/cancel"/>
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/accept_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:foreground="?selectableItemBackground"
-            android:background="@color/holo_blue_dark"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
             android:layout_weight="1"
-            android:textColor="@color/white"
-            android:text="@string/ok" />
+            android:background="@drawable/accent_pill"
+            android:foreground="?selectableItemBackground"
+            android:textColor="@android:color/white"
+            android:fontFamily="sans-serif-medium"
+            android:textSize="13sp"
+            android:text="@string/ok"/>
+
     </LinearLayout>
-</RelativeLayout>
+
+</LinearLayout>

@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PorterDuff.Mode;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -92,10 +93,37 @@ public class BrowserImageAdapter extends BaseAdapter{
 		viewHolder.closeButton.setTag(pos);
 		if (pos==activity.webWindows.size()){
 			viewHolder.tabIcon.setVisibility(View.VISIBLE);
-			viewHolder.tabStatus.setText("");
+			viewHolder.tabStatus.setText(R.string.new_window);
 			viewHolder.closeButton.setVisibility(View.GONE);
+
+			// Circle container around the + icon
+			int sizePx = Math.round(36 * activity.getResources().getDisplayMetrics().density);
+			ViewGroup.LayoutParams lp = viewHolder.tabIcon.getLayoutParams();
+			lp.width = sizePx;
+			lp.height = sizePx;
+			viewHolder.tabIcon.setLayoutParams(lp);
+			viewHolder.tabIcon.setBackgroundResource(R.drawable.new_tab_btn_bg);
+			// Mutate so we don't affect other views sharing this drawable
+			GradientDrawable circleBg = (GradientDrawable) viewHolder.tabIcon.getBackground().mutate();
+			if ("w".equals(Properties.sidebarProp.theme)) {
+				circleBg.setColor(Color.WHITE);
+			} else {
+				circleBg.setColor(activity.getResources().getColor(R.color.accent_soft));
+			}
+			int pad = Math.round(12 * activity.getResources().getDisplayMetrics().density);
+			viewHolder.tabIcon.setPadding(pad, pad, pad, pad);
+			viewHolder.tabIcon.setColorFilter(activity.getResources().getColor(R.color.accent_primary), Mode.SRC_IN);
 		}
 		else{
+			// Restore to normal tab row dimensions
+			int sizePx = Math.round(20 * activity.getResources().getDisplayMetrics().density);
+			ViewGroup.LayoutParams lp = viewHolder.tabIcon.getLayoutParams();
+			lp.width = sizePx;
+			lp.height = sizePx;
+			viewHolder.tabIcon.setLayoutParams(lp);
+			viewHolder.tabIcon.setBackground(null);
+			viewHolder.tabIcon.setPadding(0, 0, 0, 0);
+			viewHolder.tabIcon.clearColorFilter();
 			viewHolder.tabIcon.setVisibility(View.GONE);
 			viewHolder.closeButton.setVisibility(View.VISIBLE);
 

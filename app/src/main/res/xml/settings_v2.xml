@@ -30,7 +30,6 @@
                 android:key="holodark"
                 android:summary="@string/holoDarkSummary"
                 android:title="@string/holoDarkTitle" />
-
             <CheckBoxPreference
                 android:defaultValue="true"
                 android:key="enablequicktabs"

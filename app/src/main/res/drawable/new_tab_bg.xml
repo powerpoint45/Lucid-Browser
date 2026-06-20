@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deep night sky — subtle vertical fade -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#060A10"
+        android:centerColor="#090F1C"
+        android:endColor="#060A10"
+        android:angle="270"/>
+</shape>

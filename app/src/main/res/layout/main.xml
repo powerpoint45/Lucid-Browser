@@ -1,89 +1,90 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	android:layout_width="match_parent"
-	android:fitsSystemWindows="true"
-	android:layout_height="match_parent"
-	xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:layout_width="match_parent"
+    android:fitsSystemWindows="true"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-	<androidx.drawerlayout.widget.DrawerLayout
-		android:id="@+id/drawer_layout"
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-		android:layout_width="match_parent"
-		android:layout_height="match_parent">
+        <!-- Main content area -->
+        <FrameLayout
+            android:id="@+id/outer_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-		<FrameLayout
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipe_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-			android:id="@+id/outer_layout"
-			android:layout_width="match_parent"
-			android:layout_height="match_parent">
+                <FrameLayout
+                    android:id="@+id/content_frame"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
 
-			<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-				android:id="@+id/swipe_refresh"
-				android:layout_width="match_parent"
-				android:layout_height="match_parent">
+                    <!-- Bottom tab strip -->
+                    <LinearLayout
+                        android:layout_gravity="bottom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
-				<!-- Main frame content goes here -->
-				<FrameLayout
+                        <HorizontalScrollView
+                            android:id="@+id/tabs_sv"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fillViewport="true"
+                            android:scrollbars="none"
+                            android:overScrollMode="never"
+                            android:background="@drawable/tab_strip_bg"
+                            android:elevation="6dp">
 
-					android:id="@+id/content_frame"
-					android:layout_width="match_parent"
-					android:layout_height="match_parent">
-					<!-- Add any scrollable or content views -->
-					<LinearLayout
-						android:layout_gravity="bottom"
-						android:layout_width="match_parent"
-						android:layout_height="wrap_content">
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/tabs_cg"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:paddingTop="6dp"
+                                android:paddingBottom="6dp"
+                                android:animateLayoutChanges="true"
+                                style="@style/Widget.MaterialComponents.ChipGroup"
+                                app:singleSelection="true"
+                                app:selectionRequired="true"
+                                app:singleLine="true"/>
 
-						<HorizontalScrollView
-							android:id="@+id/tabs_sv"
+                        </HorizontalScrollView>
 
-							android:layout_width="match_parent"
-							android:layout_height="wrap_content"
-							android:fillViewport="true">
+                    </LinearLayout>
 
-							<com.google.android.material.chip.ChipGroup
-								android:id="@+id/tabs_cg"
-								android:layout_width="wrap_content"
-								android:layout_height="wrap_content"
-								android:padding="5dp"
-								android:animateLayoutChanges="true"
-								style="@style/Widget.MaterialComponents.ChipGroup"
-								app:singleSelection="true"
-								app:selectionRequired="true"
-								app:singleLine="true">
-							</com.google.android.material.chip.ChipGroup>
+                </FrameLayout>
 
-						</HorizontalScrollView>
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-					</LinearLayout>
+        </FrameLayout>
 
-				</FrameLayout>
-			</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-		</FrameLayout>
+        <!-- Navigation drawer (tab sidebar) -->
+        <ListView
+            android:id="@+id/right_drawer"
+            android:layout_width="280dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:choiceMode="singleChoice"
+            android:divider="@color/divider_color"
+            android:dividerHeight="0.5dp"
+            android:background="@color/surface_card"/>
 
-		<!-- The navigation drawer -->
-		<ListView
-			android:id="@+id/right_drawer"
-			android:layout_width="250dp"
-			android:layout_height="match_parent"
-			android:layout_gravity="end"
-			android:choiceMode="singleChoice"
-			android:divider="@null"
-			android:dividerHeight="0dp"/>
-	</androidx.drawerlayout.widget.DrawerLayout>
+    </androidx.drawerlayout.widget.DrawerLayout>
 
-
-
-
-
-
-
-	<views.CustomToolbar
-		android:id="@+id/toolbar"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		app:contentInsetLeft="0dp"
-		app:contentInsetStart="0dp"/>
-
-
+    <!-- Toolbar overlaid on top -->
+    <views.CustomToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:contentInsetLeft="0dp"
+        app:contentInsetStart="0dp"/>
 
 </FrameLayout>

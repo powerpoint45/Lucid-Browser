@@ -1,43 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_gravity="center_horizontal"
-    android:paddingTop="5dp">
+    android:gravity="center"
+    android:paddingTop="8dp">
 
-	<LinearLayout
-        android:layout_width="130dp"
+    <LinearLayout
+        android:layout_width="160dp"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:background="@drawable/round_edges_white"
-        android:padding="5dp"
-        android:orientation="vertical" >
+        android:background="@drawable/popup_card_bg"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:clipToOutline="true">
 
-        
         <Button
-		   android:id="@+id/copyurlbutton"
-		   android:layout_width="fill_parent"
-		   android:textColor="@android:color/black"
-		   android:text="@string/copyurl"
-		   android:background="@android:color/transparent"
-		   android:layout_height="40dp"
-		   android:onClick="copyURLButtonClicked" />
+            android:id="@+id/copyurlbutton"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="?selectableItemBackground"
+            android:text="@string/copyurl"
+            android:textColor="@color/text_primary"
+            android:fontFamily="sans-serif"
+            android:textSize="14sp"
+            android:gravity="center|start"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:onClick="copyURLButtonClicked"/>
 
         <Button
             android:id="@+id/pastebutton"
-            android:layout_width="fill_parent"
-            android:layout_height="40dp"
-            android:background="@android:color/transparent"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="?selectableItemBackground"
             android:onClick="copyURLButtonClicked"
             android:text="@android:string/paste"
-            android:textColor="@android:color/black" />
-        
+            android:textColor="@color/text_primary"
+            android:fontFamily="sans-serif"
+            android:textSize="14sp"
+            android:gravity="center|start"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"/>
+
     </LinearLayout>
 
-
-
-
- </LinearLayout>
+</LinearLayout>

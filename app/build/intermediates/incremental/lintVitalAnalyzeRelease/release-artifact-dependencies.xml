@@ -1,6 +1,6 @@
 <dependencies>
   <compile
-      roots="androidx.room:room-common:2.6.1@jar,androidx.room:room-runtime:2.6.1@aar,com.google.android.material:material:1.12.0@aar,androidx.appcompat:appcompat-resources:1.7.1@aar,androidx.constraintlayout:constraintlayout:2.0.1@aar,androidx.appcompat:appcompat:1.7.1@aar,com.github.amlcurran.showcaseview:library:5.4.3@aar,androidx.legacy:legacy-support-v4:1.0.0@aar,androidx.legacy:legacy-support-core-ui:1.0.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,com.github.curioustechizen.android-ago:library:1.3.4@aar,com.github.bumptech.glide:glide:4.11.0@aar,androidx.multidex:multidex:2.0.0@aar,androidx.viewpager2:viewpager2:1.0.0@aar,androidx.fragment:fragment:1.5.4@aar,androidx.fragment:fragment:1.5.4@aar,androidx.activity:activity:1.8.0@aar,androidx.coordinatorlayout:coordinatorlayout:1.1.0@aar,androidx.recyclerview:recyclerview:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.slidingpanelayout:slidingpanelayout:1.0.0@aar,androidx.customview:customview:1.1.0@aar,androidx.dynamicanimation:dynamicanimation:1.0.0@aar,androidx.transition:transition:1.5.0@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,androidx.legacy:legacy-support-core-utils:1.0.0@aar,androidx.loader:loader:1.0.0@aar,androidx.lifecycle:lifecycle-livedata:2.6.2@aar,androidx.lifecycle:lifecycle-common:2.6.2@jar,androidx.lifecycle:lifecycle-livedata-core:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2@aar,androidx.core:core-ktx:1.13.0@aar,androidx.media:media:1.0.0@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.0.0@aar,androidx.asynclayoutinflater:asynclayoutinflater:1.0.0@aar,androidx.core:core:1.13.0@aar,androidx.core:core:1.13.0@aar,androidx.annotation:annotation-experimental:1.4.0@aar,androidx.savedstate:savedstate:1.2.1@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar,androidx.sqlite:sqlite-framework:2.4.0@aar,androidx.sqlite:sqlite:2.4.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.cardview:cardview:1.0.0@aar,com.github.bumptech.glide:gifdecoder:4.11.0@aar,androidx.exifinterface:exifinterface:1.0.0@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.arch.core:core-runtime:2.2.0@aar,androidx.arch.core:core-common:2.2.0@jar,androidx.interpolator:interpolator:1.0.0@aar,androidx.documentfile:documentfile:1.0.0@aar,androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar,androidx.print:print:1.0.0@aar,androidx.annotation:annotation-jvm:1.6.0@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22@jar,org.jetbrains.kotlin:kotlin-stdlib:1.8.22@jar,org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22@jar,org.jetbrains:annotations:13.0@jar,androidx.resourceinspection:resourceinspection-annotation:1.0.1@jar,androidx.constraintlayout:constraintlayout-solver:2.0.1@jar,com.github.bumptech.glide:disklrucache:4.11.0@jar,com.github.bumptech.glide:annotations:4.11.0@jar">
+      roots="androidx.room:room-common:2.6.1@jar,androidx.room:room-runtime:2.6.1@aar,com.google.android.material:material:1.12.0@aar,androidx.preference:preference:1.2.1@aar,androidx.appcompat:appcompat-resources:1.7.1@aar,androidx.constraintlayout:constraintlayout:2.0.1@aar,androidx.appcompat:appcompat:1.7.1@aar,com.github.amlcurran.showcaseview:library:5.4.3@aar,androidx.legacy:legacy-support-v4:1.0.0@aar,androidx.legacy:legacy-support-core-ui:1.0.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,com.github.curioustechizen.android-ago:library:1.3.4@aar,com.github.bumptech.glide:glide:4.11.0@aar,androidx.multidex:multidex:2.0.0@aar,androidx.viewpager2:viewpager2:1.0.0@aar,androidx.fragment:fragment-ktx:1.3.6@aar,androidx.fragment:fragment:1.5.4@aar,androidx.fragment:fragment:1.5.4@aar,androidx.activity:activity-ktx:1.8.0@aar,androidx.activity:activity:1.8.0@aar,androidx.coordinatorlayout:coordinatorlayout:1.1.0@aar,androidx.recyclerview:recyclerview:1.1.0@aar,androidx.slidingpanelayout:slidingpanelayout:1.2.0@aar,androidx.slidingpanelayout:slidingpanelayout:1.2.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.customview:customview:1.1.0@aar,androidx.dynamicanimation:dynamicanimation:1.0.0@aar,androidx.transition:transition:1.5.0@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,androidx.legacy:legacy-support-core-utils:1.0.0@aar,androidx.loader:loader:1.0.0@aar,androidx.lifecycle:lifecycle-livedata:2.6.2@aar,androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2@aar,androidx.lifecycle:lifecycle-runtime-ktx:2.6.2@aar,androidx.lifecycle:lifecycle-common:2.6.2@jar,androidx.lifecycle:lifecycle-livedata-core:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2@aar,androidx.core:core-ktx:1.13.0@aar,androidx.media:media:1.0.0@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.0.0@aar,androidx.asynclayoutinflater:asynclayoutinflater:1.0.0@aar,androidx.core:core:1.13.0@aar,androidx.core:core:1.13.0@aar,androidx.annotation:annotation-experimental:1.4.0@aar,androidx.savedstate:savedstate-ktx:1.2.1@aar,androidx.savedstate:savedstate:1.2.1@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar,androidx.sqlite:sqlite-framework:2.4.0@aar,androidx.sqlite:sqlite:2.4.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.cardview:cardview:1.0.0@aar,com.github.bumptech.glide:gifdecoder:4.11.0@aar,androidx.exifinterface:exifinterface:1.0.0@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection-ktx:1.1.0@jar,androidx.collection:collection:1.1.0@jar,androidx.arch.core:core-runtime:2.2.0@aar,androidx.arch.core:core-common:2.2.0@jar,androidx.interpolator:interpolator:1.0.0@aar,androidx.documentfile:documentfile:1.0.0@aar,androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar,androidx.print:print:1.0.0@aar,androidx.annotation:annotation-jvm:1.6.0@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22@jar,org.jetbrains.kotlin:kotlin-stdlib:1.8.22@jar,org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22@jar,org.jetbrains:annotations:13.0@jar,androidx.resourceinspection:resourceinspection-annotation:1.0.1@jar,androidx.constraintlayout:constraintlayout-solver:2.0.1@jar,com.github.bumptech.glide:disklrucache:4.11.0@jar,com.github.bumptech.glide:annotations:4.11.0@jar">
     <dependency
         name="androidx.room:room-common:2.6.1@jar"
         simpleName="androidx.room:room-common"/>
@@ -10,6 +10,9 @@
     <dependency
         name="com.google.android.material:material:1.12.0@aar"
         simpleName="com.google.android.material:material"/>
+    <dependency
+        name="androidx.preference:preference:1.2.1@aar"
+        simpleName="androidx.preference:preference"/>
     <dependency
         name="androidx.appcompat:appcompat-resources:1.7.1@aar"
         simpleName="androidx.appcompat:appcompat-resources"/>
@@ -44,8 +47,14 @@
         name="androidx.viewpager2:viewpager2:1.0.0@aar"
         simpleName="androidx.viewpager2:viewpager2"/>
     <dependency
+        name="androidx.fragment:fragment-ktx:1.3.6@aar"
+        simpleName="androidx.fragment:fragment-ktx"/>
+    <dependency
         name="androidx.fragment:fragment:1.5.4@aar"
         simpleName="androidx.fragment:fragment"/>
+    <dependency
+        name="androidx.activity:activity-ktx:1.8.0@aar"
+        simpleName="androidx.activity:activity-ktx"/>
     <dependency
         name="androidx.activity:activity:1.8.0@aar"
         simpleName="androidx.activity:activity"/>
@@ -56,11 +65,11 @@
         name="androidx.recyclerview:recyclerview:1.1.0@aar"
         simpleName="androidx.recyclerview:recyclerview"/>
     <dependency
+        name="androidx.slidingpanelayout:slidingpanelayout:1.2.0@aar"
+        simpleName="androidx.slidingpanelayout:slidingpanelayout"/>
+    <dependency
         name="androidx.viewpager:viewpager:1.0.0@aar"
         simpleName="androidx.viewpager:viewpager"/>
-    <dependency
-        name="androidx.slidingpanelayout:slidingpanelayout:1.0.0@aar"
-        simpleName="androidx.slidingpanelayout:slidingpanelayout"/>
     <dependency
         name="androidx.customview:customview:1.1.0@aar"
         simpleName="androidx.customview:customview"/>
@@ -85,6 +94,15 @@
     <dependency
         name="androidx.lifecycle:lifecycle-livedata:2.6.2@aar"
         simpleName="androidx.lifecycle:lifecycle-livedata"/>
+    <dependency
+        name="androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2@aar"
+        simpleName="androidx.lifecycle:lifecycle-livedata-core-ktx"/>
+    <dependency
+        name="androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2@aar"
+        simpleName="androidx.lifecycle:lifecycle-viewmodel-ktx"/>
+    <dependency
+        name="androidx.lifecycle:lifecycle-runtime-ktx:2.6.2@aar"
+        simpleName="androidx.lifecycle:lifecycle-runtime-ktx"/>
     <dependency
         name="androidx.lifecycle:lifecycle-common:2.6.2@jar"
         simpleName="androidx.lifecycle:lifecycle-common"/>
@@ -119,6 +137,9 @@
         name="androidx.annotation:annotation-experimental:1.4.0@aar"
         simpleName="androidx.annotation:annotation-experimental"/>
     <dependency
+        name="androidx.savedstate:savedstate-ktx:1.2.1@aar"
+        simpleName="androidx.savedstate:savedstate-ktx"/>
+    <dependency
         name="androidx.savedstate:savedstate:1.2.1@aar"
         simpleName="androidx.savedstate:savedstate"/>
     <dependency
@@ -151,6 +172,9 @@
     <dependency
         name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"
         simpleName="androidx.versionedparcelable:versionedparcelable"/>
+    <dependency
+        name="androidx.collection:collection-ktx:1.1.0@jar"
+        simpleName="androidx.collection:collection-ktx"/>
     <dependency
         name="androidx.collection:collection:1.1.0@jar"
         simpleName="androidx.collection:collection"/>
@@ -201,7 +225,7 @@
         simpleName="com.github.bumptech.glide:annotations"/>
   </compile>
   <package
-      roots="androidx.room:room-common:2.6.1@jar,androidx.room:room-runtime:2.6.1@aar,com.google.android.material:material:1.12.0@aar,androidx.appcompat:appcompat-resources:1.7.1@aar,androidx.constraintlayout:constraintlayout:2.0.1@aar,androidx.appcompat:appcompat:1.7.1@aar,com.github.amlcurran.showcaseview:library:5.4.3@aar,androidx.legacy:legacy-support-v4:1.0.0@aar,androidx.legacy:legacy-support-core-ui:1.0.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,com.github.curioustechizen.android-ago:library:1.3.4@aar,com.github.bumptech.glide:glide:4.11.0@aar,androidx.multidex:multidex:2.0.0@aar,androidx.viewpager2:viewpager2:1.0.0@aar,androidx.fragment:fragment:1.5.4@aar,androidx.fragment:fragment:1.5.4@aar,androidx.activity:activity:1.8.0@aar,androidx.savedstate:savedstate:1.2.1@aar,androidx.emoji2:emoji2-views-helper:1.3.0@aar,androidx.emoji2:emoji2:1.3.0@aar,androidx.transition:transition:1.5.0@aar,androidx.dynamicanimation:dynamicanimation:1.0.0@aar,androidx.legacy:legacy-support-core-utils:1.0.0@aar,androidx.loader:loader:1.0.0@aar,androidx.lifecycle:lifecycle-livedata:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-process:2.6.2@aar,androidx.lifecycle:lifecycle-livedata-core:2.6.2@aar,androidx.lifecycle:lifecycle-common:2.6.2@jar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2@aar,androidx.core:core-ktx:1.13.0@aar,androidx.coordinatorlayout:coordinatorlayout:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.recyclerview:recyclerview:1.1.0@aar,androidx.slidingpanelayout:slidingpanelayout:1.0.0@aar,androidx.customview:customview:1.1.0@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,androidx.media:media:1.0.0@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.0.0@aar,androidx.asynclayoutinflater:asynclayoutinflater:1.0.0@aar,androidx.core:core:1.13.0@aar,androidx.core:core:1.13.0@aar,androidx.annotation:annotation-experimental:1.4.0@aar,androidx.arch.core:core-runtime:2.2.0@aar,androidx.sqlite:sqlite-framework:2.4.0@aar,androidx.sqlite:sqlite:2.4.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.profileinstaller:profileinstaller:1.3.1@aar,androidx.resourceinspection:resourceinspection-annotation:1.0.1@jar,androidx.cardview:cardview:1.0.0@aar,com.github.bumptech.glide:gifdecoder:4.11.0@aar,androidx.exifinterface:exifinterface:1.0.0@aar,androidx.arch.core:core-common:2.2.0@jar,androidx.startup:startup-runtime:1.1.1@aar,androidx.tracing:tracing:1.0.0@aar,androidx.interpolator:interpolator:1.0.0@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.concurrent:concurrent-futures:1.1.0@jar,androidx.documentfile:documentfile:1.0.0@aar,androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar,androidx.print:print:1.0.0@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22@jar,androidx.annotation:annotation-jvm:1.6.0@jar,org.jetbrains.kotlin:kotlin-stdlib:1.8.22@jar,com.google.errorprone:error_prone_annotations:2.15.0@jar,com.github.bumptech.glide:disklrucache:4.11.0@jar,com.github.bumptech.glide:annotations:4.11.0@jar,com.google.guava:listenablefuture:1.0@jar,org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22@jar,org.jetbrains:annotations:13.0@jar,androidx.constraintlayout:constraintlayout-solver:2.0.1@jar">
+      roots="androidx.room:room-common:2.6.1@jar,androidx.room:room-runtime:2.6.1@aar,com.google.android.material:material:1.12.0@aar,androidx.preference:preference:1.2.1@aar,androidx.appcompat:appcompat-resources:1.7.1@aar,androidx.constraintlayout:constraintlayout:2.0.1@aar,androidx.appcompat:appcompat:1.7.1@aar,com.github.amlcurran.showcaseview:library:5.4.3@aar,androidx.legacy:legacy-support-v4:1.0.0@aar,androidx.legacy:legacy-support-core-ui:1.0.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,androidx.drawerlayout:drawerlayout:1.2.0@aar,com.github.curioustechizen.android-ago:library:1.3.4@aar,com.github.bumptech.glide:glide:4.11.0@aar,androidx.multidex:multidex:2.0.0@aar,androidx.viewpager2:viewpager2:1.0.0@aar,androidx.fragment:fragment-ktx:1.3.6@aar,androidx.fragment:fragment:1.5.4@aar,androidx.fragment:fragment:1.5.4@aar,androidx.activity:activity-ktx:1.8.0@aar,androidx.activity:activity:1.8.0@aar,androidx.savedstate:savedstate-ktx:1.2.1@aar,androidx.savedstate:savedstate:1.2.1@aar,androidx.emoji2:emoji2-views-helper:1.3.0@aar,androidx.emoji2:emoji2:1.3.0@aar,androidx.slidingpanelayout:slidingpanelayout:1.2.0@aar,androidx.slidingpanelayout:slidingpanelayout:1.2.0@aar,androidx.transition:transition:1.5.0@aar,androidx.dynamicanimation:dynamicanimation:1.0.0@aar,androidx.legacy:legacy-support-core-utils:1.0.0@aar,androidx.loader:loader:1.0.0@aar,androidx.lifecycle:lifecycle-livedata:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar,androidx.lifecycle:lifecycle-runtime-ktx:2.6.2@aar,androidx.lifecycle:lifecycle-process:2.6.2@aar,androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2@aar,androidx.lifecycle:lifecycle-livedata-core:2.6.2@aar,androidx.lifecycle:lifecycle-common:2.6.2@jar,androidx.lifecycle:lifecycle-runtime:2.6.2@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2@aar,androidx.core:core-ktx:1.13.0@aar,androidx.coordinatorlayout:coordinatorlayout:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.recyclerview:recyclerview:1.1.0@aar,androidx.customview:customview:1.1.0@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,androidx.media:media:1.0.0@aar,androidx.window:window:1.0.0@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.0.0@aar,androidx.asynclayoutinflater:asynclayoutinflater:1.0.0@aar,androidx.core:core:1.13.0@aar,androidx.core:core:1.13.0@aar,androidx.annotation:annotation-experimental:1.4.0@aar,androidx.arch.core:core-runtime:2.2.0@aar,androidx.sqlite:sqlite-framework:2.4.0@aar,androidx.sqlite:sqlite:2.4.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.profileinstaller:profileinstaller:1.3.1@aar,androidx.resourceinspection:resourceinspection-annotation:1.0.1@jar,androidx.cardview:cardview:1.0.0@aar,com.github.bumptech.glide:gifdecoder:4.11.0@aar,androidx.exifinterface:exifinterface:1.0.0@aar,androidx.arch.core:core-common:2.2.0@jar,androidx.startup:startup-runtime:1.1.1@aar,androidx.tracing:tracing:1.0.0@aar,androidx.interpolator:interpolator:1.0.0@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection-ktx:1.1.0@jar,androidx.collection:collection:1.1.0@jar,androidx.concurrent:concurrent-futures:1.1.0@jar,androidx.documentfile:documentfile:1.0.0@aar,androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar,androidx.print:print:1.0.0@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22@jar,androidx.annotation:annotation-jvm:1.6.0@jar,org.jetbrains.kotlin:kotlin-stdlib:1.8.22@jar,com.google.errorprone:error_prone_annotations:2.15.0@jar,com.github.bumptech.glide:disklrucache:4.11.0@jar,com.github.bumptech.glide:annotations:4.11.0@jar,com.google.guava:listenablefuture:1.0@jar,org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22@jar,org.jetbrains:annotations:13.0@jar,androidx.constraintlayout:constraintlayout-solver:2.0.1@jar">
     <dependency
         name="androidx.room:room-common:2.6.1@jar"
         simpleName="androidx.room:room-common"/>
@@ -211,6 +235,9 @@
     <dependency
         name="com.google.android.material:material:1.12.0@aar"
         simpleName="com.google.android.material:material"/>
+    <dependency
+        name="androidx.preference:preference:1.2.1@aar"
+        simpleName="androidx.preference:preference"/>
     <dependency
         name="androidx.appcompat:appcompat-resources:1.7.1@aar"
         simpleName="androidx.appcompat:appcompat-resources"/>
@@ -245,11 +272,20 @@
         name="androidx.viewpager2:viewpager2:1.0.0@aar"
         simpleName="androidx.viewpager2:viewpager2"/>
     <dependency
+        name="androidx.fragment:fragment-ktx:1.3.6@aar"
+        simpleName="androidx.fragment:fragment-ktx"/>
+    <dependency
         name="androidx.fragment:fragment:1.5.4@aar"
         simpleName="androidx.fragment:fragment"/>
     <dependency
+        name="androidx.activity:activity-ktx:1.8.0@aar"
+        simpleName="androidx.activity:activity-ktx"/>
+    <dependency
         name="androidx.activity:activity:1.8.0@aar"
         simpleName="androidx.activity:activity"/>
+    <dependency
+        name="androidx.savedstate:savedstate-ktx:1.2.1@aar"
+        simpleName="androidx.savedstate:savedstate-ktx"/>
     <dependency
         name="androidx.savedstate:savedstate:1.2.1@aar"
         simpleName="androidx.savedstate:savedstate"/>
@@ -259,6 +295,9 @@
     <dependency
         name="androidx.emoji2:emoji2:1.3.0@aar"
         simpleName="androidx.emoji2:emoji2"/>
+    <dependency
+        name="androidx.slidingpanelayout:slidingpanelayout:1.2.0@aar"
+        simpleName="androidx.slidingpanelayout:slidingpanelayout"/>
     <dependency
         name="androidx.transition:transition:1.5.0@aar"
         simpleName="androidx.transition:transition"/>
@@ -275,11 +314,20 @@
         name="androidx.lifecycle:lifecycle-livedata:2.6.2@aar"
         simpleName="androidx.lifecycle:lifecycle-livedata"/>
     <dependency
+        name="androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2@aar"
+        simpleName="androidx.lifecycle:lifecycle-viewmodel-ktx"/>
+    <dependency
         name="androidx.lifecycle:lifecycle-viewmodel:2.6.2@aar"
         simpleName="androidx.lifecycle:lifecycle-viewmodel"/>
     <dependency
+        name="androidx.lifecycle:lifecycle-runtime-ktx:2.6.2@aar"
+        simpleName="androidx.lifecycle:lifecycle-runtime-ktx"/>
+    <dependency
         name="androidx.lifecycle:lifecycle-process:2.6.2@aar"
         simpleName="androidx.lifecycle:lifecycle-process"/>
+    <dependency
+        name="androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2@aar"
+        simpleName="androidx.lifecycle:lifecycle-livedata-core-ktx"/>
     <dependency
         name="androidx.lifecycle:lifecycle-livedata-core:2.6.2@aar"
         simpleName="androidx.lifecycle:lifecycle-livedata-core"/>
@@ -305,9 +353,6 @@
         name="androidx.recyclerview:recyclerview:1.1.0@aar"
         simpleName="androidx.recyclerview:recyclerview"/>
     <dependency
-        name="androidx.slidingpanelayout:slidingpanelayout:1.0.0@aar"
-        simpleName="androidx.slidingpanelayout:slidingpanelayout"/>
-    <dependency
         name="androidx.customview:customview:1.1.0@aar"
         simpleName="androidx.customview:customview"/>
     <dependency
@@ -319,6 +364,9 @@
     <dependency
         name="androidx.media:media:1.0.0@aar"
         simpleName="androidx.media:media"/>
+    <dependency
+        name="androidx.window:window:1.0.0@aar"
+        simpleName="androidx.window:window"/>
     <dependency
         name="androidx.swiperefreshlayout:swiperefreshlayout:1.0.0@aar"
         simpleName="androidx.swiperefreshlayout:swiperefreshlayout"/>
@@ -373,6 +421,9 @@
     <dependency
         name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"
         simpleName="androidx.versionedparcelable:versionedparcelable"/>
+    <dependency
+        name="androidx.collection:collection-ktx:1.1.0@jar"
+        simpleName="androidx.collection:collection-ktx"/>
     <dependency
         name="androidx.collection:collection:1.1.0@jar"
         simpleName="androidx.collection:collection"/>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">Webová stránka na adrese\n\n%1s\n\nmá certifikát SSL, který je platný pouze pro %2s.</string>
+	<string name="sslExpiredMessage" formatted="false">Webová stránka na adrese\n\n%1s\n\nmá certifikát SSL, jehož platnost vypršela. Platnost vypršela %2s.</string>
+	<string name="sslNotYetValidMessage" formatted="false">Webová stránka na adrese\n\n%1s\n\nmá certifikát SSL, který ještě není platný. Bude platný od %2s.</string>
+	<string name="sslUntrustedMessage" formatted="false">Webová stránka na adrese\n\n%s\n\nmá certifikát SSL s vlastním podpisem.</string>
+
+	<string name="sidebar_dark">Tmavý</string>
+	<string name="sidebar_light">Světlý</string>
+	<string name="menu_settings">Nastavení</string>
+	<string name="wallpaper_instructions">Vybrat akci</string>
+	<string name="search">Hledat</string>
+	<string name="bookmarks">Záložky</string>
+	<string name="home">Domů</string>
+	<string name="set_home">Nastavit jako domovskou stránku</string>
+	<string name="share">Sdílet</string>
+	<string name="saveimage">Uložit obrázek</string>
+	<string name="openinnewtab">Otevřít na nové kartě</string>
+	<string name="mainsettingstitle">Hlavní nastavení</string>
+	<string name="sidebarsettingstitle">Nastavení postranního panelu</string>
+	<string name="advancedsettingstitle">Rozšířené nastavení</string>
+	<string name="websettingstitle">Nastavení prohlížeče</string>
+
+	<string name="fullscreentitle">Celá obrazovka</string>
+	<string name="fullscreensummary">Zobrazit nebo skrýt stavový řádek</string>
+	<string name="transparentnavtitle">Průhledný navigační panel</string>
+	<string name="transparentnavsummary">Povolit nebo zakázat průhledný navigační panel</string>
+	<string name="transparentstatustitle">Průhledný stavový řádek</string>
+	<string name="transparentstatussummary">Povolit nebo zakázat průhledný stavový řádek</string>
+	<string name="sidebarthemetitle">Motiv postranního panelu</string>
+	<string name="sidebarthemesummary">Nastavit motiv postranního panelu</string>
+	<string name="resettitle">Obnovit výchozí nastavení</string>
+	<string name="resetsummary">Resetovat všechna nastavení na výchozí hodnoty</string>
+	<string name="showbackgroundonurlbartitle">Zobrazit pozadí na adresním řádku</string>
+	<string name="showbackgroundonurlbarsummary">Přidá pozadí k adresnímu řádku</string>
+	<string name="clearhistorytitle">Vymazat historii</string>
+	<string name="clearcachetitle">Vymazat mezipaměť</string>
+	<string name="clearcookiestitle">Smazat soubory cookie</string>
+	<string name="complete">Akce dokončena</string>
+	<string name="failed">Akce selhala</string>
+	<string name="savedimage">Obrázek uložen do</string>
+	<string name="cat_title_appearance">Vzhled</string>
+	<string name="cat_title_tools">Nástroje</string>
+	<string name="cat_title_setup">Nastavení</string>
+	<string name="urlbarcolortitle">Barva adresního řádku</string>
+	<string name="urlbarcolorsummary">Nastavit barvu pozadí adresního řádku</string>
+	<string name="clearonexittitle">Vymazat stopy prohlížeče při ukončení</string>
+	<string name="clearonexitsummary">Ukončení prohlížeče vymaže historii, mezipaměť a soubory cookie</string>
+	<string name="sidebar_custom">Vlastní</string>
+	<string name="sidebarcolortitle">Barva postranního panelu</string>
+	<string name="sidebarcolorsummary">Nastavit barvu postranního panelu</string>
+	<string name="sidebartextcolortitle">Barva textu postranního panelu</string>
+	<string name="sidebartextcolorsummary">Nastavit barvu textu postranního panelu</string>
+	<string name="desktopviewtitle">Povolit zobrazení plochy</string>
+	<string name="desktopviewsummary">Zobrazovat webové stránky jako v prohlížeči na ploše</string>
+	<string name="cat_title_content">Obsah</string>
+	<string name="enablecookies">Povolit soubory cookie</string>
+	<string name="enableimages">Načítat obrázky</string>
+	<string name="urlbardefault">Zadejte hledaný výraz nebo adresu</string>
+	<string name="font_size_title">Velikost písma</string>
+	<string name="font_size_summary">Nastavit velikost písma textu</string>
+	<string name="sidebar_switched_title">Přepnout pozici postranního panelu</string>
+	<string name="sidebar_switched_summary">Postranní panely si vymění strany na obrazovce</string>
+	<string name="exit">Ukončit</string>
+	<string name="copyurl">Kopírovat odkaz</string>
+	<string name="remove">Odebrat</string>
+	<string name="sslUntrustedTitle">Certifikát SSL není důvěryhodný</string>
+	<string name="sslIdMismatchTitle">Certifikát SSL není platný pro tuto webovou stránku</string>
+	<string name="sslExpiredTitle">Certifikát SSL vypršel</string>
+	<string name="sslNotYetValidTitle">Certifikát SSL ještě není platný</string>
+	<string name="sslWebsiteWarning">Webová stránka může být nebezpečná, protože certifikát nelze ověřit. Postupujte prosím opatrně.</string>
+	<string name="sslProceedQuestion">Chcete přijmout tento certifikát?</string>
+	<string name="close_tabs_on_exit_title">Zavřít karty při ukončení</string>
+	<string name="close_tabs_on_exit_summary">Ukončení prohlížeče zavře všechny karty</string>
+	<string name="edit">Upravit</string>
+	<string name="edit_bookmark">Upravit záložku</string>
+	<string name="toggle_desktop_mode">Přepnout režim plochy</string>
+	<string name="find_in_page">Najít na stránce</string>
+	<string name="confirm_exit_text">Opravdu chcete ukončit?</string>
+	<string name="exit_confirmation_title">Potvrzení ukončení</string>
+	<string name="exit_confirmation_summary">Zaškrtněte pro povolení potvrzení ukončení</string>
+	<string name="holoDarkTitle">Použít tmavý motiv</string>
+	<string name="holoDarkSummary">Zaškrtněte pro použití tmavého motivu v nastavení a záložkách (Nastavení se restartuje pro aplikování motivu)</string>
+	<string name="remove_browsing_traces">Odstranit stopy prohlížeče…</string>
+	<string name="disable_suggestions_title">Zakázat návrhy hledání</string>
+	<string name="add_bookmark_folder">Přidat novou složku</string>
+	<string name="add_bookmark_folder_hint">Zadat název nové složky…</string>
+	<string name="edit_bookmark_folder">Upravit složku záložek</string>
+	<string name="remove_bookmark_folder_confirm">Opravdu chcete odebrat tuto složku? Její obsah bude také smazán.</string>
+	<string name="bookmark_move">Přesunout</string>
+	<string name="move_here">PŘESUNOUT SEM</string>
+	<string name="step_browser_sidebar_title">Postranní panel prohlížeče</string>
+	<string name="step_browser_sidebar_summary">Přejeďte od okraje obrazovky pro přístup k postrannímu panelu prohlížeče</string>
+
+	<string name="search_engine">Vyhledávač</string>
+	<string name="download_started">Stahování zahájeno</string>
+	<string name="downloads">Stahování</string>
+	<string name="no_downloads_yet">Zatím žádné stahování</string>
+	<string name="file_not_found">Soubor nenalezen — mohl být přesunut nebo smazán</string>
+	<string name="no_app_to_open">Není k dispozici žádná aplikace pro otevření tohoto typu souboru</string>
+	<string name="clear_all_downloads_confirm">Odebrat celou historii stahování?</string>
+	<string name="clear_all">Vymazat vše</string>
+	<string name="clear_downloads_title">Vymazat historii stahování</string>
+	<string name="choose_upload">Vybrat soubor pro nahrání</string>
+	<string name="backup_title">Zadat název zálohy</string>
+	<string name="history">Historie</string>
+
+	<string name="no_bookmarks">Žádné záložky nebyly nalezeny</string>
+	<string name="export_bookmarks">Exportovat záložky</string>
+	<string name="import_bookmarks">Importovat záložky</string>
+	<string name="import_bookmarks_external">Importovat záložky z externích prohlížečů</string>
+	<string name="bookmark_settings">Nastavení záložek</string>
+	<string name="delete_bookmarks">Smazat všechny záložky</string>
+
+	<string name="export_bookmarks_summary">Exportovat záložky do souboru</string>
+	<string name="import_bookmarks_summary">Importovat záložky ze souboru</string>
+
+	<string name="actionbarcolortitle">Barva vyhledávacího řádku</string>
+	<string name="actionbarcolorsummary">Nastavit barvu vyhledávacího řádku</string>
+	<string name="actionbar_item_color_title">Barva položek vyhledávacího řádku</string>
+	<string name="actionbar_item_color_summary">Nastavit barvu položek ve vyhledávacím řádku</string>
+
+	<string name="searchbar_settings">Nastavení vyhledávacího řádku</string>
+	<string name="pause_history">Pozastavit historii</string>
+	<string name="resume_history">Obnovit historii</string>
+	<string name="history_paused">Historie pozastavena</string>
+	<string name="history_active">Historie aktivní</string>
+
+	<string name="adblock_hosts_file_loaded">Soubor hosts pro blokování reklam byl aktualizován!</string>
+	<string name="adblock_hosts_file_failed_to_load">Chyba při načítání hostů pro blokování reklam</string>
+	<string name="toggle_adblock">Přepnout blokování reklam</string>
+	<string name="adblock_settings">Nastavení blokování reklam</string>
+	<string name="update_hosts">Aktualizovat hosty pro blokování reklam</string>
+	<string name="update_hosts_summary">Získat nejnovější soubor hosts pro blokování reklam</string>
+	<string name="auto_update_hosts">Automaticky aktualizovat soubor hosts</string>
+	<string name="enable_ad_blocking">Aktivovat blokování reklam</string>
+	<string name="auto_update_hosts_summary">Aktualizovat soubor hosts každých 24 hodin</string>
+	<string name="hosts_attribution">Soubor hosts pro blokování reklam poskytuje AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">Rychle přepínejte mezi kartami ze spodní části obrazovky</string>
+	<string name="use_quick_tabs">Používat rychlé karty</string>
+
+	<string name="new_tab_title">Nová karta</string>
+	<string name="new_tab_welcome">Kam dál?</string>
+	<string name="quick_links">Rychlé odkazy</string>
+	<string name="new_tab_empty_hint">Otevřete kartu nebo zadejte adresu výše</string>
+	<string name="tab_count_label">%1$d karta</string>
+	<string name="private_browsing">Soukromý</string>
+	<string name="security_secure">Zabezpečeno</string>
+	<string name="security_insecure">Nezabezpečeno</string>
+	<string name="new_window">Nová karta</string>
+
+	<string name="settings_section_app_desc">Celá obrazovka, karty, tmavý motiv, ukončení</string>
+	<string name="settings_section_browser_desc">Obrázky, soubory cookie, velikost písma, vyhledávač</string>
+	<string name="settings_section_urlbar_desc">Barvy, pozadí, automatické doplňování</string>
+	<string name="settings_section_sidebar_desc">Motiv, rozvržení, zásuvka karet</string>
+	<string name="settings_section_adblock_desc">Blokovat reklamy, aktualizovat filtr hosts</string>
+	<string name="settings_section_bookmarks_desc">Importovat, exportovat, spravovat záložky</string>
+	<string name="settings_section_advanced_desc">Resetovat všechna nastavení na výchozí hodnoty</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

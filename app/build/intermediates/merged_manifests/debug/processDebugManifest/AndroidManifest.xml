@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.powerpoint45.lucidbrowserpro"
-    android:versionCode="77"
-    android:versionName="7.7" >
+    android:versionCode="79"
+    android:versionName="7.9" >
 
     <uses-sdk
         android:minSdkVersion="21"
@@ -86,6 +86,18 @@
             </intent-filter>
         </activity>
         <activity
+            android:name="com.powerpoint45.lucidbrowser.DownloadsActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="false"
+            android:label="@string/downloads"
+            android:theme="@style/BookmarksThemeDark" />
+        <activity
+            android:name="com.powerpoint45.lucidbrowser.SettingsActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="false"
+            android:label="@string/menu_settings"
+            android:theme="@style/SettingsActivityDark" />
+        <activity
             android:name="com.powerpoint45.lucidbrowser.SettingsV2"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:exported="false"
@@ -141,6 +153,13 @@
                 android:name="androidx.profileinstaller.ProfileInstallerInitializer"
                 android:value="androidx.startup" />
         </provider>
+
+        <uses-library
+            android:name="androidx.window.extensions"
+            android:required="false" />
+        <uses-library
+            android:name="androidx.window.sidecar"
+            android:required="false" />
 
         <receiver
             android:name="androidx.profileinstaller.ProfileInstallReceiver"

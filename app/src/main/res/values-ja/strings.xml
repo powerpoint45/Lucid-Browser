@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">ウェブページ\n\n%1s\n\nのSSL証明書は%2sにのみ有効です。</string>
+	<string name="sslExpiredMessage" formatted="false">ウェブページ\n\n%1s\n\nのSSL証明書は有効期限が切れています。%2sに期限切れになりました。</string>
+	<string name="sslNotYetValidMessage" formatted="false">ウェブページ\n\n%1s\n\nのSSL証明書はまだ有効ではありません。%2sから有効になります。</string>
+	<string name="sslUntrustedMessage" formatted="false">ウェブページ\n\n%s\n\nは自己署名SSL証明書を持っています。</string>
+
+	<string name="sidebar_dark">ダーク</string>
+	<string name="sidebar_light">ライト</string>
+	<string name="menu_settings">設定</string>
+	<string name="wallpaper_instructions">操作を選択</string>
+	<string name="search">検索</string>
+	<string name="bookmarks">ブックマーク</string>
+	<string name="home">ホーム</string>
+	<string name="set_home">ホームページとして設定</string>
+	<string name="share">共有</string>
+	<string name="saveimage">画像を保存</string>
+	<string name="openinnewtab">新しいタブで開く</string>
+	<string name="mainsettingstitle">メイン設定</string>
+	<string name="sidebarsettingstitle">サイドバー設定</string>
+	<string name="advancedsettingstitle">詳細設定</string>
+	<string name="websettingstitle">ブラウザ設定</string>
+
+	<string name="fullscreentitle">全画面表示</string>
+	<string name="fullscreensummary">ステータスバーを表示または非表示にする</string>
+	<string name="transparentnavtitle">透明ナビゲーションバー</string>
+	<string name="transparentnavsummary">透明ナビゲーションバーを有効または無効にする</string>
+	<string name="transparentstatustitle">透明ステータスバー</string>
+	<string name="transparentstatussummary">透明ステータスバーを有効または無効にする</string>
+	<string name="sidebarthemetitle">サイドバーテーマ</string>
+	<string name="sidebarthemesummary">サイドバーのテーマを設定する</string>
+	<string name="resettitle">設定をデフォルトに戻す</string>
+	<string name="resetsummary">すべての設定をデフォルト値にリセットする</string>
+	<string name="showbackgroundonurlbartitle">URLバーに背景を表示</string>
+	<string name="showbackgroundonurlbarsummary">URLバーに背景を追加する</string>
+	<string name="clearhistorytitle">履歴を消去</string>
+	<string name="clearcachetitle">キャッシュを消去</string>
+	<string name="clearcookiestitle">Cookieを削除</string>
+	<string name="complete">操作が完了しました</string>
+	<string name="failed">操作が失敗しました</string>
+	<string name="savedimage">画像を保存しました：</string>
+	<string name="cat_title_appearance">外観</string>
+	<string name="cat_title_tools">ツール</string>
+	<string name="cat_title_setup">セットアップ</string>
+	<string name="urlbarcolortitle">URLバーの色</string>
+	<string name="urlbarcolorsummary">URLバーの背景色を設定する</string>
+	<string name="clearonexittitle">終了時にブラウザの痕跡を消去</string>
+	<string name="clearonexitsummary">ブラウザを終了すると履歴、キャッシュ、Cookieが消去されます</string>
+	<string name="sidebar_custom">カスタム</string>
+	<string name="sidebarcolortitle">サイドバーの色</string>
+	<string name="sidebarcolorsummary">サイドバーの色を設定する</string>
+	<string name="sidebartextcolortitle">サイドバーのテキスト色</string>
+	<string name="sidebartextcolorsummary">サイドバーのテキスト色を設定する</string>
+	<string name="desktopviewtitle">デスクトップ表示を有効にする</string>
+	<string name="desktopviewsummary">デスクトップブラウザのようにウェブページを表示する</string>
+	<string name="cat_title_content">コンテンツ</string>
+	<string name="enablecookies">Cookieを許可</string>
+	<string name="enableimages">画像を読み込む</string>
+	<string name="urlbardefault">検索またはアドレスを入力</string>
+	<string name="font_size_title">フォントサイズ</string>
+	<string name="font_size_summary">テキストのフォントサイズを設定する</string>
+	<string name="sidebar_switched_title">サイドバーの位置を切り替え</string>
+	<string name="sidebar_switched_summary">サイドバーが画面の反対側に移動します</string>
+	<string name="exit">終了</string>
+	<string name="copyurl">リンクをコピー</string>
+	<string name="remove">削除</string>
+	<string name="sslUntrustedTitle">SSL証明書が信頼されていません</string>
+	<string name="sslIdMismatchTitle">SSL証明書がこのウェブページに対して有効ではありません</string>
+	<string name="sslExpiredTitle">SSL証明書の有効期限が切れています</string>
+	<string name="sslNotYetValidTitle">SSL証明書はまだ有効ではありません</string>
+	<string name="sslWebsiteWarning">証明書を検証できないため、このウェブページは安全でない可能性があります。ご注意ください。</string>
+	<string name="sslProceedQuestion">この証明書を受け入れますか？</string>
+	<string name="close_tabs_on_exit_title">終了時にタブを閉じる</string>
+	<string name="close_tabs_on_exit_summary">ブラウザを終了するとすべてのタブが閉じられます</string>
+	<string name="edit">編集</string>
+	<string name="edit_bookmark">ブックマークを編集</string>
+	<string name="toggle_desktop_mode">デスクトップモードを切り替え</string>
+	<string name="find_in_page">ページ内を検索</string>
+	<string name="confirm_exit_text">本当に終了しますか？</string>
+	<string name="exit_confirmation_title">終了の確認</string>
+	<string name="exit_confirmation_summary">終了時に確認を求めるには有効にする</string>
+	<string name="holoDarkTitle">ダークテーマを使用</string>
+	<string name="holoDarkSummary">設定とブックマークでダークテーマを使用するには有効にする（テーマを適用するために設定が再起動されます）</string>
+	<string name="remove_browsing_traces">ブラウザの痕跡を削除…</string>
+	<string name="disable_suggestions_title">検索候補を無効にする</string>
+	<string name="add_bookmark_folder">新しいフォルダを追加</string>
+	<string name="add_bookmark_folder_hint">新しいフォルダの名前を入力…</string>
+	<string name="edit_bookmark_folder">ブックマークフォルダを編集</string>
+	<string name="remove_bookmark_folder_confirm">このフォルダを本当に削除しますか？中のコンテンツも削除されます。</string>
+	<string name="bookmark_move">移動</string>
+	<string name="move_here">ここに移動</string>
+	<string name="step_browser_sidebar_title">ブラウザサイドバー</string>
+	<string name="step_browser_sidebar_summary">画面の端からスワイプしてブラウザサイドバーにアクセスする</string>
+
+	<string name="search_engine">検索エンジン</string>
+	<string name="download_started">ダウンロードを開始しました</string>
+	<string name="downloads">ダウンロード</string>
+	<string name="no_downloads_yet">ダウンロードはまだありません</string>
+	<string name="file_not_found">ファイルが見つかりません — 移動または削除された可能性があります</string>
+	<string name="no_app_to_open">このファイルタイプを開くアプリがありません</string>
+	<string name="clear_all_downloads_confirm">すべてのダウンロード履歴を削除しますか？</string>
+	<string name="clear_all">すべて消去</string>
+	<string name="clear_downloads_title">ダウンロード履歴を消去</string>
+	<string name="choose_upload">アップロードするファイルを選択</string>
+	<string name="backup_title">バックアップタイトルを入力</string>
+	<string name="history">履歴</string>
+
+	<string name="no_bookmarks">ブックマークが見つかりません</string>
+	<string name="export_bookmarks">ブックマークをエクスポート</string>
+	<string name="import_bookmarks">ブックマークをインポート</string>
+	<string name="import_bookmarks_external">外部ブラウザからブックマークをインポート</string>
+	<string name="bookmark_settings">ブックマーク設定</string>
+	<string name="delete_bookmarks">すべてのブックマークを削除</string>
+
+	<string name="export_bookmarks_summary">ブックマークをファイルにエクスポート</string>
+	<string name="import_bookmarks_summary">ファイルからブックマークをインポート</string>
+
+	<string name="actionbarcolortitle">検索バーの色</string>
+	<string name="actionbarcolorsummary">検索バーの色を設定する</string>
+	<string name="actionbar_item_color_title">検索バーのアイテム色</string>
+	<string name="actionbar_item_color_summary">検索バーのアイテムの色を設定する</string>
+
+	<string name="searchbar_settings">検索バー設定</string>
+	<string name="pause_history">履歴を一時停止</string>
+	<string name="resume_history">履歴を再開</string>
+	<string name="history_paused">履歴が一時停止中</string>
+	<string name="history_active">履歴がアクティブ</string>
+
+	<string name="adblock_hosts_file_loaded">広告ブロックのhostsファイルが更新されました！</string>
+	<string name="adblock_hosts_file_failed_to_load">広告ブロックのhostsの読み込みに失敗しました</string>
+	<string name="toggle_adblock">広告ブロックを切り替え</string>
+	<string name="adblock_settings">広告ブロック設定</string>
+	<string name="update_hosts">広告ブロックのhostsを更新</string>
+	<string name="update_hosts_summary">最新の広告ブロックhostsファイルを取得する</string>
+	<string name="auto_update_hosts">hostsファイルを自動更新</string>
+	<string name="enable_ad_blocking">広告ブロックを有効にする</string>
+	<string name="auto_update_hosts_summary">hostsファイルを24時間ごとに更新する</string>
+	<string name="hosts_attribution">広告ブロックhostsファイルはAdAway (github.com/AdAway/) より提供</string>
+	<string name="enable_tabs_summary">画面下部からタブを素早く切り替える</string>
+	<string name="use_quick_tabs">クイックタブを使用</string>
+
+	<string name="new_tab_title">新しいタブ</string>
+	<string name="new_tab_welcome">次はどこへ？</string>
+	<string name="quick_links">クイックリンク</string>
+	<string name="new_tab_empty_hint">タブを開くか、上のアドレスバーに入力してください</string>
+	<string name="tab_count_label">%1$d タブ</string>
+	<string name="private_browsing">プライベート</string>
+	<string name="security_secure">安全</string>
+	<string name="security_insecure">安全でない</string>
+	<string name="new_window">新しいタブ</string>
+
+	<string name="settings_section_app_desc">全画面、タブ、ダークモード、終了</string>
+	<string name="settings_section_browser_desc">画像、Cookie、フォントサイズ、検索エンジン</string>
+	<string name="settings_section_urlbar_desc">色、背景、オートコンプリート</string>
+	<string name="settings_section_sidebar_desc">テーマ、レイアウト、タブドロワー</string>
+	<string name="settings_section_adblock_desc">広告をブロック、hostsフィルターを更新</string>
+	<string name="settings_section_bookmarks_desc">ブックマークのインポート、エクスポート、管理</string>
+	<string name="settings_section_advanced_desc">すべての設定をデフォルトにリセット</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

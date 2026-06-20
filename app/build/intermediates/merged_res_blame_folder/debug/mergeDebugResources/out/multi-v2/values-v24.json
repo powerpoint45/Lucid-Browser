@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeDebugResources-36:/values-v24/values-v24.xml",
+            "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeDebugResources-44:/values-v24/values-v24.xml",
             "map": [
                 {
                     "source": "/home/michael/.gradle/caches/8.11.1/transforms/5644832a671ca94f97ac6a1a7806d536/transformed/appcompat-1.7.1/res/values-v24/values-v24.xml",

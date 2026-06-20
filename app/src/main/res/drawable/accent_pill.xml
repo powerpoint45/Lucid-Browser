@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aurora gradient: teal → violet -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="@color/accent_primary"
+        android:centerColor="@color/accent_mid"
+        android:endColor="@color/accent_secondary"
+        android:angle="135"/>
+    <corners android:radius="18dp"/>
+</shape>

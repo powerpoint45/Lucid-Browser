@@ -46,12 +46,13 @@ public class HistoryActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        if (Properties.appProp.darkTheme)
+        SharedPreferences p = PreferenceManager.getDefaultSharedPreferences(this);
+        if (p.getBoolean("holodark", false))
             setTheme(R.style.BookmarksThemeDark);
         else
             setTheme(R.style.BookmarksThemeLight);
+
+        super.onCreate(savedInstanceState);
 
         setContentView(R.layout.history_activity);
         recyclerView = findViewById(R.id.history_rv);
@@ -59,7 +60,8 @@ public class HistoryActivity extends AppCompatActivity {
         Toolbar tb = findViewById(R.id.h_toolbar);
         setSupportActionBar(tb);
         tb.setTitleTextColor(Color.WHITE);
-        tb.getOverflowIcon().setColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY);
+        if (tb.getOverflowIcon() != null)
+            tb.getOverflowIcon().setColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY);
 
         setActionBarTitle();
 
@@ -238,17 +240,20 @@ public class HistoryActivity extends AppCompatActivity {
             viewHolder.itemView.setOnLongClickListener(onLongClickListener);
 
             if (Properties.appProp.darkTheme) {
-                viewHolder.getHistoryUrl().setTextColor(Color.WHITE);
-                viewHolder.getHistoryTitle().setTextColor(Color.WHITE);
-                viewHolder.getHistoryTime().setTextColor(Color.WHITE);
+                viewHolder.getHistoryTitle().setTextColor(0xFFE2F0F5);
+                viewHolder.getHistoryUrl().setTextColor(0xFF7AAEC6);
+                viewHolder.getHistoryTime().setTextColor(0xFF4A7090);
+            } else {
+                viewHolder.getHistoryTitle().setTextColor(0xFF1C1B1F);
+                viewHolder.getHistoryUrl().setTextColor(0xFF49454F);
+                viewHolder.getHistoryTime().setTextColor(0xFF79747E);
             }
 
 
             try {
                 URL curURL = new URL(historyList.get(position).url);
                 Glide.with(HistoryActivity.this).asDrawable().load(curURL.getProtocol() + "://" + curURL.getHost() + "/favicon.ico").into(viewHolder.icon);
-            } catch (MalformedURLException e) {
-                throw new RuntimeException(e);
+            } catch (MalformedURLException ignored) {
             }
 
 
@@ -326,7 +331,6 @@ public class HistoryActivity extends AppCompatActivity {
                 builder.setView(modeList);
                 longPressDialog = builder.create();
                 longPressDialog.show();
-                System.out.println("LONG PRESSED");
                 return true;
             }
         };

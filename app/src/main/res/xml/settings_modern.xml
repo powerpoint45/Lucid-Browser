@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- ── App Settings ── -->
+    <PreferenceScreen
+        android:key="mainsettings"
+        android:title="@string/mainsettingstitle"
+        android:icon="@drawable/ic_settings">
+
+        <PreferenceCategory
+            android:key="mainsettings_appearance"
+            android:title="@string/cat_title_appearance">
+
+            <SwitchPreferenceCompat
+                android:key="fullscreen"
+                android:title="@string/fullscreentitle"
+                android:summary="@string/fullscreensummary"
+                android:defaultValue="false"/>
+
+            <SwitchPreferenceCompat
+                android:key="transparentnav"
+                android:title="@string/transparentnavtitle"
+                android:summary="@string/transparentnavsummary"
+                android:defaultValue="false"/>
+
+            <SwitchPreferenceCompat
+                android:key="transparentstatus"
+                android:title="@string/transparentstatustitle"
+                android:summary="@string/transparentstatussummary"
+                android:defaultValue="true"/>
+
+            <SwitchPreferenceCompat
+                android:key="holodark"
+                android:title="@string/holoDarkTitle"
+                android:summary="@string/holoDarkSummary"
+                android:defaultValue="false"/>
+
+            <SwitchPreferenceCompat
+                android:key="enablequicktabs"
+                android:title="@string/use_quick_tabs"
+                android:summary="@string/enable_tabs_summary"
+                android:defaultValue="true"/>
+
+        </PreferenceCategory>
+
+        <PreferenceCategory android:title="@string/cat_title_tools">
+            <SwitchPreferenceCompat
+                android:key="exitconfirmation"
+                android:title="@string/exit_confirmation_title"
+                android:summary="@string/exit_confirmation_summary"
+                android:defaultValue="false"/>
+        </PreferenceCategory>
+
+    </PreferenceScreen>
+
+    <!-- ── Browser Settings ── -->
+    <PreferenceScreen
+        android:key="websettingstitle"
+        android:title="@string/websettingstitle"
+        android:icon="@drawable/ic_public">
+
+        <PreferenceCategory android:title="@string/cat_title_content">
+
+            <SwitchPreferenceCompat
+                android:key="enableimages"
+                android:title="@string/enableimages"
+                android:defaultValue="true"/>
+
+            <SwitchPreferenceCompat
+                android:key="enablecookies"
+                android:title="@string/enablecookies"
+                android:defaultValue="true"/>
+
+            <PreferenceScreen android:key="remove_browsing_traces" android:title="@string/remove_browsing_traces">
+                <Preference
+                    android:key="clearbrowserhistory"
+                    android:title="@string/clearhistorytitle"/>
+                <Preference
+                    android:key="clearbrowsercache"
+                    android:title="@string/clearcachetitle"/>
+                <Preference
+                    android:key="clearbrowsercookies"
+                    android:title="@string/clearcookiestitle"/>
+                <Preference
+                    android:key="cleardownloads"
+                    android:title="@string/clear_downloads_title"/>
+                <SwitchPreferenceCompat
+                    android:key="clearonexit"
+                    android:title="@string/clearonexittitle"
+                    android:summary="@string/clearonexitsummary"
+                    android:defaultValue="false"/>
+            </PreferenceScreen>
+
+        </PreferenceCategory>
+
+        <PreferenceCategory android:title="@string/cat_title_appearance">
+
+            <SwitchPreferenceCompat
+                android:key="usedesktopview"
+                android:title="@string/desktopviewtitle"
+                android:summary="@string/desktopviewsummary"
+                android:defaultValue="false"/>
+
+            <androidx.preference.SeekBarPreference
+                android:key="webfontsize"
+                android:title="@string/font_size_title"
+                android:summary="@string/font_size_summary"
+                android:defaultValue="2"
+                android:max="4"/>
+
+        </PreferenceCategory>
+
+        <PreferenceCategory android:title="@string/cat_title_tools">
+
+            <ListPreference
+                android:key="setsearchengine"
+                android:title="@string/search_engine"
+                android:entries="@array/searchengines"
+                android:entryValues="@array/searchengines_values"
+                android:defaultValue="ec"/>
+
+            <SwitchPreferenceCompat
+                android:key="closetabsonexit"
+                android:title="@string/close_tabs_on_exit_title"
+                android:summary="@string/close_tabs_on_exit_summary"
+                android:defaultValue="false"/>
+
+        </PreferenceCategory>
+
+    </PreferenceScreen>
+
+    <!-- ── Search / URL Bar ── -->
+    <PreferenceScreen
+        android:key="searchbar_settings"
+        android:title="@string/searchbar_settings"
+        android:icon="@drawable/ic_search_settings">
+
+        <PreferenceCategory
+            android:key="searchbar_appearance"
+            android:title="@string/cat_title_appearance">
+
+            <preferences.ColorPickerPreferenceCompat
+                android:key="actionbarcolor"
+                android:title="@string/actionbarcolorsummary"
+                android:summary="@string/actionbarcolortitle"
+                android:defaultValue="@color/def_url_ab_bg"/>
+
+            <preferences.ColorPickerPreferenceCompat
+                android:key="textcolor"
+                android:title="@string/actionbar_item_color_title"
+                android:summary="@string/actionbar_item_color_summary"
+                android:defaultValue="@color/def_url_txt"/>
+
+            <SwitchPreferenceCompat
+                android:key="showbrowserbackdrop"
+                android:title="@string/showbackgroundonurlbartitle"
+                android:summary="@string/showbackgroundonurlbarsummary"
+                android:defaultValue="true"/>
+
+            <preferences.ColorPickerPreferenceCompat
+                android:key="urlbarcolor"
+                android:title="@string/urlbarcolortitle"
+                android:summary="@string/urlbarcolorsummary"
+                android:defaultValue="@color/urlfront"
+                android:dependency="showbrowserbackdrop"/>
+
+        </PreferenceCategory>
+
+        <PreferenceCategory android:title="@string/cat_title_tools">
+            <SwitchPreferenceCompat
+                android:key="disablesuggestions"
+                android:title="@string/disable_suggestions_title"
+                android:defaultValue="false"/>
+        </PreferenceCategory>
+
+    </PreferenceScreen>
+
+    <!-- ── Sidebar ── -->
+    <PreferenceScreen
+        android:key="sidebarsettings"
+        android:title="@string/sidebarsettingstitle"
+        android:icon="@drawable/ic_format_list_bulleted">
+
+        <PreferenceCategory
+            android:key="sideappearance"
+            android:title="@string/cat_title_appearance">
+
+            <ListPreference
+                android:key="sidebartheme"
+                android:title="@string/sidebarthemetitle"
+                android:summary="@string/sidebarthemesummary"
+                android:entries="@array/sidebarthemes"
+                android:entryValues="@array/sidebartheme_values"
+                android:defaultValue="w"/>
+
+            <preferences.ColorPickerPreferenceCompat
+                android:key="sidebarcolor"
+                android:title="@string/sidebarcolortitle"
+                android:summary="@string/sidebarcolorsummary"
+                android:defaultValue="@android:color/black"/>
+
+            <preferences.ColorPickerPreferenceCompat
+                android:key="sidebartextcolor"
+                android:title="@string/sidebartextcolortitle"
+                android:summary="@string/sidebartextcolorsummary"
+                android:defaultValue="@android:color/white"/>
+
+            <SwitchPreferenceCompat
+                android:key="swapLayout"
+                android:title="@string/sidebar_switched_title"
+                android:summary="@string/sidebar_switched_summary"
+                android:defaultValue="false"/>
+
+        </PreferenceCategory>
+
+    </PreferenceScreen>
+
+    <!-- ── Ad Blocking ── -->
+    <PreferenceScreen
+        android:key="adblock_settings"
+        android:title="@string/adblock_settings"
+        android:icon="@drawable/ic_ads">
+
+        <SwitchPreferenceCompat
+            android:key="useadblocking"
+            android:title="@string/enable_ad_blocking"
+            android:defaultValue="true"/>
+
+        <SwitchPreferenceCompat
+            android:key="hosts_auto_update"
+            android:title="@string/auto_update_hosts"
+            android:summary="@string/auto_update_hosts_summary"
+            android:defaultValue="true"/>
+
+        <Preference
+            android:key="update_ad_hosts"
+            android:title="@string/update_hosts"
+            android:summary="@string/update_hosts_summary"/>
+
+        <Preference
+            android:summary="@string/hosts_attribution"
+            app:selectable="false"/>
+
+    </PreferenceScreen>
+
+    <!-- ── Bookmarks ── -->
+    <PreferenceScreen
+        android:key="browsersettings_tools"
+        android:title="@string/bookmark_settings"
+        android:icon="@drawable/ic_bookmark">
+
+        <Preference
+            android:key="bookmark_export"
+            android:title="@string/export_bookmarks"
+            android:summary="@string/export_bookmarks_summary"/>
+
+        <Preference
+            android:key="bookmark_import"
+            android:title="@string/import_bookmarks"
+            android:summary="@string/import_bookmarks_summary"/>
+
+        <Preference
+            android:key="import_bookmark_external"
+            android:title="@string/import_bookmarks_external"/>
+
+        <Preference
+            android:key="delete_bookmarks"
+            android:title="@string/delete_bookmarks"/>
+
+    </PreferenceScreen>
+
+    <!-- ── Advanced ── -->
+    <PreferenceScreen
+        android:key="advancedsettings"
+        android:title="@string/advancedsettingstitle"
+        android:icon="@drawable/ic_settings_applications">
+
+        <PreferenceCategory android:title="@string/cat_title_setup">
+            <Preference
+                android:key="reset"
+                android:title="@string/resettitle"
+                android:summary="@string/resetsummary"/>
+        </PreferenceCategory>
+
+    </PreferenceScreen>
+
+</PreferenceScreen>

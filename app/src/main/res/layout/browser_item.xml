@@ -1,52 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_gravity="center_vertical"
+    android:layout_height="52dp"
+    android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:layout_marginLeft="10dp"
-    >
+    android:paddingStart="16dp"
+    android:paddingEnd="4dp"
+    android:background="@drawable/sidebar_item_bg">
 
+    <!-- Tab favicon / icon -->
+    <ImageView
+        android:id="@+id/tab_icon"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginEnd="14dp"
+        android:src="@drawable/ic_new_window_holo_dark"
+        android:scaleType="fitCenter"
+        android:alpha="0.80"/>
+
+    <!-- Tab title -->
     <TextView
-        android:layout_marginLeft="10dp"
         android:id="@+id/tab_text"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_centerVertical="true"
-        android:layout_toLeftOf="@+id/close_tab_button"
-        android:fontFamily="sans-serif-light"
-        android:gravity="center_vertical"
+        android:layout_weight="1"
+        android:fontFamily="sans-serif"
         android:maxLines="1"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:scrollHorizontally="true"
         android:singleLine="true"
-        android:ellipsize="marquee"
-        android:marqueeRepeatLimit="marquee_forever"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:ellipsize="end"
+        android:textSize="13.5sp"
+        android:textColor="@color/text_primary"/>
 
+    <!-- Close button -->
     <ImageView
         android:id="@+id/close_tab_button"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_alignBottom="@+id/tab_text"
-        android:layout_alignParentRight="true"
-        android:layout_alignTop="@+id/tab_text"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="?selectableItemBackgroundBorderless"
         android:focusable="false"
         android:gravity="center"
         android:onClick="closeTab"
         android:src="@drawable/btn_toolbar_stop_loading_normal"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:alpha="0.5"
+        android:padding="10dp"/>
 
-    <ImageView
-        android:id="@+id/tab_icon"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true"
-        android:layout_margin="8dp"
-        android:src="@drawable/ic_new_window_holo_dark" />
-
-</RelativeLayout>
+</LinearLayout>

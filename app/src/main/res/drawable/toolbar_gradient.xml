@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar: dark top edge fading to midnight surface -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#08111E"
+        android:endColor="#060A10"
+        android:angle="270"/>
+</shape>

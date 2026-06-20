@@ -19,12 +19,13 @@ public class ActionBarControls {
 	public ActionBarControls(ActionBar ab, MainActivity activity){
 		actionBar = ab;
 		this.activity = activity;
-		activity.mainLayout.postDelayed(new Runnable() {
+		// Use post so show() runs after the first layout pass (toolbar.getHeight() is valid)
+		activity.mainLayout.post(new Runnable() {
 			@Override
 			public void run() {
 				show();
 			}
-		}, 10);
+		});
 	}
 
 	public void setColor(int c){

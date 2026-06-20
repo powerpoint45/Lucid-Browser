@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">Strona internetowa pod adresem\n\n%1s\n\nposiada certyfikat SSL ważny tylko dla %2s.</string>
+	<string name="sslExpiredMessage" formatted="false">Strona internetowa pod adresem\n\n%1s\n\nposiada wygasły certyfikat SSL. Wygasł %2s.</string>
+	<string name="sslNotYetValidMessage" formatted="false">Strona internetowa pod adresem\n\n%1s\n\nposiada certyfikat SSL, który jeszcze nie jest ważny. Będzie ważny od %2s.</string>
+	<string name="sslUntrustedMessage" formatted="false">Strona internetowa pod adresem\n\n%s\n\nposiada certyfikat SSL z własnym podpisem.</string>
+
+	<string name="sidebar_dark">Ciemny</string>
+	<string name="sidebar_light">Jasny</string>
+	<string name="menu_settings">Ustawienia</string>
+	<string name="wallpaper_instructions">Wybierz akcję</string>
+	<string name="search">Szukaj</string>
+	<string name="bookmarks">Zakładki</string>
+	<string name="home">Strona główna</string>
+	<string name="set_home">Ustaw jako stronę główną</string>
+	<string name="share">Udostępnij</string>
+	<string name="saveimage">Zapisz obraz</string>
+	<string name="openinnewtab">Otwórz w nowej karcie</string>
+	<string name="mainsettingstitle">Główne ustawienia</string>
+	<string name="sidebarsettingstitle">Ustawienia paska bocznego</string>
+	<string name="advancedsettingstitle">Zaawansowane ustawienia</string>
+	<string name="websettingstitle">Ustawienia przeglądarki</string>
+
+	<string name="fullscreentitle">Pełny ekran</string>
+	<string name="fullscreensummary">Pokaż lub ukryj pasek stanu</string>
+	<string name="transparentnavtitle">Przezroczysty pasek nawigacji</string>
+	<string name="transparentnavsummary">Włącz lub wyłącz przezroczysty pasek nawigacji</string>
+	<string name="transparentstatustitle">Przezroczysty pasek stanu</string>
+	<string name="transparentstatussummary">Włącz lub wyłącz przezroczysty pasek stanu</string>
+	<string name="sidebarthemetitle">Motyw paska bocznego</string>
+	<string name="sidebarthemesummary">Ustaw motyw paska bocznego</string>
+	<string name="resettitle">Przywróć ustawienia domyślne</string>
+	<string name="resetsummary">Zresetuj wszystkie ustawienia do wartości domyślnych</string>
+	<string name="showbackgroundonurlbartitle">Pokaż tło na pasku URL</string>
+	<string name="showbackgroundonurlbarsummary">Dodaje tło do paska URL</string>
+	<string name="clearhistorytitle">Wyczyść historię</string>
+	<string name="clearcachetitle">Wyczyść pamięć podręczną</string>
+	<string name="clearcookiestitle">Usuń pliki cookie</string>
+	<string name="complete">Akcja zakończona</string>
+	<string name="failed">Akcja nie powiodła się</string>
+	<string name="savedimage">Obraz zapisano w</string>
+	<string name="cat_title_appearance">Wygląd</string>
+	<string name="cat_title_tools">Narzędzia</string>
+	<string name="cat_title_setup">Konfiguracja</string>
+	<string name="urlbarcolortitle">Kolor paska URL</string>
+	<string name="urlbarcolorsummary">Ustaw kolor tła paska URL</string>
+	<string name="clearonexittitle">Usuń ślady przeglądarki przy wyjściu</string>
+	<string name="clearonexitsummary">Wyjście z przeglądarki czyści historię, pamięć podręczną i pliki cookie</string>
+	<string name="sidebar_custom">Niestandardowy</string>
+	<string name="sidebarcolortitle">Kolor paska bocznego</string>
+	<string name="sidebarcolorsummary">Ustaw kolor paska bocznego</string>
+	<string name="sidebartextcolortitle">Kolor tekstu paska bocznego</string>
+	<string name="sidebartextcolorsummary">Ustaw kolor tekstu paska bocznego</string>
+	<string name="desktopviewtitle">Włącz widok pulpitu</string>
+	<string name="desktopviewsummary">Wyświetlaj strony internetowe jak przeglądarka na pulpicie</string>
+	<string name="cat_title_content">Zawartość</string>
+	<string name="enablecookies">Zezwól na pliki cookie</string>
+	<string name="enableimages">Ładuj obrazy</string>
+	<string name="urlbardefault">Wpisz wyszukiwanie lub adres</string>
+	<string name="font_size_title">Rozmiar czcionki</string>
+	<string name="font_size_summary">Ustaw rozmiar czcionki tekstu</string>
+	<string name="sidebar_switched_title">Przełącz pozycję paska bocznego</string>
+	<string name="sidebar_switched_summary">Paski boczne zmienią strony na ekranie</string>
+	<string name="exit">Wyjdź</string>
+	<string name="copyurl">Kopiuj link</string>
+	<string name="remove">Usuń</string>
+	<string name="sslUntrustedTitle">Certyfikat SSL jest niezaufany</string>
+	<string name="sslIdMismatchTitle">Certyfikat SSL nie jest ważny dla tej strony</string>
+	<string name="sslExpiredTitle">Certyfikat SSL wygasł</string>
+	<string name="sslNotYetValidTitle">Certyfikat SSL nie jest jeszcze ważny</string>
+	<string name="sslWebsiteWarning">Strona może być niebezpieczna, ponieważ nie można zweryfikować certyfikatu. Postępuj ostrożnie.</string>
+	<string name="sslProceedQuestion">Czy chcesz zaakceptować ten certyfikat?</string>
+	<string name="close_tabs_on_exit_title">Zamknij karty przy wyjściu</string>
+	<string name="close_tabs_on_exit_summary">Wyjście z przeglądarki zamyka wszystkie karty</string>
+	<string name="edit">Edytuj</string>
+	<string name="edit_bookmark">Edytuj zakładkę</string>
+	<string name="toggle_desktop_mode">Przełącz tryb pulpitu</string>
+	<string name="find_in_page">Znajdź na stronie</string>
+	<string name="confirm_exit_text">Czy na pewno chcesz wyjść?</string>
+	<string name="exit_confirmation_title">Potwierdzenie wyjścia</string>
+	<string name="exit_confirmation_summary">Zaznacz, aby włączyć potwierdzenie wyjścia</string>
+	<string name="holoDarkTitle">Użyj ciemnego motywu</string>
+	<string name="holoDarkSummary">Zaznacz, aby użyć ciemnego motywu w ustawieniach i zakładkach (Ustawienia zostaną uruchomione ponownie, aby zastosować motyw)</string>
+	<string name="remove_browsing_traces">Usuń ślady przeglądania…</string>
+	<string name="disable_suggestions_title">Wyłącz sugestie wyszukiwania</string>
+	<string name="add_bookmark_folder">Dodaj nowy folder</string>
+	<string name="add_bookmark_folder_hint">Wpisz nazwę nowego folderu…</string>
+	<string name="edit_bookmark_folder">Edytuj folder zakładek</string>
+	<string name="remove_bookmark_folder_confirm">Czy na pewno chcesz usunąć ten folder? Jego zawartość zostanie również usunięta.</string>
+	<string name="bookmark_move">Przenieś</string>
+	<string name="move_here">PRZENIEŚ TUTAJ</string>
+	<string name="step_browser_sidebar_title">Pasek boczny przeglądarki</string>
+	<string name="step_browser_sidebar_summary">Przesuń od krawędzi ekranu, aby uzyskać dostęp do paska bocznego przeglądarki</string>
+
+	<string name="search_engine">Wyszukiwarka</string>
+	<string name="download_started">Pobieranie rozpoczęte</string>
+	<string name="downloads">Pobrane</string>
+	<string name="no_downloads_yet">Brak pobrań</string>
+	<string name="file_not_found">Plik nie został znaleziony — mógł zostać przeniesiony lub usunięty</string>
+	<string name="no_app_to_open">Brak aplikacji do otwarcia tego typu pliku</string>
+	<string name="clear_all_downloads_confirm">Usunąć całą historię pobierania?</string>
+	<string name="clear_all">Wyczyść wszystko</string>
+	<string name="clear_downloads_title">Wyczyść historię pobierania</string>
+	<string name="choose_upload">Wybierz plik do przesłania</string>
+	<string name="backup_title">Wpisz tytuł kopii zapasowej</string>
+	<string name="history">Historia</string>
+
+	<string name="no_bookmarks">Nie znaleziono zakładek</string>
+	<string name="export_bookmarks">Eksportuj zakładki</string>
+	<string name="import_bookmarks">Importuj zakładki</string>
+	<string name="import_bookmarks_external">Importuj zakładki z zewnętrznych przeglądarek</string>
+	<string name="bookmark_settings">Ustawienia zakładek</string>
+	<string name="delete_bookmarks">Usuń wszystkie zakładki</string>
+
+	<string name="export_bookmarks_summary">Eksportuj zakładki do pliku</string>
+	<string name="import_bookmarks_summary">Importuj zakładki z pliku</string>
+
+	<string name="actionbarcolortitle">Kolor paska wyszukiwania</string>
+	<string name="actionbarcolorsummary">Ustaw kolor paska wyszukiwania</string>
+	<string name="actionbar_item_color_title">Kolor elementów paska wyszukiwania</string>
+	<string name="actionbar_item_color_summary">Ustaw kolor elementów w pasku wyszukiwania</string>
+
+	<string name="searchbar_settings">Ustawienia paska wyszukiwania</string>
+	<string name="pause_history">Wstrzymaj historię</string>
+	<string name="resume_history">Wznów historię</string>
+	<string name="history_paused">Historia wstrzymana</string>
+	<string name="history_active">Historia aktywna</string>
+
+	<string name="adblock_hosts_file_loaded">Plik hosts blokowania reklam zaktualizowany!</string>
+	<string name="adblock_hosts_file_failed_to_load">Błąd ładowania hostów blokowania reklam</string>
+	<string name="toggle_adblock">Przełącz blokowanie reklam</string>
+	<string name="adblock_settings">Ustawienia blokowania reklam</string>
+	<string name="update_hosts">Aktualizuj hosty blokowania reklam</string>
+	<string name="update_hosts_summary">Pobierz najnowszy plik hosts blokowania reklam</string>
+	<string name="auto_update_hosts">Automatycznie aktualizuj plik hosts</string>
+	<string name="enable_ad_blocking">Aktywuj blokowanie reklam</string>
+	<string name="auto_update_hosts_summary">Aktualizuj plik hosts co 24 godziny</string>
+	<string name="hosts_attribution">Plik hosts blokowania reklam dostarczony przez AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">Szybko przełączaj między kartami na dole ekranu</string>
+	<string name="use_quick_tabs">Użyj szybkich kart</string>
+
+	<string name="new_tab_title">Nowa karta</string>
+	<string name="new_tab_welcome">Dokąd chcesz się udać?</string>
+	<string name="quick_links">Szybkie łącza</string>
+	<string name="new_tab_empty_hint">Otwórz kartę lub wpisz adres powyżej</string>
+	<string name="tab_count_label">%1$d karta</string>
+	<string name="private_browsing">Prywatny</string>
+	<string name="security_secure">Bezpieczny</string>
+	<string name="security_insecure">Niezabezpieczony</string>
+	<string name="new_window">Nowa karta</string>
+
+	<string name="settings_section_app_desc">Pełny ekran, karty, tryb ciemny, wyjście</string>
+	<string name="settings_section_browser_desc">Obrazy, pliki cookie, rozmiar czcionki, wyszukiwarka</string>
+	<string name="settings_section_urlbar_desc">Kolory, tło, autouzupełnianie</string>
+	<string name="settings_section_sidebar_desc">Motyw, układ, szuflada kart</string>
+	<string name="settings_section_adblock_desc">Blokuj reklamy, aktualizuj filtr hosts</string>
+	<string name="settings_section_bookmarks_desc">Importuj, eksportuj, zarządzaj zakładkami</string>
+	<string name="settings_section_advanced_desc">Zresetuj wszystkie ustawienia do domyślnych</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

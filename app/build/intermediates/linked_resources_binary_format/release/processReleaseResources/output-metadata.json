@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 77,
-      "versionName": "7.7",
+      "versionCode": 80,
+      "versionName": "8",
       "outputFile": "linked-resources-binary-format-release.ap_"
     }
   ],

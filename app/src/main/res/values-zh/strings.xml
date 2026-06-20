@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">网页\n\n%1s\n\n的SSL证书仅对%2s有效。</string>
+	<string name="sslExpiredMessage" formatted="false">网页\n\n%1s\n\n的SSL证书已过期。它于%2s过期。</string>
+	<string name="sslNotYetValidMessage" formatted="false">网页\n\n%1s\n\n的SSL证书尚未生效。它将于%2s生效。</string>
+	<string name="sslUntrustedMessage" formatted="false">网页\n\n%s\n\n具有自签名SSL证书。</string>
+
+	<string name="sidebar_dark">深色</string>
+	<string name="sidebar_light">浅色</string>
+	<string name="menu_settings">设置</string>
+	<string name="wallpaper_instructions">选择操作</string>
+	<string name="search">搜索</string>
+	<string name="bookmarks">书签</string>
+	<string name="home">主页</string>
+	<string name="set_home">设为主页</string>
+	<string name="share">分享</string>
+	<string name="saveimage">保存图片</string>
+	<string name="openinnewtab">在新标签页中打开</string>
+	<string name="mainsettingstitle">主要设置</string>
+	<string name="sidebarsettingstitle">侧边栏设置</string>
+	<string name="advancedsettingstitle">高级设置</string>
+	<string name="websettingstitle">浏览器设置</string>
+
+	<string name="fullscreentitle">全屏</string>
+	<string name="fullscreensummary">显示或隐藏状态栏</string>
+	<string name="transparentnavtitle">透明导航栏</string>
+	<string name="transparentnavsummary">启用或禁用透明导航栏</string>
+	<string name="transparentstatustitle">透明状态栏</string>
+	<string name="transparentstatussummary">启用或禁用透明状态栏</string>
+	<string name="sidebarthemetitle">侧边栏主题</string>
+	<string name="sidebarthemesummary">设置侧边栏主题</string>
+	<string name="resettitle">恢复默认设置</string>
+	<string name="resetsummary">将所有设置重置为默认值</string>
+	<string name="showbackgroundonurlbartitle">在URL栏显示背景</string>
+	<string name="showbackgroundonurlbarsummary">为URL栏添加背景</string>
+	<string name="clearhistorytitle">清除历史记录</string>
+	<string name="clearcachetitle">清除缓存</string>
+	<string name="clearcookiestitle">清除Cookie</string>
+	<string name="complete">操作已完成</string>
+	<string name="failed">操作失败</string>
+	<string name="savedimage">图片已保存至</string>
+	<string name="cat_title_appearance">外观</string>
+	<string name="cat_title_tools">工具</string>
+	<string name="cat_title_setup">设置</string>
+	<string name="urlbarcolortitle">URL栏颜色</string>
+	<string name="urlbarcolorsummary">设置URL栏的背景颜色</string>
+	<string name="clearonexittitle">退出时清除浏览器痕迹</string>
+	<string name="clearonexitsummary">退出浏览器时清除历史记录、缓存和Cookie</string>
+	<string name="sidebar_custom">自定义</string>
+	<string name="sidebarcolortitle">侧边栏颜色</string>
+	<string name="sidebarcolorsummary">设置侧边栏的颜色</string>
+	<string name="sidebartextcolortitle">侧边栏文字颜色</string>
+	<string name="sidebartextcolorsummary">设置侧边栏的文字颜色</string>
+	<string name="desktopviewtitle">启用桌面视图</string>
+	<string name="desktopviewsummary">像桌面浏览器一样显示网页</string>
+	<string name="cat_title_content">内容</string>
+	<string name="enablecookies">允许Cookie</string>
+	<string name="enableimages">加载图片</string>
+	<string name="urlbardefault">输入搜索内容或地址</string>
+	<string name="font_size_title">字体大小</string>
+	<string name="font_size_summary">设置文字字体大小</string>
+	<string name="sidebar_switched_title">切换侧边栏位置</string>
+	<string name="sidebar_switched_summary">侧边栏将在屏幕两侧切换</string>
+	<string name="exit">退出</string>
+	<string name="copyurl">复制链接</string>
+	<string name="remove">移除</string>
+	<string name="sslUntrustedTitle">SSL证书不受信任</string>
+	<string name="sslIdMismatchTitle">SSL证书对此网页无效</string>
+	<string name="sslExpiredTitle">SSL证书已过期</string>
+	<string name="sslNotYetValidTitle">SSL证书尚未生效</string>
+	<string name="sslWebsiteWarning">由于证书无法验证，此网页可能不安全。请谨慎操作。</string>
+	<string name="sslProceedQuestion">是否接受此证书？</string>
+	<string name="close_tabs_on_exit_title">退出时关闭标签页</string>
+	<string name="close_tabs_on_exit_summary">退出浏览器时关闭所有标签页</string>
+	<string name="edit">编辑</string>
+	<string name="edit_bookmark">编辑书签</string>
+	<string name="toggle_desktop_mode">切换桌面模式</string>
+	<string name="find_in_page">在页面中查找</string>
+	<string name="confirm_exit_text">确定要退出吗？</string>
+	<string name="exit_confirmation_title">退出确认</string>
+	<string name="exit_confirmation_summary">勾选以启用退出确认</string>
+	<string name="holoDarkTitle">使用深色主题</string>
+	<string name="holoDarkSummary">勾选以在设置和书签中使用深色主题（将重启设置以应用主题）</string>
+	<string name="remove_browsing_traces">删除浏览器痕迹…</string>
+	<string name="disable_suggestions_title">禁用搜索建议</string>
+	<string name="add_bookmark_folder">添加新文件夹</string>
+	<string name="add_bookmark_folder_hint">输入新文件夹名称…</string>
+	<string name="edit_bookmark_folder">编辑书签文件夹</string>
+	<string name="remove_bookmark_folder_confirm">确定要删除此文件夹吗？其中的内容也将被删除。</string>
+	<string name="bookmark_move">移动</string>
+	<string name="move_here">移动到此处</string>
+	<string name="step_browser_sidebar_title">浏览器侧边栏</string>
+	<string name="step_browser_sidebar_summary">从屏幕边缘滑动即可访问浏览器侧边栏</string>
+
+	<string name="search_engine">搜索引擎</string>
+	<string name="download_started">下载已开始</string>
+	<string name="downloads">下载</string>
+	<string name="no_downloads_yet">暂无下载</string>
+	<string name="file_not_found">文件未找到 — 它可能已被移动或删除</string>
+	<string name="no_app_to_open">没有可用的应用来打开此文件类型</string>
+	<string name="clear_all_downloads_confirm">删除所有下载历史记录？</string>
+	<string name="clear_all">全部清除</string>
+	<string name="clear_downloads_title">清除下载历史记录</string>
+	<string name="choose_upload">选择要上传的文件</string>
+	<string name="backup_title">输入备份标题</string>
+	<string name="history">历史记录</string>
+
+	<string name="no_bookmarks">未找到书签</string>
+	<string name="export_bookmarks">导出书签</string>
+	<string name="import_bookmarks">导入书签</string>
+	<string name="import_bookmarks_external">从外部浏览器导入书签</string>
+	<string name="bookmark_settings">书签设置</string>
+	<string name="delete_bookmarks">删除所有书签</string>
+
+	<string name="export_bookmarks_summary">将书签导出到文件</string>
+	<string name="import_bookmarks_summary">从文件导入书签</string>
+
+	<string name="actionbarcolortitle">搜索栏颜色</string>
+	<string name="actionbarcolorsummary">设置搜索栏的颜色</string>
+	<string name="actionbar_item_color_title">搜索栏项目颜色</string>
+	<string name="actionbar_item_color_summary">设置搜索栏中项目的颜色</string>
+
+	<string name="searchbar_settings">搜索栏设置</string>
+	<string name="pause_history">暂停历史记录</string>
+	<string name="resume_history">恢复历史记录</string>
+	<string name="history_paused">历史记录已暂停</string>
+	<string name="history_active">历史记录活跃</string>
+
+	<string name="adblock_hosts_file_loaded">广告拦截hosts文件已更新！</string>
+	<string name="adblock_hosts_file_failed_to_load">加载广告拦截hosts时出错</string>
+	<string name="toggle_adblock">切换广告拦截</string>
+	<string name="adblock_settings">广告拦截设置</string>
+	<string name="update_hosts">更新广告拦截hosts</string>
+	<string name="update_hosts_summary">获取最新的广告拦截hosts文件</string>
+	<string name="auto_update_hosts">自动更新hosts文件</string>
+	<string name="enable_ad_blocking">启用广告拦截</string>
+	<string name="auto_update_hosts_summary">每24小时更新一次hosts文件</string>
+	<string name="hosts_attribution">广告拦截hosts文件由AdAway提供 (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">从屏幕底部快速切换标签页</string>
+	<string name="use_quick_tabs">使用快速标签页</string>
+
+	<string name="new_tab_title">新标签页</string>
+	<string name="new_tab_welcome">接下来去哪里？</string>
+	<string name="quick_links">快速链接</string>
+	<string name="new_tab_empty_hint">打开标签页或在上方输入地址</string>
+	<string name="tab_count_label">%1$d 个标签页</string>
+	<string name="private_browsing">隐私</string>
+	<string name="security_secure">安全</string>
+	<string name="security_insecure">不安全</string>
+	<string name="new_window">新标签页</string>
+
+	<string name="settings_section_app_desc">全屏、标签页、深色模式、退出</string>
+	<string name="settings_section_browser_desc">图片、Cookie、字体大小、搜索引擎</string>
+	<string name="settings_section_urlbar_desc">颜色、背景、自动完成</string>
+	<string name="settings_section_sidebar_desc">主题、布局、标签页抽屉</string>
+	<string name="settings_section_adblock_desc">拦截广告、更新hosts过滤器</string>
+	<string name="settings_section_bookmarks_desc">导入、导出、管理书签</string>
+	<string name="settings_section_advanced_desc">将所有设置重置为默认值</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

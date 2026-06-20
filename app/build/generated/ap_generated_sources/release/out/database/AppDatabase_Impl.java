@@ -26,20 +26,24 @@ import java.util.Set;
 public final class AppDatabase_Impl extends AppDatabase {
   private volatile HistoryItemDao _historyItemDao;
 
+  private volatile DownloadItemDao _downloadItemDao;
+
   @Override
   @NonNull
   protected SupportSQLiteOpenHelper createOpenHelper(@NonNull final DatabaseConfiguration config) {
-    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(2) {
+    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(3) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `HistoryItem` (`uid` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT, `url` TEXT, `time` TEXT)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `DownloadItem` (`uid` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fileName` TEXT, `url` TEXT, `mimeType` TEXT, `downloadId` INTEGER NOT NULL, `time` TEXT)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4ca0226c1a3b20c3f4c391e87a95fbd3')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '841ae4a125a6e73a9125788911ff86c3')");
       }
 
       @Override
       public void dropAllTables(@NonNull final SupportSQLiteDatabase db) {
         db.execSQL("DROP TABLE IF EXISTS `HistoryItem`");
+        db.execSQL("DROP TABLE IF EXISTS `DownloadItem`");
         final List<? extends RoomDatabase.Callback> _callbacks = mCallbacks;
         if (_callbacks != null) {
           for (RoomDatabase.Callback _callback : _callbacks) {
@@ -97,9 +101,25 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Expected:\n" + _infoHistoryItem + "\n"
                   + " Found:\n" + _existingHistoryItem);
         }
+        final HashMap<String, TableInfo.Column> _columnsDownloadItem = new HashMap<String, TableInfo.Column>(6);
+        _columnsDownloadItem.put("uid", new TableInfo.Column("uid", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsDownloadItem.put("fileName", new TableInfo.Column("fileName", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsDownloadItem.put("url", new TableInfo.Column("url", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsDownloadItem.put("mimeType", new TableInfo.Column("mimeType", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsDownloadItem.put("downloadId", new TableInfo.Column("downloadId", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsDownloadItem.put("time", new TableInfo.Column("time", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        final HashSet<TableInfo.ForeignKey> _foreignKeysDownloadItem = new HashSet<TableInfo.ForeignKey>(0);
+        final HashSet<TableInfo.Index> _indicesDownloadItem = new HashSet<TableInfo.Index>(0);
+        final TableInfo _infoDownloadItem = new TableInfo("DownloadItem", _columnsDownloadItem, _foreignKeysDownloadItem, _indicesDownloadItem);
+        final TableInfo _existingDownloadItem = TableInfo.read(db, "DownloadItem");
+        if (!_infoDownloadItem.equals(_existingDownloadItem)) {
+          return new RoomOpenHelper.ValidationResult(false, "DownloadItem(database.DownloadItem).\n"
+                  + " Expected:\n" + _infoDownloadItem + "\n"
+                  + " Found:\n" + _existingDownloadItem);
+        }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "4ca0226c1a3b20c3f4c391e87a95fbd3", "1a54db977c8dbc7164f729a28702409a");
+    }, "841ae4a125a6e73a9125788911ff86c3", "56122a19433095026953e21ec5fcacbb");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;
@@ -110,7 +130,7 @@ public final class AppDatabase_Impl extends AppDatabase {
   protected InvalidationTracker createInvalidationTracker() {
     final HashMap<String, String> _shadowTablesMap = new HashMap<String, String>(0);
     final HashMap<String, Set<String>> _viewTables = new HashMap<String, Set<String>>(0);
-    return new InvalidationTracker(this, _shadowTablesMap, _viewTables, "HistoryItem");
+    return new InvalidationTracker(this, _shadowTablesMap, _viewTables, "HistoryItem","DownloadItem");
   }
 
   @Override
@@ -120,6 +140,7 @@ public final class AppDatabase_Impl extends AppDatabase {
     try {
       super.beginTransaction();
       _db.execSQL("DELETE FROM `HistoryItem`");
+      _db.execSQL("DELETE FROM `DownloadItem`");
       super.setTransactionSuccessful();
     } finally {
       super.endTransaction();
@@ -135,6 +156,7 @@ public final class AppDatabase_Impl extends AppDatabase {
   protected Map<Class<?>, List<Class<?>>> getRequiredTypeConverters() {
     final HashMap<Class<?>, List<Class<?>>> _typeConvertersMap = new HashMap<Class<?>, List<Class<?>>>();
     _typeConvertersMap.put(HistoryItemDao.class, HistoryItemDao_Impl.getRequiredConverters());
+    _typeConvertersMap.put(DownloadItemDao.class, DownloadItemDao_Impl.getRequiredConverters());
     return _typeConvertersMap;
   }
 
@@ -163,6 +185,20 @@ public final class AppDatabase_Impl extends AppDatabase {
           _historyItemDao = new HistoryItemDao_Impl(this);
         }
         return _historyItemDao;
+      }
+    }
+  }
+
+  @Override
+  public DownloadItemDao downloadItemDao() {
+    if (_downloadItemDao != null) {
+      return _downloadItemDao;
+    } else {
+      synchronized(this) {
+        if(_downloadItemDao == null) {
+          _downloadItemDao = new DownloadItemDao_Impl(this);
+        }
+        return _downloadItemDao;
       }
     }
   }

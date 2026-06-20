@@ -13,6 +13,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -34,7 +35,6 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.CookieManager;
-import android.webkit.CookieSyncManager;
 import android.webkit.WebView;
 import android.webkit.WebViewDatabase;
 import android.widget.EditText;
@@ -218,16 +218,38 @@ public class MainActivity extends BrowserHandler {
 	public void refreshURLBar(){
 		if (!activity.webWindows.isEmpty()) {
 			int pos = getTabNumber();
+			String url = activity.webWindows.get(pos).getUrl();
 
-			if (activity.webWindows.get(pos).getUrl() != null) {
-				if (activity.webWindows.get(pos).getUrl().startsWith("file:///android_asset/")) {
+			if (url != null) {
+				if (url.startsWith("file:///android_asset/")) {
 					((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setText("");
 					((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setHint(R.string.urlbardefault);
-				} else
-					((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setText(activity.webWindows.get(pos).getUrl().replace("http://", "").replace("https://", ""));
-			}else {
+				} else {
+					((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setText(url.replace("http://", "").replace("https://", ""));
+				}
+			} else {
 				((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setText("");
 				((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setHint(R.string.urlbardefault);
+			}
+
+			// Update the security lock icon
+			ImageView secIcon = activity.barHolder.findViewById(R.id.browser_security_icon);
+			if (secIcon != null) {
+				if (url != null && url.startsWith("https://")) {
+					final PorterDuffColorFilter colorFilter
+							= new PorterDuffColorFilter(Properties.appProp.primaryIntColor, PorterDuff.Mode.SRC_IN);
+
+					secIcon.setImageResource(R.drawable.ic_lock);
+					secIcon.getDrawable().setColorFilter(colorFilter);
+					secIcon.setAlpha(0.55f);
+					secIcon.setVisibility(View.VISIBLE);
+				} else if (url == null || url.startsWith("file:///android_asset/")) {
+					secIcon.setVisibility(View.GONE);
+				} else {
+					secIcon.setImageResource(R.drawable.ic_lock_open);
+					secIcon.setAlpha(0.85f);
+					secIcon.setVisibility(View.VISIBLE);
+				}
 			}
 		}
 	}
@@ -258,7 +280,7 @@ public class MainActivity extends BrowserHandler {
 	public void browserActionClicked(View v) {
 
 		boolean justAddedWV = false;
-		if (v.getId() != R.id.browser_bookmark && v.getId() != R.id.browser_menu_btn && v.getId() != R.id.browser_toggle_adblock) {
+		if (v.getId() != R.id.browser_bookmark && v.getId() != R.id.browser_menu_btn && v.getId() != R.id.browser_toggle_adblock && v.getId() != R.id.browser_refresh) {
 			Handler handler = new Handler();
 			Runnable r = new Runnable() {
 				public void run() {
@@ -277,6 +299,7 @@ public class MainActivity extends BrowserHandler {
 			if (webLayout!=null && webLayout.findViewById(R.id.webviewholder)!=null) {
 				((ViewGroup) webLayout.findViewById(R.id.webviewholder)).removeAllViews();
 				((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(0));
+				justAddedWV = true;
 			}
 			browserListViewAdapter.notifyDataSetChanged();
 		}
@@ -310,11 +333,15 @@ public class MainActivity extends BrowserHandler {
 				WV.goForward();
 				break;
 			case R.id.browser_refresh:
+				Log.d("lbb","refresh requestt");
 				if (!justAddedWV) {
+
 					if (WV.getProgress() != 100)
 						WV.stopLoading();
 					else
 						WV.reload();
+
+					Log.d("lbb","refreshed");
 				}
 				break;
 			case R.id.browser_find_on_page:
@@ -361,6 +388,9 @@ public class MainActivity extends BrowserHandler {
 			case R.id.browser_open_history:
 				Intent historyActivity = new Intent(MainActivity.this, HistoryActivity.class);
 				startActivityForResult(historyActivity, ActivityIds.REQUEST_PICK_HISTORY);
+				break;
+			case R.id.browser_open_downloads:
+				startActivity(new Intent(MainActivity.this, DownloadsActivity.class));
 				break;
 			case R.id.browser_open_bookmarks:
 				Intent i = new Intent(activity, BookmarksActivity.class);
@@ -455,7 +485,7 @@ public class MainActivity extends BrowserHandler {
 				}
 				break;
 			case R.id.browser_settings:
-				Intent settingsIntent = new Intent(activity, SettingsV2.class);
+				Intent settingsIntent = new Intent(activity, SettingsActivity.class);
 				Tools.launchIntentForResult(settingsIntent,v,activity,ActivityIds.REQUEST_OPEN_SETTINGS);
 				break;
 
@@ -528,8 +558,21 @@ public class MainActivity extends BrowserHandler {
 	private void exitBrowser(){
 		if (Properties.webpageProp.clearonexit)
 			clearTraces();
+		else if (Properties.webpageProp.closetabsonexit)
+			closeAllTabs();
 
 		finish();
+	}
+
+	private void closeAllTabs() {
+		ViewGroup holder = webLayout != null ? (ViewGroup) webLayout.findViewById(R.id.webviewholder) : null;
+		if (holder != null) holder.removeAllViews();
+		for (CustomWebView wv : webWindows) {
+			try { unregisterForContextMenu(wv); wv.destroy(); } catch (Exception ignored) {}
+		}
+		webWindows.clear();
+		refreshTabs();
+		browserListViewAdapter.notifyDataSetChanged();
 	}
 
 
@@ -936,8 +979,17 @@ public class MainActivity extends BrowserHandler {
 
 	@Override
 	protected void onDestroy() {
-		if (Properties.webpageProp.clearonexit){
-			clearTraces();
+		// If clearonexit is on and tabs were not already closed by exitBrowser()
+		// (e.g. system killed the activity), do a lightweight clear without UI updates.
+		if (Properties.webpageProp.clearonexit && !webWindows.isEmpty()) {
+			for (CustomWebView wv : webWindows) {
+				try { wv.clearHistory(); wv.clearCache(true); wv.destroy(); } catch (Exception ignored) {}
+			}
+			webWindows.clear();
+			try {
+				CookieManager.getInstance().removeAllCookies(null);
+				CookieManager.getInstance().flush();
+			} catch (Exception ignored) {}
 		}
 		super.onDestroy();
 	}
@@ -953,37 +1005,46 @@ public class MainActivity extends BrowserHandler {
     }
 
 	/**
-	 * Clears browser cache etc
+	 * Clears all tabs and browser data (history, cache, cookies, form data).
 	 */
     protected void clearTraces(){
 		Log.d("LB","Clearing traces");
+
+		// Detach all webviews from the view hierarchy first
+		ViewGroup holder = webLayout != null ? (ViewGroup) webLayout.findViewById(R.id.webviewholder) : null;
+		if (holder != null) holder.removeAllViews();
+
+		// Clear and destroy every open tab
+		for (CustomWebView wv : webWindows) {
+			try {
+				wv.stopLoading();
+				wv.clearHistory();
+				wv.clearCache(true);
+				unregisterForContextMenu(wv);
+				wv.destroy();
+			} catch (Exception ignored) {}
+		}
 		webWindows.clear();
-    	CustomWebView WV = webLayout.findViewById(R.id.browser_page);
-    	if (WV!=null){
-			WV.clearHistory();
-			WV.clearCache(true);
-    	}
 
-		WebViewDatabase wDB = WebViewDatabase.getInstance(activity);
-		wDB.clearFormData();
+		// Notify UI so the ListView and chip strip don't crash on the next frame
+		refreshTabs();
+		browserListViewAdapter.notifyDataSetChanged();
 
-		CookieSyncManager.createInstance(activity);
-		CookieManager cookieManager = CookieManager.getInstance();
-		cookieManager.removeAllCookie();
+		// Clear browser-level storage
+		try { WebViewDatabase.getInstance(activity).clearFormData(); } catch (Exception ignored) {}
+		try {
+			CookieManager.getInstance().removeAllCookies(null);
+			CookieManager.getInstance().flush();
+		} catch (Exception ignored) {}
 
-		new Thread(new Runnable() {
-			@Override
-			public void run() {
-				AppDatabase.getDb(getApplicationContext()).historyItemDao().deleteAll();
-			}
+		new Thread(() -> {
+			try { AppDatabase.getDb(getApplicationContext()).historyItemDao().deleteAll(); }
+			catch (Exception ignored) {}
 		}).start();
-		// Usefull for future commits:
-//			cookieManager.setAcceptCookie(false)
-//
-//			WebView webview = new WebView(this);
-//			WebSettings ws = webview.getSettings();
-//			ws.setSaveFormData(false);
-//			ws.setSavePassword(false); // Not needed for API level 18 or greater (deprecat
+		new Thread(() -> {
+			try { AppDatabase.getDb(getApplicationContext()).downloadItemDao().deleteAll(); }
+			catch (Exception ignored) {}
+		}).start();
     }
 
 
@@ -1177,6 +1238,38 @@ public class MainActivity extends BrowserHandler {
 			}
 			addNewTabChip();
 
+			tabsChipGroup.setOnDragListener((v, event) -> {
+				switch (event.getAction()) {
+					case DragEvent.ACTION_DRAG_STARTED:
+						return true;
+					case DragEvent.ACTION_DROP: {
+						View draggedChip = (View) event.getLocalState();
+						int fromIndex = (int) draggedChip.getTag();
+						// find target index by x position within chipgroup
+						int toIndex = fromIndex;
+						float dropX = event.getX();
+						for (int i = 0; i < tabsChipGroup.getChildCount() - 1; i++) { // -1 skips the "+" chip
+							View child = tabsChipGroup.getChildAt(i);
+							if (dropX < child.getRight()) {
+								toIndex = i;
+								break;
+							}
+							toIndex = i;
+						}
+						if (fromIndex != toIndex) {
+							CustomWebView moved = webWindows.remove(fromIndex);
+							webWindows.add(toIndex, moved);
+							refreshTabs();
+							browserListViewAdapter.notifyDataSetChanged();
+							switchToTab(toIndex);
+						}
+						return true;
+					}
+					default:
+						return false;
+				}
+			});
+
 			if (tabsChipGroup.getVisibility()!=View.VISIBLE)
 				tabsChipGroup.setVisibility(View.VISIBLE);
 		}else {
@@ -1222,12 +1315,13 @@ public class MainActivity extends BrowserHandler {
 			}
 		});
 
-		// Set the background color of the chip
-		ColorStateList bgColor = ColorStateList.valueOf(Properties.appProp.urlBarColor);
-		chip.setChipBackgroundColor(bgColor);
+		// Set the background color of the chip — white interior on light theme
+		int chipBg = Properties.appProp.darkTheme
+				? Properties.appProp.urlBarColor
+				: Color.WHITE;
+		chip.setChipBackgroundColor(ColorStateList.valueOf(chipBg));
 
 		ColorStateList bgColor2 = ColorStateList.valueOf(Properties.appProp.primaryIntColor);
-
 		chip.setChipIconTint(bgColor2);
 
 		// Set the text color of the chip
@@ -1270,11 +1364,14 @@ public class MainActivity extends BrowserHandler {
 		chip.setFocusable(true);
 
 		// Set the background color of the chip
-		ColorStateList bgColor = ColorStateList.valueOf(Properties.appProp.urlBarColor);
-		chip.setChipBackgroundColor(bgColor);
+		int tabChipBg = Properties.appProp.darkTheme
+				? Properties.appProp.urlBarColor
+				: Color.WHITE;
+		chip.setChipBackgroundColor(ColorStateList.valueOf(tabChipBg));
 
-		// Set the text color of the chip
+		// Set the text and close icon color of the chip
 		chip.setTextColor(Properties.appProp.primaryIntColor);
+		chip.setCloseIconTint(ColorStateList.valueOf(Properties.appProp.primaryIntColor));
 
 		chip.setOnClickListener(new OnClickListener() {
 			@Override
@@ -1292,6 +1389,13 @@ public class MainActivity extends BrowserHandler {
 				Log.d("MainActivity", "Closing tab: " + position);
 				closeTab(position);
 			}
+		});
+
+		chip.setOnLongClickListener(v -> {
+			ClipData data = ClipData.newPlainText("tab_drag", String.valueOf(index));
+			View.DragShadowBuilder shadow = new View.DragShadowBuilder(v);
+			v.startDragAndDrop(data, shadow, v, 0);
+			return true;
 		});
 
 		tabsChipGroup.addView(chip);

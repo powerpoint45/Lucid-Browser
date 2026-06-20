@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">Halaman web di\n\n%1s\n\nmemiliki sertifikat SSL yang hanya valid untuk %2s.</string>
+	<string name="sslExpiredMessage" formatted="false">Halaman web di\n\n%1s\n\nmemiliki sertifikat SSL yang sudah kedaluwarsa. Kedaluwarsa setelah %2s.</string>
+	<string name="sslNotYetValidMessage" formatted="false">Halaman web di\n\n%1s\n\nmemiliki sertifikat SSL yang belum valid. Akan valid mulai %2s.</string>
+	<string name="sslUntrustedMessage" formatted="false">Halaman web di\n\n%s\n\nmemiliki sertifikat SSL yang ditandatangani sendiri.</string>
+
+	<string name="sidebar_dark">Gelap</string>
+	<string name="sidebar_light">Terang</string>
+	<string name="menu_settings">Pengaturan</string>
+	<string name="wallpaper_instructions">Pilih tindakan</string>
+	<string name="search">Cari</string>
+	<string name="bookmarks">Bookmark</string>
+	<string name="home">Beranda</string>
+	<string name="set_home">Jadikan Halaman Utama</string>
+	<string name="share">Bagikan</string>
+	<string name="saveimage">Simpan Gambar</string>
+	<string name="openinnewtab">Buka di Tab Baru</string>
+	<string name="mainsettingstitle">Pengaturan Utama</string>
+	<string name="sidebarsettingstitle">Pengaturan Bilah Samping</string>
+	<string name="advancedsettingstitle">Pengaturan Lanjutan</string>
+	<string name="websettingstitle">Pengaturan Browser</string>
+
+	<string name="fullscreentitle">Layar Penuh</string>
+	<string name="fullscreensummary">Tampilkan atau sembunyikan Bilah Status</string>
+	<string name="transparentnavtitle">Bilah Navigasi Transparan</string>
+	<string name="transparentnavsummary">Aktifkan atau nonaktifkan Bilah Navigasi transparan</string>
+	<string name="transparentstatustitle">Bilah Status Transparan</string>
+	<string name="transparentstatussummary">Aktifkan atau nonaktifkan Bilah Status transparan</string>
+	<string name="sidebarthemetitle">Tema Bilah Samping</string>
+	<string name="sidebarthemesummary">Atur Tema Bilah Samping</string>
+	<string name="resettitle">Kembalikan pengaturan ke default</string>
+	<string name="resetsummary">Reset semua pengaturan ke nilai default</string>
+	<string name="showbackgroundonurlbartitle">Tampilkan Latar Belakang di Bilah URL</string>
+	<string name="showbackgroundonurlbarsummary">Menambahkan latar belakang ke bilah URL</string>
+	<string name="clearhistorytitle">Hapus Riwayat</string>
+	<string name="clearcachetitle">Hapus Cache</string>
+	<string name="clearcookiestitle">Hapus Cookie</string>
+	<string name="complete">tindakan selesai</string>
+	<string name="failed">tindakan gagal</string>
+	<string name="savedimage">gambar disimpan ke</string>
+	<string name="cat_title_appearance">Tampilan</string>
+	<string name="cat_title_tools">Alat</string>
+	<string name="cat_title_setup">Pengaturan</string>
+	<string name="urlbarcolortitle">Warna bilah URL</string>
+	<string name="urlbarcolorsummary">Atur warna latar belakang bilah URL</string>
+	<string name="clearonexittitle">Hapus jejak browser saat keluar</string>
+	<string name="clearonexitsummary">Keluar dari browser menghapus riwayat, cache, dan cookie</string>
+	<string name="sidebar_custom">Kustom</string>
+	<string name="sidebarcolortitle">Warna Bilah Samping</string>
+	<string name="sidebarcolorsummary">Atur warna bilah samping</string>
+	<string name="sidebartextcolortitle">Warna Teks Bilah Samping</string>
+	<string name="sidebartextcolorsummary">Atur warna teks bilah samping</string>
+	<string name="desktopviewtitle">Aktifkan Tampilan Desktop</string>
+	<string name="desktopviewsummary">Tampilkan halaman web seperti browser desktop</string>
+	<string name="cat_title_content">Konten</string>
+	<string name="enablecookies">Izinkan Cookie</string>
+	<string name="enableimages">Muat Gambar</string>
+	<string name="urlbardefault">Masukkan Pencarian atau Alamat</string>
+	<string name="font_size_title">Ukuran Font</string>
+	<string name="font_size_summary">Atur ukuran font teks</string>
+	<string name="sidebar_switched_title">Ganti lokasi bilah samping</string>
+	<string name="sidebar_switched_summary">Bilah samping akan berganti sisi di layar</string>
+	<string name="exit">Keluar</string>
+	<string name="copyurl">Salin Tautan</string>
+	<string name="remove">Hapus</string>
+	<string name="sslUntrustedTitle">Sertifikat SSL tidak terpercaya</string>
+	<string name="sslIdMismatchTitle">Sertifikat SSL tidak valid untuk halaman web ini</string>
+	<string name="sslExpiredTitle">Sertifikat SSL telah kedaluwarsa</string>
+	<string name="sslNotYetValidTitle">Sertifikat SSL belum valid</string>
+	<string name="sslWebsiteWarning">Halaman web mungkin tidak aman karena sertifikat tidak dapat diverifikasi. Harap lanjutkan dengan hati-hati.</string>
+	<string name="sslProceedQuestion">Apakah Anda ingin menerima sertifikat ini?</string>
+	<string name="close_tabs_on_exit_title">Tutup Tab Saat Keluar</string>
+	<string name="close_tabs_on_exit_summary">Keluar dari browser menutup semua tab</string>
+	<string name="edit">Edit</string>
+	<string name="edit_bookmark">Edit Bookmark</string>
+	<string name="toggle_desktop_mode">Alihkan Mode Desktop</string>
+	<string name="find_in_page">Temukan di Halaman</string>
+	<string name="confirm_exit_text">Apakah Anda yakin ingin keluar?</string>
+	<string name="exit_confirmation_title">Konfirmasi Keluar</string>
+	<string name="exit_confirmation_summary">Centang untuk mengaktifkan konfirmasi keluar</string>
+	<string name="holoDarkTitle">Gunakan Tema Gelap</string>
+	<string name="holoDarkSummary">Centang untuk menggunakan tema gelap di pengaturan dan bookmark (Pengaturan akan dimulai ulang untuk menerapkan tema)</string>
+	<string name="remove_browsing_traces">Hapus jejak browser…</string>
+	<string name="disable_suggestions_title">Nonaktifkan saran pencarian</string>
+	<string name="add_bookmark_folder">Tambah Folder Baru</string>
+	<string name="add_bookmark_folder_hint">Masukkan nama folder baru…</string>
+	<string name="edit_bookmark_folder">Edit Folder Bookmark</string>
+	<string name="remove_bookmark_folder_confirm">Apakah Anda benar-benar ingin menghapus folder ini? Isinya juga akan dihapus.</string>
+	<string name="bookmark_move">Pindahkan</string>
+	<string name="move_here">PINDAHKAN KE SINI</string>
+	<string name="step_browser_sidebar_title">Bilah Samping Browser</string>
+	<string name="step_browser_sidebar_summary">Akses bilah samping browser dengan menggeser dari tepi layar</string>
+
+	<string name="search_engine">Mesin pencari</string>
+	<string name="download_started">Unduhan dimulai</string>
+	<string name="downloads">Unduhan</string>
+	<string name="no_downloads_yet">Belum ada unduhan</string>
+	<string name="file_not_found">File tidak ditemukan — mungkin telah dipindahkan atau dihapus</string>
+	<string name="no_app_to_open">Tidak ada aplikasi yang tersedia untuk membuka jenis file ini</string>
+	<string name="clear_all_downloads_confirm">Hapus semua riwayat unduhan?</string>
+	<string name="clear_all">Hapus semua</string>
+	<string name="clear_downloads_title">Hapus riwayat unduhan</string>
+	<string name="choose_upload">Pilih file untuk diunggah</string>
+	<string name="backup_title">Masukkan judul cadangan</string>
+	<string name="history">Riwayat</string>
+
+	<string name="no_bookmarks">Tidak ada bookmark yang ditemukan</string>
+	<string name="export_bookmarks">Ekspor Bookmark</string>
+	<string name="import_bookmarks">Impor Bookmark</string>
+	<string name="import_bookmarks_external">Impor Bookmark dari Browser Eksternal</string>
+	<string name="bookmark_settings">Pengaturan Bookmark</string>
+	<string name="delete_bookmarks">Hapus Semua Bookmark</string>
+
+	<string name="export_bookmarks_summary">Ekspor bookmark ke file</string>
+	<string name="import_bookmarks_summary">Impor bookmark dari file</string>
+
+	<string name="actionbarcolortitle">Warna Bilah Pencarian</string>
+	<string name="actionbarcolorsummary">Atur warna bilah pencarian</string>
+	<string name="actionbar_item_color_title">Warna Item Bilah Pencarian</string>
+	<string name="actionbar_item_color_summary">Atur warna item di bilah pencarian</string>
+
+	<string name="searchbar_settings">Pengaturan Bilah Pencarian</string>
+	<string name="pause_history">Jeda Riwayat</string>
+	<string name="resume_history">Lanjutkan Riwayat</string>
+	<string name="history_paused">Riwayat Dijeda</string>
+	<string name="history_active">Riwayat Aktif</string>
+
+	<string name="adblock_hosts_file_loaded">File hosts pemblokiran iklan diperbarui!</string>
+	<string name="adblock_hosts_file_failed_to_load">Kesalahan memuat hosts pemblokiran iklan</string>
+	<string name="toggle_adblock">Alihkan Pemblokiran Iklan</string>
+	<string name="adblock_settings">Pengaturan Pemblokiran Iklan</string>
+	<string name="update_hosts">Perbarui Hosts Pemblokiran Iklan</string>
+	<string name="update_hosts_summary">Dapatkan file hosts pemblokiran iklan terbaru</string>
+	<string name="auto_update_hosts">Perbarui File Hosts Secara Otomatis</string>
+	<string name="enable_ad_blocking">Aktifkan Pemblokiran Iklan</string>
+	<string name="auto_update_hosts_summary">Perbarui file hosts setiap 24 jam</string>
+	<string name="hosts_attribution">File hosts pemblokiran iklan disediakan oleh AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">Beralih antar tab dengan cepat dari bagian bawah layar</string>
+	<string name="use_quick_tabs">Gunakan Tab Cepat</string>
+
+	<string name="new_tab_title">Tab Baru</string>
+	<string name="new_tab_welcome">Mau ke mana selanjutnya?</string>
+	<string name="quick_links">Tautan Cepat</string>
+	<string name="new_tab_empty_hint">Buka tab atau ketik alamat di atas</string>
+	<string name="tab_count_label">%1$d tab</string>
+	<string name="private_browsing">Pribadi</string>
+	<string name="security_secure">Aman</string>
+	<string name="security_insecure">Tidak Aman</string>
+	<string name="new_window">Tab Baru</string>
+
+	<string name="settings_section_app_desc">Layar penuh, tab, mode gelap, keluar</string>
+	<string name="settings_section_browser_desc">Gambar, cookie, ukuran font, mesin pencari</string>
+	<string name="settings_section_urlbar_desc">Warna, latar belakang, pelengkapan otomatis</string>
+	<string name="settings_section_sidebar_desc">Tema, tata letak, laci tab</string>
+	<string name="settings_section_adblock_desc">Blokir iklan, perbarui filter hosts</string>
+	<string name="settings_section_bookmarks_desc">Impor, ekspor, kelola bookmark</string>
+	<string name="settings_section_advanced_desc">Reset semua pengaturan ke default</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

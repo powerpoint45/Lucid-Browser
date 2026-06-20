@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">웹페이지\n\n%1s\n\n의 SSL 인증서는 %2s에만 유효합니다.</string>
+	<string name="sslExpiredMessage" formatted="false">웹페이지\n\n%1s\n\n의 SSL 인증서가 만료되었습니다. %2s에 만료되었습니다.</string>
+	<string name="sslNotYetValidMessage" formatted="false">웹페이지\n\n%1s\n\n의 SSL 인증서는 아직 유효하지 않습니다. %2s부터 유효합니다.</string>
+	<string name="sslUntrustedMessage" formatted="false">웹페이지\n\n%s\n\n은(는) 자체 서명된 SSL 인증서를 가지고 있습니다.</string>
+
+	<string name="sidebar_dark">어둡게</string>
+	<string name="sidebar_light">밝게</string>
+	<string name="menu_settings">설정</string>
+	<string name="wallpaper_instructions">동작 선택</string>
+	<string name="search">검색</string>
+	<string name="bookmarks">북마크</string>
+	<string name="home">홈</string>
+	<string name="set_home">홈페이지로 설정</string>
+	<string name="share">공유</string>
+	<string name="saveimage">이미지 저장</string>
+	<string name="openinnewtab">새 탭에서 열기</string>
+	<string name="mainsettingstitle">기본 설정</string>
+	<string name="sidebarsettingstitle">사이드바 설정</string>
+	<string name="advancedsettingstitle">고급 설정</string>
+	<string name="websettingstitle">브라우저 설정</string>
+
+	<string name="fullscreentitle">전체화면</string>
+	<string name="fullscreensummary">상태 표시줄 표시 또는 숨기기</string>
+	<string name="transparentnavtitle">투명 탐색 표시줄</string>
+	<string name="transparentnavsummary">투명 탐색 표시줄 활성화 또는 비활성화</string>
+	<string name="transparentstatustitle">투명 상태 표시줄</string>
+	<string name="transparentstatussummary">투명 상태 표시줄 활성화 또는 비활성화</string>
+	<string name="sidebarthemetitle">사이드바 테마</string>
+	<string name="sidebarthemesummary">사이드바 테마 설정</string>
+	<string name="resettitle">설정을 기본값으로 복원</string>
+	<string name="resetsummary">모든 설정을 기본값으로 초기화</string>
+	<string name="showbackgroundonurlbartitle">URL 표시줄에 배경 표시</string>
+	<string name="showbackgroundonurlbarsummary">URL 표시줄에 배경을 추가합니다</string>
+	<string name="clearhistorytitle">방문 기록 지우기</string>
+	<string name="clearcachetitle">캐시 지우기</string>
+	<string name="clearcookiestitle">쿠키 삭제</string>
+	<string name="complete">동작 완료</string>
+	<string name="failed">동작 실패</string>
+	<string name="savedimage">이미지 저장 위치:</string>
+	<string name="cat_title_appearance">외관</string>
+	<string name="cat_title_tools">도구</string>
+	<string name="cat_title_setup">설정</string>
+	<string name="urlbarcolortitle">URL 표시줄 색상</string>
+	<string name="urlbarcolorsummary">URL 표시줄의 배경색 설정</string>
+	<string name="clearonexittitle">종료 시 브라우저 흔적 지우기</string>
+	<string name="clearonexitsummary">브라우저 종료 시 방문 기록, 캐시, 쿠키가 지워집니다</string>
+	<string name="sidebar_custom">사용자 지정</string>
+	<string name="sidebarcolortitle">사이드바 색상</string>
+	<string name="sidebarcolorsummary">사이드바 색상 설정</string>
+	<string name="sidebartextcolortitle">사이드바 텍스트 색상</string>
+	<string name="sidebartextcolorsummary">사이드바 텍스트 색상 설정</string>
+	<string name="desktopviewtitle">데스크톱 보기 활성화</string>
+	<string name="desktopviewsummary">데스크톱 브라우저처럼 웹페이지 표시</string>
+	<string name="cat_title_content">콘텐츠</string>
+	<string name="enablecookies">쿠키 허용</string>
+	<string name="enableimages">이미지 로드</string>
+	<string name="urlbardefault">검색 또는 주소 입력</string>
+	<string name="font_size_title">글자 크기</string>
+	<string name="font_size_summary">텍스트 글자 크기 설정</string>
+	<string name="sidebar_switched_title">사이드바 위치 전환</string>
+	<string name="sidebar_switched_summary">사이드바가 화면의 반대편으로 전환됩니다</string>
+	<string name="exit">종료</string>
+	<string name="copyurl">링크 복사</string>
+	<string name="remove">제거</string>
+	<string name="sslUntrustedTitle">SSL 인증서를 신뢰할 수 없음</string>
+	<string name="sslIdMismatchTitle">SSL 인증서가 이 웹페이지에 유효하지 않음</string>
+	<string name="sslExpiredTitle">SSL 인증서가 만료됨</string>
+	<string name="sslNotYetValidTitle">SSL 인증서가 아직 유효하지 않음</string>
+	<string name="sslWebsiteWarning">인증서를 확인할 수 없어 이 웹페이지는 안전하지 않을 수 있습니다. 주의하여 진행하세요.</string>
+	<string name="sslProceedQuestion">이 인증서를 수락하시겠습니까?</string>
+	<string name="close_tabs_on_exit_title">종료 시 탭 닫기</string>
+	<string name="close_tabs_on_exit_summary">브라우저 종료 시 모든 탭이 닫힙니다</string>
+	<string name="edit">편집</string>
+	<string name="edit_bookmark">북마크 편집</string>
+	<string name="toggle_desktop_mode">데스크톱 모드 전환</string>
+	<string name="find_in_page">페이지에서 찾기</string>
+	<string name="confirm_exit_text">정말 종료하시겠습니까?</string>
+	<string name="exit_confirmation_title">종료 확인</string>
+	<string name="exit_confirmation_summary">종료 확인을 활성화하려면 체크</string>
+	<string name="holoDarkTitle">다크 테마 사용</string>
+	<string name="holoDarkSummary">설정과 북마크에서 다크 테마를 사용하려면 체크 (테마 적용을 위해 설정이 재시작됩니다)</string>
+	<string name="remove_browsing_traces">브라우저 흔적 제거…</string>
+	<string name="disable_suggestions_title">검색 제안 비활성화</string>
+	<string name="add_bookmark_folder">새 폴더 추가</string>
+	<string name="add_bookmark_folder_hint">새 폴더 이름 입력…</string>
+	<string name="edit_bookmark_folder">북마크 폴더 편집</string>
+	<string name="remove_bookmark_folder_confirm">이 폴더를 정말 제거하시겠습니까? 폴더 내용도 삭제됩니다.</string>
+	<string name="bookmark_move">이동</string>
+	<string name="move_here">여기로 이동</string>
+	<string name="step_browser_sidebar_title">브라우저 사이드바</string>
+	<string name="step_browser_sidebar_summary">화면 가장자리에서 스와이프하여 브라우저 사이드바에 접근</string>
+
+	<string name="search_engine">검색 엔진</string>
+	<string name="download_started">다운로드가 시작되었습니다</string>
+	<string name="downloads">다운로드</string>
+	<string name="no_downloads_yet">아직 다운로드가 없습니다</string>
+	<string name="file_not_found">파일을 찾을 수 없습니다 — 이동되거나 삭제되었을 수 있습니다</string>
+	<string name="no_app_to_open">이 파일 유형을 열 수 있는 앱이 없습니다</string>
+	<string name="clear_all_downloads_confirm">모든 다운로드 기록을 제거하시겠습니까?</string>
+	<string name="clear_all">모두 지우기</string>
+	<string name="clear_downloads_title">다운로드 기록 지우기</string>
+	<string name="choose_upload">업로드할 파일 선택</string>
+	<string name="backup_title">백업 제목 입력</string>
+	<string name="history">방문 기록</string>
+
+	<string name="no_bookmarks">북마크가 없습니다</string>
+	<string name="export_bookmarks">북마크 내보내기</string>
+	<string name="import_bookmarks">북마크 가져오기</string>
+	<string name="import_bookmarks_external">외부 브라우저에서 북마크 가져오기</string>
+	<string name="bookmark_settings">북마크 설정</string>
+	<string name="delete_bookmarks">모든 북마크 삭제</string>
+
+	<string name="export_bookmarks_summary">북마크를 파일로 내보내기</string>
+	<string name="import_bookmarks_summary">파일에서 북마크 가져오기</string>
+
+	<string name="actionbarcolortitle">검색 표시줄 색상</string>
+	<string name="actionbarcolorsummary">검색 표시줄 색상 설정</string>
+	<string name="actionbar_item_color_title">검색 표시줄 항목 색상</string>
+	<string name="actionbar_item_color_summary">검색 표시줄의 항목 색상 설정</string>
+
+	<string name="searchbar_settings">검색 표시줄 설정</string>
+	<string name="pause_history">방문 기록 일시 중지</string>
+	<string name="resume_history">방문 기록 재개</string>
+	<string name="history_paused">방문 기록 일시 중지됨</string>
+	<string name="history_active">방문 기록 활성화됨</string>
+
+	<string name="adblock_hosts_file_loaded">광고 차단 호스트 파일이 업데이트되었습니다!</string>
+	<string name="adblock_hosts_file_failed_to_load">광고 차단 호스트 로드 오류</string>
+	<string name="toggle_adblock">광고 차단 전환</string>
+	<string name="adblock_settings">광고 차단 설정</string>
+	<string name="update_hosts">광고 차단 호스트 업데이트</string>
+	<string name="update_hosts_summary">최신 광고 차단 호스트 파일 가져오기</string>
+	<string name="auto_update_hosts">호스트 파일 자동 업데이트</string>
+	<string name="enable_ad_blocking">광고 차단 활성화</string>
+	<string name="auto_update_hosts_summary">24시간마다 호스트 파일 업데이트</string>
+	<string name="hosts_attribution">광고 차단 호스트 파일은 AdAway (github.com/AdAway/) 제공</string>
+	<string name="enable_tabs_summary">화면 하단에서 탭을 빠르게 전환</string>
+	<string name="use_quick_tabs">빠른 탭 사용</string>
+
+	<string name="new_tab_title">새 탭</string>
+	<string name="new_tab_welcome">다음은 어디로 가시겠어요?</string>
+	<string name="quick_links">빠른 링크</string>
+	<string name="new_tab_empty_hint">탭을 열거나 위에 주소를 입력하세요</string>
+	<string name="tab_count_label">%1$d개 탭</string>
+	<string name="private_browsing">비공개</string>
+	<string name="security_secure">안전함</string>
+	<string name="security_insecure">안전하지 않음</string>
+	<string name="new_window">새 탭</string>
+
+	<string name="settings_section_app_desc">전체화면, 탭, 다크 모드, 종료</string>
+	<string name="settings_section_browser_desc">이미지, 쿠키, 글자 크기, 검색 엔진</string>
+	<string name="settings_section_urlbar_desc">색상, 배경, 자동 완성</string>
+	<string name="settings_section_sidebar_desc">테마, 레이아웃, 탭 서랍</string>
+	<string name="settings_section_adblock_desc">광고 차단, 호스트 필터 업데이트</string>
+	<string name="settings_section_bookmarks_desc">북마크 가져오기, 내보내기, 관리</string>
+	<string name="settings_section_advanced_desc">모든 설정을 기본값으로 초기화</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

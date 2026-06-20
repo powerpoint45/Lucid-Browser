@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">Die Webseite\n\n%1s\n\nhat ein SSL-Zertifikat, das nur für %2s gültig ist.</string>
+	<string name="sslExpiredMessage" formatted="false">Die Webseite\n\n%1s\n\nhat ein abgelaufenes SSL-Zertifikat. Es lief nach %2s ab.</string>
+	<string name="sslNotYetValidMessage" formatted="false">Die Webseite\n\n%1s\n\nhat ein SSL-Zertifikat, das noch nicht gültig ist. Es wird ab %2s gültig sein.</string>
+	<string name="sslUntrustedMessage" formatted="false">Die Webseite\n\n%s\n\nhat ein selbstsigniertes SSL-Zertifikat.</string>
+
+	<string name="sidebar_dark">Dunkel</string>
+	<string name="sidebar_light">Hell</string>
+	<string name="menu_settings">Einstellungen</string>
+	<string name="wallpaper_instructions">Aktion wählen</string>
+	<string name="search">Suchen</string>
+	<string name="bookmarks">Lesezeichen</string>
+	<string name="home">Startseite</string>
+	<string name="set_home">Als Startseite festlegen</string>
+	<string name="share">Teilen</string>
+	<string name="saveimage">Bild speichern</string>
+	<string name="openinnewtab">In neuem Tab öffnen</string>
+	<string name="mainsettingstitle">Haupteinstellungen</string>
+	<string name="sidebarsettingstitle">Seitenleisten-Einstellungen</string>
+	<string name="advancedsettingstitle">Erweiterte Einstellungen</string>
+	<string name="websettingstitle">Browser-Einstellungen</string>
+
+	<string name="fullscreentitle">Vollbild</string>
+	<string name="fullscreensummary">Statusleiste ein- oder ausblenden</string>
+	<string name="transparentnavtitle">Transparente Navigationsleiste</string>
+	<string name="transparentnavsummary">Transparente Navigationsleiste aktivieren oder deaktivieren</string>
+	<string name="transparentstatustitle">Transparente Statusleiste</string>
+	<string name="transparentstatussummary">Transparente Statusleiste aktivieren oder deaktivieren</string>
+	<string name="sidebarthemetitle">Seitenleisten-Design</string>
+	<string name="sidebarthemesummary">Seitenleisten-Design festlegen</string>
+	<string name="resettitle">Einstellungen auf Standard zurücksetzen</string>
+	<string name="resetsummary">Alle Einstellungen auf Standardwerte zurücksetzen</string>
+	<string name="showbackgroundonurlbartitle">Hintergrund in URL-Leiste anzeigen</string>
+	<string name="showbackgroundonurlbarsummary">Fügt der URL-Leiste einen Hintergrund hinzu</string>
+	<string name="clearhistorytitle">Verlauf leeren</string>
+	<string name="clearcachetitle">Cache leeren</string>
+	<string name="clearcookiestitle">Cookies löschen</string>
+	<string name="complete">Aktion abgeschlossen</string>
+	<string name="failed">Aktion fehlgeschlagen</string>
+	<string name="savedimage">Bild gespeichert in</string>
+	<string name="cat_title_appearance">Erscheinungsbild</string>
+	<string name="cat_title_tools">Werkzeuge</string>
+	<string name="cat_title_setup">Einrichtung</string>
+	<string name="urlbarcolortitle">URL-Leisten-Farbe</string>
+	<string name="urlbarcolorsummary">Hintergrundfarbe der URL-Leiste festlegen</string>
+	<string name="clearonexittitle">Browser-Spuren beim Beenden löschen</string>
+	<string name="clearonexitsummary">Beim Beenden des Browsers werden Verlauf, Cache und Cookies gelöscht</string>
+	<string name="sidebar_custom">Benutzerdefiniert</string>
+	<string name="sidebarcolortitle">Seitenleistenfarbe</string>
+	<string name="sidebarcolorsummary">Farbe der Seitenleiste festlegen</string>
+	<string name="sidebartextcolortitle">Textfarbe der Seitenleiste</string>
+	<string name="sidebartextcolorsummary">Textfarbe der Seitenleiste festlegen</string>
+	<string name="desktopviewtitle">Desktop-Ansicht aktivieren</string>
+	<string name="desktopviewsummary">Webseiten wie ein Desktop-Browser anzeigen</string>
+	<string name="cat_title_content">Inhalt</string>
+	<string name="enablecookies">Cookies erlauben</string>
+	<string name="enableimages">Bilder laden</string>
+	<string name="urlbardefault">Suche oder Adresse eingeben</string>
+	<string name="font_size_title">Schriftgröße</string>
+	<string name="font_size_summary">Schriftgröße festlegen</string>
+	<string name="sidebar_switched_title">Seitenleiste wechseln</string>
+	<string name="sidebar_switched_summary">Seitenleisten wechseln die Seiten auf dem Bildschirm</string>
+	<string name="exit">Beenden</string>
+	<string name="copyurl">Link kopieren</string>
+	<string name="remove">Entfernen</string>
+	<string name="sslUntrustedTitle">SSL-Zertifikat ist nicht vertrauenswürdig</string>
+	<string name="sslIdMismatchTitle">SSL-Zertifikat für diese Webseite nicht gültig</string>
+	<string name="sslExpiredTitle">SSL-Zertifikat ist abgelaufen</string>
+	<string name="sslNotYetValidTitle">SSL-Zertifikat ist noch nicht gültig</string>
+	<string name="sslWebsiteWarning">Die Webseite ist möglicherweise unsicher, da das Zertifikat nicht verifiziert werden kann. Bitte mit Vorsicht fortfahren.</string>
+	<string name="sslProceedQuestion">Möchten Sie dieses Zertifikat akzeptieren?</string>
+	<string name="close_tabs_on_exit_title">Tabs beim Beenden schließen</string>
+	<string name="close_tabs_on_exit_summary">Beim Beenden des Browsers werden alle Tabs geschlossen</string>
+	<string name="edit">Bearbeiten</string>
+	<string name="edit_bookmark">Lesezeichen bearbeiten</string>
+	<string name="toggle_desktop_mode">Desktop-Modus umschalten</string>
+	<string name="find_in_page">In Seite suchen</string>
+	<string name="confirm_exit_text">Möchten Sie wirklich beenden?</string>
+	<string name="exit_confirmation_title">Beenden bestätigen</string>
+	<string name="exit_confirmation_summary">Aktivieren, um eine Beendigungsbestätigung anzufordern</string>
+	<string name="holoDarkTitle">Dunkles Design verwenden</string>
+	<string name="holoDarkSummary">Aktivieren, um ein dunkles Design in Einstellungen und Lesezeichen zu verwenden (Einstellungen werden neu gestartet, um das Design anzuwenden)</string>
+	<string name="remove_browsing_traces">Browser-Spuren entfernen…</string>
+	<string name="disable_suggestions_title">Suchvorschläge deaktivieren</string>
+	<string name="add_bookmark_folder">Neuen Ordner hinzufügen</string>
+	<string name="add_bookmark_folder_hint">Namen des neuen Ordners eingeben…</string>
+	<string name="edit_bookmark_folder">Lesezeichen-Ordner bearbeiten</string>
+	<string name="remove_bookmark_folder_confirm">Möchten Sie diesen Ordner wirklich entfernen? Der Inhalt wird ebenfalls gelöscht.</string>
+	<string name="bookmark_move">Verschieben</string>
+	<string name="move_here">HIERHER VERSCHIEBEN</string>
+	<string name="step_browser_sidebar_title">Browser-Seitenleiste</string>
+	<string name="step_browser_sidebar_summary">Auf die Browser-Seitenleiste zugreifen, indem Sie vom Bildschirmrand wischen</string>
+
+	<string name="search_engine">Suchmaschine</string>
+	<string name="download_started">Download gestartet</string>
+	<string name="downloads">Downloads</string>
+	<string name="no_downloads_yet">Noch keine Downloads</string>
+	<string name="file_not_found">Datei nicht gefunden – sie wurde möglicherweise verschoben oder gelöscht</string>
+	<string name="no_app_to_open">Keine App zum Öffnen dieses Dateityps verfügbar</string>
+	<string name="clear_all_downloads_confirm">Gesamten Download-Verlauf entfernen?</string>
+	<string name="clear_all">Alle löschen</string>
+	<string name="clear_downloads_title">Download-Verlauf löschen</string>
+	<string name="choose_upload">Datei zum Hochladen auswählen</string>
+	<string name="backup_title">Backup-Titel eingeben</string>
+	<string name="history">Verlauf</string>
+
+	<string name="no_bookmarks">Keine Lesezeichen gefunden</string>
+	<string name="export_bookmarks">Lesezeichen exportieren</string>
+	<string name="import_bookmarks">Lesezeichen importieren</string>
+	<string name="import_bookmarks_external">Lesezeichen aus externen Browsern importieren</string>
+	<string name="bookmark_settings">Lesezeichen-Einstellungen</string>
+	<string name="delete_bookmarks">Alle Lesezeichen löschen</string>
+
+	<string name="export_bookmarks_summary">Lesezeichen in Datei exportieren</string>
+	<string name="import_bookmarks_summary">Lesezeichen aus Datei importieren</string>
+
+	<string name="actionbarcolortitle">Suchleisten-Farbe</string>
+	<string name="actionbarcolorsummary">Farbe der Suchleiste festlegen</string>
+	<string name="actionbar_item_color_title">Suchleisten-Element-Farbe</string>
+	<string name="actionbar_item_color_summary">Farbe der Elemente in der Suchleiste festlegen</string>
+
+	<string name="searchbar_settings">Suchleisten-Einstellungen</string>
+	<string name="pause_history">Verlauf pausieren</string>
+	<string name="resume_history">Verlauf fortsetzen</string>
+	<string name="history_paused">Verlauf pausiert</string>
+	<string name="history_active">Verlauf aktiv</string>
+
+	<string name="adblock_hosts_file_loaded">Ad-Blocking-Hosts-Datei aktualisiert!</string>
+	<string name="adblock_hosts_file_failed_to_load">Fehler beim Laden der Ad-Blocking-Hosts</string>
+	<string name="toggle_adblock">Werbeblocker umschalten</string>
+	<string name="adblock_settings">Werbeblocker-Einstellungen</string>
+	<string name="update_hosts">Ad-Blocking-Hosts aktualisieren</string>
+	<string name="update_hosts_summary">Neueste Werbeblocker-Hosts-Datei herunterladen</string>
+	<string name="auto_update_hosts">Hosts-Datei automatisch aktualisieren</string>
+	<string name="enable_ad_blocking">Werbeblocker aktivieren</string>
+	<string name="auto_update_hosts_summary">Hosts-Datei alle 24 Stunden aktualisieren</string>
+	<string name="hosts_attribution">Werbeblocker-Hosts-Datei bereitgestellt von AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">Zwischen Tabs schnell am unteren Bildschirmrand wechseln</string>
+	<string name="use_quick_tabs">Schnell-Tabs verwenden</string>
+
+	<string name="new_tab_title">Neuer Tab</string>
+	<string name="new_tab_welcome">Wohin als Nächstes?</string>
+	<string name="quick_links">Schnelllinks</string>
+	<string name="new_tab_empty_hint">Öffnen Sie einen Tab oder geben Sie oben eine Adresse ein</string>
+	<string name="tab_count_label">%1$d Tab</string>
+	<string name="private_browsing">Privat</string>
+	<string name="security_secure">Sicher</string>
+	<string name="security_insecure">Nicht sicher</string>
+	<string name="new_window">Neuer Tab</string>
+
+	<string name="settings_section_app_desc">Vollbild, Tabs, dunkles Design, Beenden</string>
+	<string name="settings_section_browser_desc">Bilder, Cookies, Schriftgröße, Suchmaschine</string>
+	<string name="settings_section_urlbar_desc">Farben, Hintergrund, Autovervollständigung</string>
+	<string name="settings_section_sidebar_desc">Design, Layout, Tab-Schublade</string>
+	<string name="settings_section_adblock_desc">Werbung blockieren, Hosts-Filter aktualisieren</string>
+	<string name="settings_section_bookmarks_desc">Lesezeichen importieren, exportieren, verwalten</string>
+	<string name="settings_section_advanced_desc">Alle Einstellungen auf Standard zurücksetzen</string>
+	<string name="settings_subtitle">Lucid Browser</string>
+
+</resources>

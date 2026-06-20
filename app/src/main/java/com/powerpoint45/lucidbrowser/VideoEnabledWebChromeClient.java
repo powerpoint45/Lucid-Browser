@@ -109,16 +109,21 @@ public class VideoEnabledWebChromeClient extends WebChromeClient implements OnPr
     }
 
     public void showActionBar(){
-        activityRef.get().actionBarControls.show();
-        if (activityRef.get().tintManager!=null && Properties.appProp.TransparentStatus)
-            activityRef.get().tintManager.setStatusBarAlpha(1.0f);
+        MainActivity a = activityRef.get();
+        if (a == null) return;
+        a.actionBarControls.show();
+        if (a.tintManager != null && Properties.appProp.TransparentStatus)
+            a.tintManager.setStatusBarAlpha(1.0f);
     }
 
     public void hideActionBar(){
-        activityRef.get().actionBarControls.hide();
-        activityRef.get().findViewById(R.id.swipe_refresh).setEnabled(false);
-        if (activityRef.get().tintManager!=null && Properties.appProp.TransparentStatus)
-            activityRef.get().tintManager.setStatusBarAlpha(0);
+        MainActivity a = activityRef.get();
+        if (a == null) return;
+        a.actionBarControls.hide();
+        View swipe = a.findViewById(R.id.swipe_refresh);
+        if (swipe != null) swipe.setEnabled(false);
+        if (a.tintManager != null && Properties.appProp.TransparentStatus)
+            a.tintManager.setStatusBarAlpha(0);
     }
 
     @Override
@@ -142,7 +147,7 @@ public class VideoEnabledWebChromeClient extends WebChromeClient implements OnPr
             }
 
             this.videoViewContainer = frameLayout;
-            videoViewContainer.setBackgroundColor(Color.RED);
+            videoViewContainer.setBackgroundColor(Color.BLACK);
             videoViewContainer.setVisibility(View.VISIBLE);
             int w = webView.getMeasuredWidth();
             int h = webView.getMeasuredHeight();
