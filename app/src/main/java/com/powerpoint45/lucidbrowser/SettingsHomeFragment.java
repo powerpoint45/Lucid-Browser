@@ -34,6 +34,9 @@ public class SettingsHomeFragment extends Fragment {
         view.findViewById(R.id.card_app).setOnClickListener(v ->
             listener.onSectionSelected("mainsettings", getString(R.string.mainsettingstitle)));
 
+        view.findViewById(R.id.card_colortheme).setOnClickListener(v ->
+            listener.onSectionSelected("colortheme_settings", getString(R.string.colortheme_settings_title)));
+
         view.findViewById(R.id.card_browser).setOnClickListener(v ->
             listener.onSectionSelected("websettingstitle", getString(R.string.websettingstitle)));
 

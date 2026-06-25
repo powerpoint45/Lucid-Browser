@@ -158,4 +158,31 @@
 	<string name="settings_section_advanced_desc">모든 설정을 기본값으로 초기화</string>
 	<string name="settings_subtitle">Lucid Browser</string>
 
+    <!-- Color theme preset picker -->
+    <string name="colortheme_settings_title">색상 테마</string>
+    <string name="colortheme_settings_summary">브라우저용 사전 설정 색상 구성표</string>
+    <string name="pref_color_theme_title">테마 선택</string>
+    <string name="pref_color_theme_summary">사전 설정 색상 구성표 적용</string>
+    <string name="pref_backup_theme_title">현재 테마 백업</string>
+    <string name="pref_backup_theme_summary">현재 색상을 \"내 테마\"로 저장</string>
+    <string name="pref_backup_theme_done">현재 테마가 내 테마로 저장되었습니다</string>
+    <string name="theme_picker_title">테마 선택</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_midnight">Midnight</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_sunset">Sunset</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_rose">Rose</string>
+    <string name="theme_titanium">Titanium</string>
+    <string name="theme_glacier">Glacier</string>
+    <string name="theme_sand">Sand</string>
+    <string name="theme_my_theme">내 테마</string>
+
+    <string name="ua_preset_chrome_android">안드로이드용 Chrome</string>
+    <string name="ua_preset_firefox_android">안드로이드용 Firefox</string>
+    <string name="ua_preset_safari_iphone">iPhone용 Safari</string>
+    <string name="error_console">Error Console &amp; Blocks</string>
+    <string name="error_console_title">Error Console &amp; Blocks</string>
+    <string name="console_no_output">이 페이지의 콘솔 출력이 없습니다.</string>
+
 </resources>

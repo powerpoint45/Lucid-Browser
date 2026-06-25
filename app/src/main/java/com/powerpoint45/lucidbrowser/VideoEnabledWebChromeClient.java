@@ -14,6 +14,7 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.SurfaceView;
 import android.view.View;
+import android.webkit.ConsoleMessage;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
@@ -85,6 +86,26 @@ public class VideoEnabledWebChromeClient extends WebChromeClient implements OnPr
                 }
             }
         }
+    }
+
+    @Override
+    public boolean onConsoleMessage(ConsoleMessage cm) {
+        MainActivity a = activityRef.get();
+        if (a != null && a.webLayout != null) {
+            CustomWebView current = a.webLayout.findViewById(R.id.browser_page);
+            if (current == webView) {
+                String level = cm.messageLevel() == ConsoleMessage.MessageLevel.ERROR ? "E" :
+                               cm.messageLevel() == ConsoleMessage.MessageLevel.WARNING ? "W" :
+                               cm.messageLevel() == ConsoleMessage.MessageLevel.LOG ? "L" : "D";
+                String src = cm.sourceId();
+                if (src != null && src.length() > 50) src = "…" + src.substring(src.length() - 47);
+                String entry = "[" + level + "] " + cm.message() +
+                        "\n  " + (src != null ? src : "") + ":" + cm.lineNumber();
+                if (MainActivity.consoleLog.size() >= 500) MainActivity.consoleLog.remove(0);
+                MainActivity.consoleLog.add(entry);
+            }
+        }
+        return false;
     }
 
 

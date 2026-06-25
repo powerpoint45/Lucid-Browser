@@ -2,6 +2,7 @@ package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -9,10 +10,15 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.DocumentsContract;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.WebView;
 import android.webkit.WebViewDatabase;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
@@ -58,6 +64,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         globalPref = PreferenceManager.getDefaultSharedPreferences(requireContext());
         setPreferencesFromResource(R.xml.settings_modern, rootKey);
         setupPreferenceListeners();
+        updateUserAgentVisibility();
         applySdkRestrictions();
         setupSidebarColorVisibility();
     }
@@ -111,6 +118,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 case "enableimages":
                 case "enablecookies":
                 case "usedesktopview":
+                case "useragentmode":
+                case "useragentpreset":
+                case "useragentcustom":
                 case "webfontsize":
                 case "systempersistent":
                 case "transparentnav":
@@ -122,6 +132,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 case "setsearchengine":
                     setInitWebViews();
                     break;
+            }
+            if ("useragentmode".equals(key)) {
+                updateUserAgentVisibility();
             }
         };
 
@@ -218,8 +231,47 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             });
         }
 
+        // Color theme picker
+        Preference colorTheme = pref("colortheme");
+        if (colorTheme != null) {
+            colorTheme.setOnPreferenceClickListener(p -> {
+                showThemePicker();
+                return true;
+            });
+        }
+
+        // Backup current theme
+        Preference colorThemeBackup = pref("colortheme_backup");
+        if (colorThemeBackup != null) {
+            colorThemeBackup.setOnPreferenceClickListener(p -> {
+                ColorThemes.backupCurrentTheme(globalPref, requireContext());
+                Toast.makeText(requireContext(), R.string.pref_backup_theme_done, Toast.LENGTH_SHORT).show();
+                return true;
+            });
+        }
+
         // Bookmark import external
         Preference importExternal = pref("import_bookmark_external");
+
+        // User agent mode - update summary on change
+        ListPreference modePref = pref("useragentmode");
+        if (modePref != null) {
+            modePref.setOnPreferenceChangeListener((p, newValue) -> {
+                updateUserAgentVisibility();
+                return true;
+            });
+        }
+
+        // User agent preset - update summary on change
+        ListPreference presetPref = pref("useragentpreset");
+        if (presetPref != null) {
+            presetPref.setOnPreferenceChangeListener((p, newValue) -> {
+                if (presetPref.getEntry() != null) {
+                    presetPref.setSummary(presetPref.getEntry().toString());
+                }
+                return true;
+            });
+        }
         if (importExternal != null) {
             importExternal.setOnPreferenceClickListener(p -> {
                 startActivity(new Intent(requireContext(), ImportBookmarksActivity.class));
@@ -287,6 +339,83 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         ColorPickerPreferenceCompat sideTextColor = pref("sidebartextcolor");
         if (sideColor != null) sideColor.setVisible(showColors);
         if (sideTextColor != null) sideTextColor.setVisible(showColors);
+    }
+
+    private void updateUserAgentVisibility() {
+        String mode = globalPref.getString("useragentmode", "auto");
+        Preference preset = pref("useragentpreset");
+        Preference custom = pref("useragentcustom");
+        if (preset != null) preset.setVisible("preset".equals(mode));
+        if (custom != null) custom.setVisible("custom".equals(mode));
+
+        ListPreference modePref = pref("useragentmode");
+        if (modePref != null && modePref.getEntry() != null) {
+            modePref.setSummary(modePref.getEntry().toString());
+        }
+        ListPreference presetPref = pref("useragentpreset");
+        if (presetPref != null && presetPref.getEntry() != null) {
+            presetPref.setSummary(presetPref.getEntry().toString());
+        }
+    }
+
+    // ── Color theme picker ────────────────────────────────────────────────────
+
+    private void showThemePicker() {
+        java.util.List<ColorTheme> themes = new java.util.ArrayList<>(ColorThemes.PRESET_THEMES);
+        ColorTheme myTheme = ColorThemes.getMyTheme(globalPref, requireContext());
+        if (myTheme != null) themes.add(myTheme);
+
+        String activeKey = ColorThemes.getActiveThemeKey(globalPref, requireContext());
+
+        ArrayAdapter<ColorTheme> adapter = new ArrayAdapter<ColorTheme>(
+                requireContext(), R.layout.theme_picker_item, themes) {
+
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                if (convertView == null) {
+                    convertView = LayoutInflater.from(getContext())
+                            .inflate(R.layout.theme_picker_item, parent, false);
+                }
+                ColorTheme theme = getItem(position);
+                if (theme == null) return convertView;
+                TextView nameView = convertView.findViewById(R.id.theme_name);
+                View check       = convertView.findViewById(R.id.theme_check);
+                View swatchBg    = convertView.findViewById(R.id.swatch_bg);
+                View swatchAccent = convertView.findViewById(R.id.swatch_accent);
+                View swatchBar   = convertView.findViewById(R.id.swatch_bar);
+
+                nameView.setText(getString(theme.nameResId));
+
+                check.setVisibility(theme.key.equals(activeKey) ? View.VISIBLE : View.INVISIBLE);
+                // Tint the check dot with the accent color so it stands out on any background
+                check.getBackground().setColorFilter(theme.textColor,
+                        android.graphics.PorterDuff.Mode.SRC_IN);
+
+                swatchBg.getBackground().setColorFilter(theme.actionBarColor,
+                        android.graphics.PorterDuff.Mode.SRC_IN);
+                swatchAccent.getBackground().setColorFilter(theme.textColor,
+                        android.graphics.PorterDuff.Mode.SRC_IN);
+                swatchBar.getBackground().setColorFilter(theme.urlBarColor | 0xFF000000,
+                        android.graphics.PorterDuff.Mode.SRC_IN);
+
+                return convertView;
+            }
+        };
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.theme_picker_title)
+                .setAdapter(adapter, (dialog, which) -> {
+                    ColorTheme selected = themes.get(which);
+                    boolean darkChanged = ColorThemes.applyTheme(selected, globalPref, requireContext());
+                    if (darkChanged) {
+                        requireView().post(() -> requireActivity().recreate());
+                    } else {
+                        // Sidebar pickers must hide when switching away from "custom" sidebar theme
+                        setupSidebarColorVisibility();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     // ── Bookmark I/O ─────────────────────────────────────────────────────────

@@ -598,7 +598,13 @@ public class SetupLayouts extends MainActivity {
 
 		((ImageView) LL.findViewById(R.id.status_toggle_adblock_icon)).setImageResource(Properties.adBlocking  ? R.drawable.circle_green : R.drawable.circle_gray);
 		LL.findViewById(R.id.adblock_icon_overlay_shield_icon).setVisibility(Properties.adBlocking ? View.VISIBLE : View.GONE);
-		((ImageView) LL.findViewById(R.id.status_toggle_desktop_icon)).setImageResource(Properties.webpageProp.useDesktopView ? R.drawable.circle_green : R.drawable.circle_gray);
+
+		TextView uaModeLabel = LL.findViewById(R.id.ua_current_mode_label);
+		if (uaModeLabel != null) {
+			uaModeLabel.setText(getCurrentUALabel(activity));
+			uaModeLabel.setTextColor(textColor);
+			uaModeLabel.setAlpha(0.6f);
+		}
 
 
 
@@ -801,6 +807,39 @@ public class SetupLayouts extends MainActivity {
 			sb.append(String.format("%02X", bytes[i]));
 		}
 		return sb.toString();
+	}
+
+	public static void updateUAModeLabel(MainActivity activity) {
+		if (LL != null) {
+			TextView uaModeLabel = LL.findViewById(R.id.ua_current_mode_label);
+			if (uaModeLabel != null) {
+				uaModeLabel.setText(getCurrentUALabel(activity));
+			}
+		}
+	}
+
+	private static String getCurrentUALabel(MainActivity activity) {
+		switch (Properties.webpageProp.user_agent_mode) {
+			case "desktop": return activity.getString(R.string.user_agent_mode_desktop);
+			case "preset":
+				switch (Properties.webpageProp.user_agent_preset) {
+					case "chrome_windows":  return activity.getString(R.string.ua_preset_chrome_windows);
+					case "firefox_windows": return activity.getString(R.string.ua_preset_firefox_windows);
+					case "safari_macos":    return activity.getString(R.string.ua_preset_safari_macos);
+					case "chrome_macos":    return activity.getString(R.string.ua_preset_chrome_macos);
+					case "firefox_macos":   return activity.getString(R.string.ua_preset_firefox_macos);
+					case "chrome_ios":      return activity.getString(R.string.ua_preset_chrome_ios);
+					case "safari_ios":      return activity.getString(R.string.ua_preset_safari_ios);
+					case "chrome_linux":    return activity.getString(R.string.ua_preset_chrome_linux);
+					case "firefox_linux":   return activity.getString(R.string.ua_preset_firefox_linux);
+					case "chrome_android":  return activity.getString(R.string.ua_preset_chrome_android);
+					case "firefox_android": return activity.getString(R.string.ua_preset_firefox_android);
+					case "safari_iphone":   return activity.getString(R.string.ua_preset_safari_iphone);
+					default:                return activity.getString(R.string.user_agent_mode_preset);
+				}
+			case "custom": return activity.getString(R.string.user_agent_mode_custom);
+			default:       return activity.getString(R.string.user_agent_mode_auto);
+		}
 	}
 
 	/** Extracts the underlying X509Certificate from an SslCertificate. */

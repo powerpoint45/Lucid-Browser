@@ -4,7 +4,7 @@
     name=":app"
     type="APP"
     maven="LucidBrowserDonate:app:unspecified"
-    agpVersion="8.9.3"
+    agpVersion="8.13.2"
     buildFolder="build"
     bootClassPath="/home/michael/Android/Sdk/platforms/android-35/android.jar:/home/michael/Android/Sdk/build-tools/35.0.0/core-lambda-stubs.jar"
     javaSourceLevel="1.8"

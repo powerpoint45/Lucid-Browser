@@ -1,4 +1,0 @@
-com.powerpoint45.lucidbrowserpro.test.app-androidTest-0 /home/michael/StudioProjects/LucidBrowserDonate/app/build/generated/res/resValues/androidTest/debug
-com.powerpoint45.lucidbrowserpro.test.app-mergeDebugAndroidTestResources-1 /home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
-com.powerpoint45.lucidbrowserpro.test.app-mergeDebugAndroidTestResources-2 /home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
-com.powerpoint45.lucidbrowserpro.test.app-debugAndroidTest-3 /home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources

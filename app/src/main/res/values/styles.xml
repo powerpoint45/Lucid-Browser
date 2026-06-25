@@ -163,6 +163,26 @@
         <item name="settingsIconBg">@color/icon_bg_light</item>
     </style>
 
+    <!-- ── Context menu bottom sheet ── -->
+    <style name="ContextMenuBottomSheetDialog" parent="Theme.MaterialComponents.BottomSheetDialog">
+        <item name="colorSurface">@color/surface_elevated</item>
+        <item name="android:backgroundDimAmount">0.55</item>
+        <item name="bottomSheetStyle">@style/ContextMenuBottomSheet</item>
+    </style>
+
+    <style name="ContextMenuBottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface_elevated</item>
+        <item name="shapeAppearance">@style/ContextMenuBottomSheetShape</item>
+    </style>
+
+    <style name="ContextMenuBottomSheetShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">16dp</item>
+        <item name="cornerSizeTopRight">16dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
     <!-- ── Animations ── -->
     <style name="AnimationPopup" parent="android:Animation">
         <item name="android:windowEnterAnimation">@anim/popup_enter</item>

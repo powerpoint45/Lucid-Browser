@@ -4,9 +4,9 @@
     minSdkVersion="21"
     targetSdkVersion="35"
     mergedManifest="build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml"
-    proguardFiles="build/intermediates/default_proguard_files/global/proguard-android.txt-8.9.3:proguard-rules.txt"
+    proguardFiles="build/intermediates/default_proguard_files/global/proguard-android.txt-8.13.2:proguard-rules.txt"
     partialResultsDir="build/intermediates/lint_vital_partial_results/release/lintVitalAnalyzeRelease/out"
-    desugaredMethodsFiles="/home/michael/.gradle/caches/8.11.1/transforms/e90a6ed5b51484df6abf1df633d0a3a1/transformed/D8BackportedDesugaredMethods.txt">
+    desugaredMethodsFiles="/home/michael/.gradle/caches/8.13/transforms/dd95e0bab38ce6141e8ada4566561ba2/transformed/D8BackportedDesugaredMethods.txt">
   <buildFeatures
       namespacing="REQUIRED"/>
   <sourceProviders>
@@ -26,6 +26,6 @@
       applicationId="com.powerpoint45.lucidbrowserpro"
       generatedSourceFolders="build/generated/ap_generated_sources/release/out:build/generated/source/buildConfig/release"
       generatedResourceFolders="build/generated/res/resValues/release"
-      desugaredMethodsFiles="/home/michael/.gradle/caches/8.11.1/transforms/e90a6ed5b51484df6abf1df633d0a3a1/transformed/D8BackportedDesugaredMethods.txt">
+      desugaredMethodsFiles="/home/michael/.gradle/caches/8.13/transforms/dd95e0bab38ce6141e8ada4566561ba2/transformed/D8BackportedDesugaredMethods.txt">
   </artifact>
 </variant>

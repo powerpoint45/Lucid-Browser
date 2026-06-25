@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -93,7 +94,7 @@ public class CustomWebView extends WebView {
 		//setLayerType(View.LAYER_TYPE_SOFTWARE, null);
 
 		this.setId(R.id.browser_page);
-		setDesktopMode(Properties.webpageProp.useDesktopView);
+		setUserAgent();
 
 		// Enable / Disable cookies
 		if (!Properties.webpageProp.enablecookies) {
@@ -153,7 +154,13 @@ public class CustomWebView extends WebView {
 				LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
 
-		activity.registerForContextMenu(this);
+		// Long click handled via OnLongClickListener (returns true so performLongClick()
+		// returns true to Chromium, properly terminating the gesture).
+		setOnLongClickListener(v -> {
+			MainActivity act = activityRef != null ? activityRef.get() : null;
+			if (act != null) act.showWebViewLongPressDialog(v);
+			return true;
+		});
 		client = new CustomWebViewClient(activity);
 		this.setWebViewClient(client);
 
@@ -231,29 +238,88 @@ public class CustomWebView extends WebView {
 
 
 	public void setDesktopMode(final boolean enabled) {
+		String mode = Properties.webpageProp.user_agent_mode;
+		if (mode != null) {
+			applyUserAgent(mode, Properties.webpageProp.user_agent_preset, Properties.webpageProp.user_agent_custom);
+		} else {
+			applyDesktopModeLegacy(enabled);
+		}
+	}
+
+	public void applyUserAgent(String mode, String preset, String custom) {
 		final WebSettings webSettings = getSettings();
 
-		if (origionalUserAgent==null) {
+		if (origionalUserAgent == null) {
 			origionalUserAgent = webSettings.getUserAgentString();
-			Log.d("LB", "Your user agent is:"+origionalUserAgent);
+			Log.d("LB", "Your user agent is:" + origionalUserAgent);
+		}
+
+		String newUserAgent;
+		boolean desktopMode = false;
+
+		switch (mode) {
+			case "auto":
+				newUserAgent = origionalUserAgent;
+				desktopMode = false;
+				break;
+			case "desktop":
+				try {
+					String ua = webSettings.getUserAgentString();
+					String androidOSString = ua.substring(ua.indexOf("("), ua.indexOf(")") + 1);
+					newUserAgent = origionalUserAgent.replace(androidOSString, "(X11; Linux x86_64)");
+				} catch (Exception e) {
+					e.printStackTrace();
+					newUserAgent = origionalUserAgent;
+				}
+				desktopMode = true;
+				break;
+			case "preset":
+				newUserAgent = Properties.getPresetUserAgent(preset);
+				desktopMode = Properties.isDesktopMode();
+				break;
+			case "custom":
+				newUserAgent = custom.isEmpty() ? origionalUserAgent : custom;
+				desktopMode = true;
+				break;
+			default:
+				newUserAgent = origionalUserAgent;
+				desktopMode = false;
+				break;
+		}
+
+		webSettings.setUserAgentString(newUserAgent);
+		webSettings.setUseWideViewPort(desktopMode);
+		webSettings.setLoadWithOverviewMode(desktopMode);
+	}
+
+	public void setUserAgent() {
+		applyUserAgent(
+			Properties.webpageProp.user_agent_mode,
+			Properties.webpageProp.user_agent_preset,
+			Properties.webpageProp.user_agent_custom
+		);
+	}
+
+	private void applyDesktopModeLegacy(final boolean enabled) {
+		final WebSettings webSettings = getSettings();
+
+		if (origionalUserAgent == null) {
+			origionalUserAgent = webSettings.getUserAgentString();
+			Log.d("LB", "Your user agent is:" + origionalUserAgent);
 		}
 
 		String newUserAgent = origionalUserAgent;
 		if (enabled) {
 			try {
 				String ua = webSettings.getUserAgentString();
-				String androidOSString = webSettings.getUserAgentString().substring(ua.indexOf("("), ua.indexOf(")") + 1);
-				newUserAgent = origionalUserAgent.replace(androidOSString,"(X11; Linux x86_64)");
-			}catch (Exception e){
+				String androidOSString = ua.substring(ua.indexOf("("), ua.indexOf(")") + 1);
+				newUserAgent = origionalUserAgent.replace(androidOSString, "(X11; Linux x86_64)");
+			} catch (Exception e) {
 				e.printStackTrace();
 			}
 		}
-		else {
-			newUserAgent = origionalUserAgent;
-		}
 
 		webSettings.setUserAgentString(newUserAgent);
-
 		webSettings.setUseWideViewPort(enabled);
 		webSettings.setLoadWithOverviewMode(enabled);
 	}
@@ -463,6 +529,21 @@ public class CustomWebView extends WebView {
 		}
 
 		return null;
+	}
+
+	@Override
+	public boolean performLongClick() {
+		// super calls our OnLongClickListener which returns true → showContextMenu()
+		// is skipped → performLongClick() returns true → Chromium sees the long press
+		// as handled and cleanly terminates the gesture.
+		boolean result = super.performLongClick();
+		// Directly reset WebLayoutView.fingerDown to prevent spurious showOrHide()
+		// when the finger lifts after a long press.
+		android.view.ViewParent p = getParent();
+		if (p instanceof WebLayoutView) {
+			((WebLayoutView) p).fingerDown = false;
+		}
+		return result;
 	}
 
 	@Override

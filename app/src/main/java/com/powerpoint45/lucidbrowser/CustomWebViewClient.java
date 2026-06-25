@@ -220,6 +220,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                     .findViewById(R.id.browser_page);
 
             if (WV != null && view == WV) {
+                MainActivity.consoleLog.clear();
                 if (PB == null)
                     try {
                         PB = activityRef.get().webLayout

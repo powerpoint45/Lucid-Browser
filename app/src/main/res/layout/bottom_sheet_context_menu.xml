@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="8dp">
+
+    <View
+        android:layout_width="32dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bottom_sheet_handle"/>
+
+    <TextView
+        android:id="@+id/openinnewtab"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="?selectableItemBackground"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:gravity="center_vertical"
+        android:onClick="webviewActionClicked"
+        android:drawablePadding="14dp"
+        app:drawableStartCompat="@drawable/ic_nav_forward"
+        app:drawableTint="@color/text_primary"
+        android:fontFamily="sans-serif"
+        android:textSize="15sp"
+        android:textColor="@color/text_primary"
+        android:text="@string/openinnewtab"/>
+
+    <TextView
+        android:id="@+id/copyurl"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="?selectableItemBackground"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:gravity="center_vertical"
+        android:onClick="webviewActionClicked"
+        android:drawablePadding="14dp"
+        app:drawableStartCompat="@drawable/ic_sidebar_share"
+        app:drawableTint="@color/text_primary"
+        android:fontFamily="sans-serif"
+        android:textSize="15sp"
+        android:textColor="@color/text_primary"
+        android:text="@string/copyurl"/>
+
+    <TextView
+        android:id="@+id/saveimage"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="?selectableItemBackground"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:gravity="center_vertical"
+        android:onClick="webviewActionClicked"
+        android:drawablePadding="14dp"
+        app:drawableStartCompat="@drawable/ic_sidebar_download"
+        app:drawableTint="@color/text_primary"
+        android:fontFamily="sans-serif"
+        android:textSize="15sp"
+        android:textColor="@color/text_primary"
+        android:text="@string/saveimage"/>
+
+</LinearLayout>

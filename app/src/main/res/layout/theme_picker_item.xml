@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <!-- Selected check dot -->
+    <View
+        android:id="@+id/theme_check"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/shape_color_swatch"
+        android:visibility="invisible"/>
+
+    <!-- Theme name -->
+    <TextView
+        android:id="@+id/theme_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="15sp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:fontFamily="sans-serif-medium"/>
+
+    <!-- Color swatches: actionBarColor · textColor · urlBarColor -->
+    <View
+        android:id="@+id/swatch_bg"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginEnd="5dp"
+        android:background="@drawable/shape_color_swatch"/>
+
+    <View
+        android:id="@+id/swatch_accent"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginEnd="5dp"
+        android:background="@drawable/shape_color_swatch"/>
+
+    <View
+        android:id="@+id/swatch_bar"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:background="@drawable/shape_color_swatch"/>
+
+</LinearLayout>

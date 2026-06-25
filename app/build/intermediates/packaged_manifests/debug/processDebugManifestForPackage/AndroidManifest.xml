@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.powerpoint45.lucidbrowserpro"
-    android:versionCode="79"
-    android:versionName="7.9" >
+    android:versionCode="80"
+    android:versionName="8" >
 
     <uses-sdk
         android:minSdkVersion="21"
@@ -26,7 +26,6 @@
         android:hardwareAccelerated="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/label"
-        android:testOnly="true"
         android:usesCleartextTraffic="true" >
         <activity
             android:name="com.powerpoint45.lucidbrowser.MainActivity"

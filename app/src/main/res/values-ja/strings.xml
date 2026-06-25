@@ -158,4 +158,31 @@
 	<string name="settings_section_advanced_desc">すべての設定をデフォルトにリセット</string>
 	<string name="settings_subtitle">Lucid Browser</string>
 
+    <!-- Color theme preset picker -->
+    <string name="colortheme_settings_title">カラーテーマ</string>
+    <string name="colortheme_settings_summary">ブラウザのプリセットカラースキーム</string>
+    <string name="pref_color_theme_title">テーマを選択</string>
+    <string name="pref_color_theme_summary">プリセットカラースキームを適用する</string>
+    <string name="pref_backup_theme_title">現在のテーマをバックアップ</string>
+    <string name="pref_backup_theme_summary">現在の色を「マイテーマ」として保存</string>
+    <string name="pref_backup_theme_done">現在のテーマをマイテーマとして保存しました</string>
+    <string name="theme_picker_title">テーマを選択</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_midnight">Midnight</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_sunset">Sunset</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_rose">Rose</string>
+    <string name="theme_titanium">Titanium</string>
+    <string name="theme_glacier">Glacier</string>
+    <string name="theme_sand">Sand</string>
+    <string name="theme_my_theme">マイテーマ</string>
+
+    <string name="ua_preset_chrome_android">Android版Chrome</string>
+    <string name="ua_preset_firefox_android">Android版Firefox</string>
+    <string name="ua_preset_safari_iphone">iPhone版Safari</string>
+    <string name="error_console">Error Console &amp; Blocks</string>
+    <string name="error_console_title">Error Console &amp; Blocks</string>
+    <string name="console_no_output">このページのコンソール出力はありません。</string>
+
 </resources>

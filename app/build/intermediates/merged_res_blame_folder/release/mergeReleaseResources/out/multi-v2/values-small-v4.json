@@ -4,7 +4,7 @@
             "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeReleaseResources-44:/values-small-v4/values-small-v4.xml",
             "map": [
                 {
-                    "source": "/home/michael/.gradle/caches/8.11.1/transforms/7a76cbaa16be4fe2846fb8e3e8c6568c/transformed/material-1.12.0/res/values-small-v4/values-small-v4.xml",
+                    "source": "/home/michael/.gradle/caches/8.13/transforms/375bd453e1a715ef45c568d4b0b46521/transformed/material-1.12.0/res/values-small-v4/values-small-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

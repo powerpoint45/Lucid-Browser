@@ -1,0 +1,15 @@
+2026-06-25
+- Added Chrome on Android, Firefox on Android, Safari on iPhone to User Agent presets
+- User Agent dialog now shows the full UA string for whichever option is highlighted
+- User Agent current mode label now displays on a separate line below the sidebar button title
+- Added Error Console & Blocks to sidebar — logs JavaScript console output for the current page, clears on navigation; moved below Ad Blocking in the sidebar
+- Fixed WebView swipe/scroll lockup after long-pressing an image: now sends a single native ACTION_CANCEL and a window-level touchcancel event only, eliminating side-effects from the previous per-element dispatch
+- Added Color Theme card to main Settings screen
+
+2026-06-24
+- Added Color Theme picker in Settings with 9 built-in presets (Aurora, Midnight, Ocean, Sunset, Forest, Rose, Titanium, Glacier, Sand) — each changes URL bar, accent, and sidebar colors at once
+- Added "Backup Current Theme" option to save your custom colors as a restorable "My Theme"
+- Added Chrome on Linux and Firefox on Linux to User Agent presets
+- Renamed User Agent sidebar button to "User Agent / Desktop" to make desktop mode relationship clear
+- Search suggestion icons now match dark/light mode (white in dark mode, black in light mode)
+- Fixed WebView scroll/swipe lockup after long-pressing to save an image or link

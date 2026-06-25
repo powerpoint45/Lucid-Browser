@@ -14,12 +14,14 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
+
 import android.preference.PreferenceManager;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -39,6 +41,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewDatabase;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ScrollView;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -52,6 +55,7 @@ import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.appcompat.widget.Toolbar;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.powerpoint45.lucidbrowserpro.R;
@@ -60,6 +64,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Vector;
 
 import bookmarkModel.Bookmark;
@@ -97,6 +102,7 @@ public class MainActivity extends BrowserHandler {
 	public SystemBarTintManager tintManager;
 
 	static Dialog dialog;
+	public static final List<String> consoleLog = new ArrayList<>();
 
 
 
@@ -280,7 +286,7 @@ public class MainActivity extends BrowserHandler {
 	public void browserActionClicked(View v) {
 
 		boolean justAddedWV = false;
-		if (v.getId() != R.id.browser_bookmark && v.getId() != R.id.browser_menu_btn && v.getId() != R.id.browser_toggle_adblock && v.getId() != R.id.browser_refresh) {
+		if (v.getId() != R.id.browser_bookmark && v.getId() != R.id.browser_menu_btn && v.getId() != R.id.browser_toggle_adblock && v.getId() != R.id.browser_user_agent && v.getId() != R.id.browser_refresh) {
 			Handler handler = new Handler();
 			Runnable r = new Runnable() {
 				public void run() {
@@ -472,17 +478,11 @@ public class MainActivity extends BrowserHandler {
 
 				break;
 
-			case R.id.browser_toggle_desktop:
-				globalPrefs.edit().putBoolean("usedesktopview", !Properties.webpageProp.useDesktopView).apply();
-				Properties.webpageProp.useDesktopView = !Properties.webpageProp.useDesktopView;
-
-				((ImageView) findViewById(R.id.status_toggle_desktop_icon)).setImageResource(Properties.webpageProp.useDesktopView ? R.drawable.circle_green : R.drawable.circle_gray);
-
-				//Reload windows
-				for (int I = 0; I < webWindows.size(); I++) {
-					webWindows.get(I).setDesktopMode(Properties.webpageProp.useDesktopView);
-					webWindows.get(I).reload();
-				}
+			case R.id.browser_user_agent:
+				showUserAgentDialog();
+				break;
+			case R.id.browser_error_console:
+				showErrorConsole();
 				break;
 			case R.id.browser_settings:
 				Intent settingsIntent = new Intent(activity, SettingsActivity.class);
@@ -820,6 +820,88 @@ public class MainActivity extends BrowserHandler {
 		return null;
 	}
 
+	private void setupContextDialogDismissListener(Dialog dialog, final View webView) {
+		dialog.setOnDismissListener(d -> {
+			if (!(webView instanceof WebView)) return;
+			// Restore WebView focus without clearing it first — clearFocus() was causing
+			// Chromium to drop click handling on the second dismiss cycle.
+			((WebView) webView).requestFocus();
+		});
+	}
+
+	@Override
+	public void onWindowFocusChanged(boolean hasFocus) {
+		super.onWindowFocusChanged(hasFocus);
+		if (hasFocus) {
+			CustomWebView wv = getFocussedWebView();
+			if (wv != null) wv.requestFocus();
+		}
+	}
+
+	/**
+	 * Shows the long-press context bottom sheet for a WebView.
+	 * Called from CustomWebView's OnLongClickListener so performLongClick() returns true,
+	 * telling Chromium the gesture was handled and cleanly terminating the touch sequence.
+	 */
+	@SuppressLint({"InflateParams", "HandlerLeak"})
+	public void showWebViewLongPressDialog(View v) {
+		Handler mHandler = new Handler() {
+			@Override
+			public void handleMessage(Message msg) {
+				final String url = (String) msg.getData().get("url");
+				if (url != null) {
+					runOnUiThread(() -> {
+						LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.bottom_sheet_context_menu, null));
+						inflateView.findViewById(R.id.saveimage).setVisibility(View.GONE);
+						inflateView.setTag(url);
+						BottomSheetDialog bsd = new BottomSheetDialog(activity, R.style.ContextMenuBottomSheetDialog);
+						bsd.setContentView(inflateView);
+						bsd.getBehavior().setSkipCollapsed(true);
+						setupContextDialogDismissListener(bsd, v);
+						MainActivity.dialog = bsd;
+						bsd.show();
+					});
+				}
+			}
+		};
+
+		if (!(v instanceof WebView)) return;
+		WebView.HitTestResult result = ((WebView) v).getHitTestResult();
+		if (result == null || result.getExtra() == null || result.getExtra().startsWith("file:")) return;
+		int type = result.getType();
+
+		if (type == WebView.HitTestResult.SRC_ANCHOR_TYPE || result.getExtra().startsWith("data:")) {
+			LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.bottom_sheet_context_menu, null));
+			if (type != WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE || result.getExtra().startsWith("data:")) {
+				inflateView.findViewById(R.id.saveimage).setVisibility(View.GONE);
+			}
+			if (type == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE) {
+				Message msg = mHandler.obtainMessage();
+				webWindows.get(getTabNumber()).requestFocusNodeHref(msg);
+			} else {
+				inflateView.setTag(result.getExtra());
+				BottomSheetDialog bsd = new BottomSheetDialog(activity, R.style.ContextMenuBottomSheetDialog);
+				bsd.setContentView(inflateView);
+				bsd.getBehavior().setSkipCollapsed(true);
+				setupContextDialogDismissListener(bsd, v);
+				MainActivity.dialog = bsd;
+				bsd.show();
+			}
+		} else if (type == WebView.HitTestResult.IMAGE_TYPE || type == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE) {
+			LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.bottom_sheet_context_menu, null));
+			if (type == WebView.HitTestResult.IMAGE_TYPE) {
+				inflateView.findViewById(R.id.copyurl).setVisibility(View.GONE);
+			}
+			inflateView.setTag(result.getExtra());
+			BottomSheetDialog bsd = new BottomSheetDialog(activity, R.style.ContextMenuBottomSheetDialog);
+			bsd.setContentView(inflateView);
+			bsd.getBehavior().setSkipCollapsed(true);
+			setupContextDialogDismissListener(bsd, v);
+			MainActivity.dialog = bsd;
+			bsd.show();
+		}
+	}
+
 	/**
 	 * When Webview needs to make a menu (whwn you long press on an item) onCreateContextMenu is called
 	 * @param menu provided
@@ -841,13 +923,15 @@ public class MainActivity extends BrowserHandler {
 
 						@Override
 						public void run() {
-							LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.web_menu_popup, null));
+							LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.bottom_sheet_context_menu, null));
 			            	inflateView.findViewById(R.id.saveimage).setVisibility(View.GONE);
 			            	inflateView.setTag(url);
-			                MainActivity.dialog = new Dialog(activity);
-						    MainActivity.dialog.setTitle(R.string.wallpaper_instructions);
-							MainActivity.dialog.setContentView(inflateView);
-						    MainActivity.dialog.show();
+			                BottomSheetDialog bsd = new BottomSheetDialog(activity, R.style.ContextMenuBottomSheetDialog);
+							bsd.setContentView(inflateView);
+							bsd.getBehavior().setSkipCollapsed(true);
+							setupContextDialogDismissListener(bsd, v);
+							MainActivity.dialog = bsd;
+							bsd.show();
 						}
 					});
 
@@ -862,7 +946,7 @@ public class MainActivity extends BrowserHandler {
  	            int type = result.getType();
 
  	            if (type == WebView.HitTestResult.SRC_ANCHOR_TYPE || result.getExtra().startsWith("data:")) {
-	                LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.web_menu_popup, null));
+	                LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.bottom_sheet_context_menu, null));
 
 		           if (type != WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE || result.getExtra().startsWith("data:")){
 		        	   inflateView.findViewById(R.id.saveimage).setVisibility(View.GONE);
@@ -874,25 +958,29 @@ public class MainActivity extends BrowserHandler {
 		                webWindows.get(getTabNumber()).requestFocusNodeHref(msg);
 	                }else{
 	                	inflateView.setTag(result.getExtra());
-	                	MainActivity.dialog = new Dialog(activity);
-						MainActivity.dialog.setTitle(R.string.wallpaper_instructions);
-						MainActivity.dialog.setContentView(inflateView);
-						MainActivity.dialog.show();
+	                	BottomSheetDialog bsd = new BottomSheetDialog(activity, R.style.ContextMenuBottomSheetDialog);
+						bsd.setContentView(inflateView);
+						bsd.getBehavior().setSkipCollapsed(true);
+						setupContextDialogDismissListener(bsd, v);
+						MainActivity.dialog = bsd;
+						bsd.show();
 	                }
 
 	           }
  	           else if (type == WebView.HitTestResult.IMAGE_TYPE || type == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE) {
- 	                LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.web_menu_popup, null));
+ 	                LinearLayout inflateView = ((LinearLayout) MainActivity.inflater.inflate(R.layout.bottom_sheet_context_menu, null));
 
  	                if (type==WebView.HitTestResult.IMAGE_TYPE){
  	                	inflateView.findViewById(R.id.copyurl).setVisibility(View.GONE);
  	                }
 
  	                inflateView.setTag(result.getExtra());
- 	                MainActivity.dialog = new Dialog(activity);
-					MainActivity.dialog.setTitle(R.string.wallpaper_instructions);
-					MainActivity.dialog.setContentView(inflateView);
-					MainActivity.dialog.show();
+ 	                BottomSheetDialog bsd = new BottomSheetDialog(activity, R.style.ContextMenuBottomSheetDialog);
+					bsd.setContentView(inflateView);
+					bsd.getBehavior().setSkipCollapsed(true);
+					setupContextDialogDismissListener(bsd, v);
+					MainActivity.dialog = bsd;
+					bsd.show();
  	            }
 
  	        }
@@ -1106,6 +1194,9 @@ public class MainActivity extends BrowserHandler {
 				} else {
 					//update settings and appearence
 					Properties.updatePreferences(MainActivity.this);
+					for (int I = 0; I < webWindows.size(); I++) {
+						webWindows.get(I).setUserAgent();
+					}
 					SetupLayouts.setUpActionBar(SetupLayouts.ACTIONBAR_BROWSER, MainActivity.this);
 					SetupLayouts.colorizeSidebar(activity);
 					SetupLayouts.setupWindow(activity);
@@ -1438,6 +1529,201 @@ public class MainActivity extends BrowserHandler {
 
 
 
+
+	private void showUserAgentDialog() {
+		String[] labels = {
+			getString(R.string.user_agent_mode_auto),
+			getString(R.string.user_agent_mode_desktop),
+			getString(R.string.ua_preset_chrome_windows),
+			getString(R.string.ua_preset_firefox_windows),
+			getString(R.string.ua_preset_safari_macos),
+			getString(R.string.ua_preset_chrome_macos),
+			getString(R.string.ua_preset_firefox_macos),
+			getString(R.string.ua_preset_chrome_linux),
+			getString(R.string.ua_preset_firefox_linux),
+			getString(R.string.ua_preset_chrome_ios),
+			getString(R.string.ua_preset_safari_ios),
+			getString(R.string.ua_preset_chrome_android),
+			getString(R.string.ua_preset_firefox_android),
+			getString(R.string.ua_preset_safari_iphone),
+			getString(R.string.user_agent_mode_custom) + "…",
+		};
+		final String[] presetKeys = {
+			"chrome_windows","firefox_windows","safari_macos","chrome_macos","firefox_macos",
+			"chrome_linux","firefox_linux","chrome_ios","safari_ios",
+			"chrome_android","firefox_android","safari_iphone"
+		};
+		final int customIndex = 2 + presetKeys.length; // 14
+
+		int checked = 0;
+		String mode = Properties.webpageProp.user_agent_mode;
+		if ("desktop".equals(mode)) {
+			checked = 1;
+		} else if ("preset".equals(mode)) {
+			for (int i = 0; i < presetKeys.length; i++) {
+				if (presetKeys[i].equals(Properties.webpageProp.user_agent_preset)) { checked = i + 2; break; }
+			}
+		} else if ("custom".equals(mode)) {
+			checked = customIndex;
+		}
+
+		int dp8 = (int)(8 * getResources().getDisplayMetrics().density);
+		int dp16 = dp8 * 2;
+
+		LinearLayout titleLayout = new LinearLayout(this);
+		titleLayout.setOrientation(LinearLayout.VERTICAL);
+		titleLayout.setPadding(dp16, dp16, dp16, dp8);
+
+		TextView titleTv = new TextView(this);
+		titleTv.setText(R.string.user_agent_title);
+		titleTv.setTextSize(18f);
+		titleTv.setTypeface(null, Typeface.BOLD);
+		titleTv.setTextColor(Properties.appProp.darkTheme ? Color.WHITE : Color.BLACK);
+		titleLayout.addView(titleTv);
+
+		final TextView uaPreviewTv = new TextView(this);
+		uaPreviewTv.setTextSize(10f);
+		uaPreviewTv.setTypeface(Typeface.MONOSPACE);
+		uaPreviewTv.setMaxLines(3);
+		uaPreviewTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+		uaPreviewTv.setPadding(0, dp8, 0, 0);
+		uaPreviewTv.setTextColor(Properties.appProp.darkTheme ? 0xBBFFFFFF : 0xBB000000);
+		uaPreviewTv.setText(getFullUAForIndex(checked, presetKeys, customIndex));
+		titleLayout.addView(uaPreviewTv);
+
+		final int[] selectedIndex = {checked};
+
+		new AlertDialog.Builder(activity)
+			.setCustomTitle(titleLayout)
+			.setSingleChoiceItems(labels, checked, (dialog, which) -> {
+				selectedIndex[0] = which;
+				uaPreviewTv.setText(getFullUAForIndex(which, presetKeys, customIndex));
+			})
+			.setPositiveButton(android.R.string.ok, (dialog, which) -> {
+				int sel = selectedIndex[0];
+				if (sel == 0) {
+					applyUASelection("auto", null);
+				} else if (sel == 1) {
+					applyUASelection("desktop", null);
+				} else if (sel >= 2 && sel < customIndex) {
+					applyUASelection("preset", presetKeys[sel - 2]);
+				} else {
+					showCustomUAInput();
+				}
+			})
+			.setNegativeButton(android.R.string.cancel, null)
+			.show();
+	}
+
+	@SuppressLint("NewApi")
+	private String getFullUAForIndex(int index, String[] presetKeys, int customIndex) {
+		if (index == 0) {
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+				return android.webkit.WebSettings.getDefaultUserAgent(this);
+			}
+			return "";
+		} else if (index == 1) {
+			String orig = Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1
+				? android.webkit.WebSettings.getDefaultUserAgent(this) : "";
+			try {
+				String osStr = orig.substring(orig.indexOf("("), orig.indexOf(")") + 1);
+				return orig.replace(osStr, "(X11; Linux x86_64)");
+			} catch (Exception e) {
+				return orig;
+			}
+		} else if (index >= 2 && index < customIndex) {
+			return Properties.getPresetUserAgent(presetKeys[index - 2]);
+		} else {
+			String custom = Properties.webpageProp.user_agent_custom;
+			return custom != null ? custom : "";
+		}
+	}
+
+	private void applyUASelection(String mode, String preset) {
+		SharedPreferences.Editor editor = globalPrefs.edit().putString("useragentmode", mode);
+		if (preset != null) editor.putString("useragentpreset", preset);
+		editor.apply();
+
+		Properties.webpageProp.user_agent_mode = mode;
+		if (preset != null) Properties.webpageProp.user_agent_preset = preset;
+		Properties.webpageProp.useDesktopView = Properties.isDesktopMode();
+
+		SetupLayouts.updateUAModeLabel(this);
+
+		for (int i = 0; i < webWindows.size(); i++) {
+			webWindows.get(i).setUserAgent();
+			webWindows.get(i).reload();
+		}
+	}
+
+	private void showCustomUAInput() {
+		EditText input = new EditText(this);
+		input.setText(Properties.webpageProp.user_agent_custom);
+		input.setSingleLine(true);
+		int pad = (int) (16 * getResources().getDisplayMetrics().density);
+		input.setPadding(pad, pad / 2, pad, pad / 2);
+
+		new AlertDialog.Builder(activity)
+			.setTitle(R.string.user_agent_custom_title)
+			.setView(input)
+			.setPositiveButton(android.R.string.ok, (dialog, which) -> {
+				String customUA = input.getText().toString().trim();
+				globalPrefs.edit()
+					.putString("useragentmode", "custom")
+					.putString("useragentcustom", customUA)
+					.apply();
+				Properties.webpageProp.user_agent_mode = "custom";
+				Properties.webpageProp.user_agent_custom = customUA;
+				Properties.webpageProp.useDesktopView = true;
+
+				SetupLayouts.updateUAModeLabel(this);
+
+				for (int i = 0; i < webWindows.size(); i++) {
+					webWindows.get(i).setUserAgent();
+					webWindows.get(i).reload();
+				}
+			})
+			.setNegativeButton(android.R.string.cancel, null)
+			.show();
+	}
+
+	private void showErrorConsole() {
+		int dp12 = (int)(12 * getResources().getDisplayMetrics().density);
+		ScrollView sv = new ScrollView(this);
+		final TextView tv = new TextView(this);
+		tv.setTypeface(Typeface.MONOSPACE);
+		tv.setTextSize(11f);
+		tv.setPadding(dp12, dp12, dp12, dp12);
+		updateConsoleText(tv);
+		sv.addView(tv);
+
+		AlertDialog d = new AlertDialog.Builder(this)
+			.setTitle(R.string.error_console_title)
+			.setView(sv)
+			.setNeutralButton(R.string.clear_all, null)
+			.setPositiveButton(android.R.string.ok, null)
+			.create();
+		d.setOnShowListener(di -> {
+			d.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(vv -> {
+				consoleLog.clear();
+				updateConsoleText(tv);
+			});
+			sv.post(() -> sv.fullScroll(ScrollView.FOCUS_DOWN));
+		});
+		d.show();
+	}
+
+	private void updateConsoleText(TextView tv) {
+		if (consoleLog.isEmpty()) {
+			tv.setText(getString(R.string.console_no_output));
+		} else {
+			StringBuilder sb = new StringBuilder();
+			for (String entry : consoleLog) {
+				sb.append(entry).append("\n\n");
+			}
+			tv.setText(sb.toString().trim());
+		}
+	}
 
 	/**
 	 * Gets webviews ready for app close. Helps to clear out memory

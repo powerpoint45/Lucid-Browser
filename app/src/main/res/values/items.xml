@@ -38,4 +38,23 @@
         <item>bd</item>
         <item>nv</item>
     </string-array>
+
+    <string-array name="useragent_modes_values" translatable="false">
+        <item>auto</item>
+        <item>desktop</item>
+        <item>preset</item>
+        <item>custom</item>
+    </string-array>
+
+    <string-array name="useragent_presets_values" translatable="false">
+        <item>chrome_windows</item>
+        <item>firefox_windows</item>
+        <item>safari_macos</item>
+        <item>chrome_macos</item>
+        <item>firefox_macos</item>
+        <item>chrome_ios</item>
+        <item>safari_ios</item>
+        <item>chrome_linux</item>
+        <item>firefox_linux</item>
+    </string-array>
 </resources>

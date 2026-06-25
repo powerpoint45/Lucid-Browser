@@ -158,4 +158,31 @@
 	<string name="settings_section_advanced_desc">Alle instellingen resetten naar standaard</string>
 	<string name="settings_subtitle">Lucid Browser</string>
 
+    <!-- Color theme preset picker -->
+    <string name="colortheme_settings_title">Kleurenthema</string>
+    <string name="colortheme_settings_summary">Vooraf ingestelde kleurenschema\'s voor de browser</string>
+    <string name="pref_color_theme_title">Thema kiezen</string>
+    <string name="pref_color_theme_summary">Een vooraf ingesteld kleurenschema toepassen</string>
+    <string name="pref_backup_theme_title">Huidig thema opslaan</string>
+    <string name="pref_backup_theme_summary">Sla je huidige kleuren op als \"Mijn thema\"</string>
+    <string name="pref_backup_theme_done">Huidig thema opgeslagen als Mijn thema</string>
+    <string name="theme_picker_title">Thema selecteren</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_midnight">Midnight</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_sunset">Sunset</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_rose">Rose</string>
+    <string name="theme_titanium">Titanium</string>
+    <string name="theme_glacier">Glacier</string>
+    <string name="theme_sand">Sand</string>
+    <string name="theme_my_theme">Mijn thema</string>
+
+    <string name="ua_preset_chrome_android">Chrome op Android</string>
+    <string name="ua_preset_firefox_android">Firefox op Android</string>
+    <string name="ua_preset_safari_iphone">Safari op iPhone</string>
+    <string name="error_console">Error Console &amp; Blocks</string>
+    <string name="error_console_title">Error Console &amp; Blocks</string>
+    <string name="console_no_output">Geen console-uitvoer voor deze pagina.</string>
+
 </resources>

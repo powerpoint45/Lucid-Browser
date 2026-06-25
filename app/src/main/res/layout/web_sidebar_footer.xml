@@ -127,37 +127,46 @@
         android:textSize="14sp"
         android:textColor="@color/text_primary"/>
 
-    <!-- Desktop mode toggle -->
-    <FrameLayout
+    <!-- User Agent selector -->
+    <LinearLayout
+        android:id="@+id/browser_user_agent"
         android:layout_width="match_parent"
-        android:layout_height="48dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:onClick="browserActionClicked"
+        android:minHeight="48dp"
+        android:gravity="center_vertical">
 
         <TextView
-            android:id="@+id/browser_toggle_desktop"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="?selectableItemBackground"
-            android:clickable="true"
-            android:onClick="browserActionClicked"
+            android:layout_height="wrap_content"
             android:fontFamily="sans-serif"
             android:gravity="center_vertical"
             android:paddingStart="16dp"
-            android:paddingEnd="52dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="10dp"
             android:drawableStart="@drawable/ic_sidebar_desktop"
             android:drawablePadding="14dp"
-            android:text="@string/toggle_desktop_mode"
+            android:text="@string/user_agent_sidebar_title"
             android:textSize="14sp"
             android:textColor="@color/text_primary"/>
 
-        <ImageView
-            android:id="@+id/status_toggle_desktop_icon"
-            android:layout_gravity="end|center_vertical"
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:layout_marginEnd="18dp"
-            android:src="@drawable/circle_green"/>
+        <TextView
+            android:id="@+id/ua_current_mode_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="50dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp"
+            android:textSize="11sp"
+            android:textColor="@color/text_secondary"
+            android:maxLines="2"
+            android:ellipsize="end"/>
 
-    </FrameLayout>
+    </LinearLayout>
 
     <!-- Ad-block toggle -->
     <FrameLayout
@@ -198,6 +207,25 @@
             android:src="@drawable/ic_shield_check"/>
 
     </FrameLayout>
+
+    <!-- Error console -->
+    <TextView
+        android:id="@+id/browser_error_console"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:onClick="browserActionClicked"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_sidebar_console"
+        android:drawablePadding="14dp"
+        android:text="@string/error_console"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"/>
 
     <!-- Divider before utility items -->
     <View

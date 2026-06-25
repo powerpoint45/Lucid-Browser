@@ -68,6 +68,9 @@ public class Properties {
 		public static int fontSize;
 		public static String engine;
 		public static String assetHomePage = "file:///android_asset/ehome.html";
+		public static String user_agent_mode = "auto";
+		public static String user_agent_preset = "chrome_windows";
+		public static String user_agent_custom = "";
 	}
 
 	// Accessors and Mutators
@@ -91,7 +94,18 @@ public class Properties {
 
 		// Updating webpage properties
 		webpageProp.showBackdrop = globalPrefs.getBoolean("showbrowserbackdrop", true);
-		webpageProp.useDesktopView = globalPrefs.getBoolean("usedesktopview", false);
+		String savedMode = globalPrefs.getString("useragentmode", null);
+		if (savedMode != null) {
+			webpageProp.user_agent_mode = savedMode;
+		} else if (globalPrefs.getBoolean("usedesktopview", false)) {
+			webpageProp.user_agent_mode = "desktop";
+		} else {
+			webpageProp.user_agent_mode = "auto";
+		}
+		webpageProp.user_agent_preset = globalPrefs.getString("useragentpreset", "chrome_windows");
+		webpageProp.user_agent_custom = globalPrefs.getString("useragentcustom", "");
+		if (webpageProp.user_agent_custom == null) webpageProp.user_agent_custom = "";
+		webpageProp.useDesktopView = "desktop".equals(webpageProp.user_agent_mode);
 		webpageProp.disablesuggestions = globalPrefs.getBoolean("disablesuggestions", false);
 		webpageProp.clearonexit = globalPrefs.getBoolean("clearonexit", false);
 		webpageProp.closetabsonexit = globalPrefs.getBoolean("closetabsonexit", false);
@@ -168,6 +182,13 @@ public class Properties {
 
 		//ActionbarSize = Tools.getActionBarSize(context);
 
+		// Sync legacy desktop view preference with new user agent mode
+		if ("desktop".equals(webpageProp.user_agent_mode)) {
+			globalPrefs.edit().putBoolean("usedesktopview", true).apply();
+		} else if (!"auto".equals(webpageProp.user_agent_mode)) {
+			globalPrefs.edit().putBoolean("usedesktopview", false).apply();
+		}
+
 		// Handle system UI visibility flags for older Android versions
 		int id = context.getResources().getIdentifier("config_enableTranslucentDecor", "bool", "android");
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) {
@@ -189,6 +210,58 @@ public class Properties {
 	 */
 	public static int numToDp(int in, Context context) {
 		return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, in, context.getResources().getDisplayMetrics());
+	}
+
+	/**
+	 * Returns the preset user agent string for the given preset key.
+	 */
+	public static String getPresetUserAgent(String preset) {
+		switch (preset) {
+			case "chrome_windows":
+				return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+			case "firefox_windows":
+				return "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0";
+			case "safari_macos":
+				return "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15";
+			case "chrome_macos":
+				return "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+			case "firefox_macos":
+				return "Mozilla/5.0 (Macintosh; Intel Mac OS X x.y; rv:134.0) Gecko/20100101 Firefox/134.0";
+			case "chrome_ios":
+				return "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.80 Mobile/15E148 Safari/604.1";
+			case "safari_ios":
+				return "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Mobile/15E148 Safari/604.1";
+			case "chrome_linux":
+				return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+			case "firefox_linux":
+				return "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0";
+			case "chrome_android":
+				return "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+			case "firefox_android":
+				return "Mozilla/5.0 (Android 14; Mobile; rv:134.0) Gecko/134.0 Firefox/134.0";
+			case "safari_iphone":
+				return "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Mobile/15E148 Safari/604.1";
+			default:
+				return "";
+		}
+	}
+
+	/**
+	 * Returns the effective desktop mode flag based on the user agent mode.
+	 */
+	public static boolean isDesktopMode() {
+		if ("desktop".equals(webpageProp.user_agent_mode)) return true;
+		if ("preset".equals(webpageProp.user_agent_mode)) {
+			return "chrome_windows".equals(webpageProp.user_agent_preset) ||
+				   "firefox_windows".equals(webpageProp.user_agent_preset) ||
+				   "safari_macos".equals(webpageProp.user_agent_preset) ||
+				   "chrome_macos".equals(webpageProp.user_agent_preset) ||
+				   "firefox_macos".equals(webpageProp.user_agent_preset) ||
+				   "chrome_linux".equals(webpageProp.user_agent_preset) ||
+				   "firefox_linux".equals(webpageProp.user_agent_preset);
+		}
+		if ("custom".equals(webpageProp.user_agent_mode)) return true;
+		return false;
 	}
 }
 

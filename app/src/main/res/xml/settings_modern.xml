@@ -2,6 +2,25 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- ── Color Theme ── -->
+    <PreferenceScreen
+        android:key="colortheme_settings"
+        android:title="@string/colortheme_settings_title"
+        android:summary="@string/colortheme_settings_summary"
+        android:icon="@drawable/ic_color_theme">
+
+        <Preference
+            android:key="colortheme"
+            android:title="@string/pref_color_theme_title"
+            android:summary="@string/pref_color_theme_summary"/>
+
+        <Preference
+            android:key="colortheme_backup"
+            android:title="@string/pref_backup_theme_title"
+            android:summary="@string/pref_backup_theme_summary"/>
+
+    </PreferenceScreen>
+
     <!-- ── App Settings ── -->
     <PreferenceScreen
         android:key="mainsettings"
@@ -96,18 +115,37 @@
 
         <PreferenceCategory android:title="@string/cat_title_appearance">
 
-            <SwitchPreferenceCompat
-                android:key="usedesktopview"
-                android:title="@string/desktopviewtitle"
-                android:summary="@string/desktopviewsummary"
-                android:defaultValue="false"/>
-
             <androidx.preference.SeekBarPreference
                 android:key="webfontsize"
                 android:title="@string/font_size_title"
                 android:summary="@string/font_size_summary"
                 android:defaultValue="2"
                 android:max="4"/>
+
+        </PreferenceCategory>
+
+        <PreferenceCategory android:title="@string/user_agent_title">
+
+            <ListPreference
+                android:key="useragentmode"
+                android:title="@string/user_agent_title"
+                android:summary="@string/user_agent_summary"
+                android:entries="@array/useragent_modes"
+                android:entryValues="@array/useragent_modes_values"
+                android:defaultValue="auto"/>
+
+            <ListPreference
+                android:key="useragentpreset"
+                android:title="@string/user_agent_preset_title"
+                android:summary="@string/user_agent_preset_summary"
+                android:entries="@array/useragent_presets"
+                android:entryValues="@array/useragent_presets_values"
+                android:defaultValue="chrome_windows"/>
+
+            <EditTextPreference
+                android:key="useragentcustom"
+                android:title="@string/user_agent_custom_title"
+                android:summary="@string/user_agent_custom_summary"/>
 
         </PreferenceCategory>
 

@@ -158,4 +158,31 @@
 	<string name="settings_section_advanced_desc">Alle Einstellungen auf Standard zurücksetzen</string>
 	<string name="settings_subtitle">Lucid Browser</string>
 
+    <!-- Color theme preset picker -->
+    <string name="colortheme_settings_title">Farbdesign</string>
+    <string name="colortheme_settings_summary">Voreingestellte Farbschemata für den Browser</string>
+    <string name="pref_color_theme_title">Design wählen</string>
+    <string name="pref_color_theme_summary">Ein voreingestelltes Farbschema anwenden</string>
+    <string name="pref_backup_theme_title">Aktuelles Design sichern</string>
+    <string name="pref_backup_theme_summary">Aktuelle Farben als „Mein Design" speichern</string>
+    <string name="pref_backup_theme_done">Aktuelles Design als Mein Design gespeichert</string>
+    <string name="theme_picker_title">Design auswählen</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_midnight">Midnight</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_sunset">Sunset</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_rose">Rose</string>
+    <string name="theme_titanium">Titanium</string>
+    <string name="theme_glacier">Glacier</string>
+    <string name="theme_sand">Sand</string>
+    <string name="theme_my_theme">Mein Design</string>
+
+    <string name="ua_preset_chrome_android">Chrome auf Android</string>
+    <string name="ua_preset_firefox_android">Firefox auf Android</string>
+    <string name="ua_preset_safari_iphone">Safari auf iPhone</string>
+    <string name="error_console">Error Console &amp; Blocks</string>
+    <string name="error_console_title">Error Console &amp; Blocks</string>
+    <string name="console_no_output">Keine Konsolenausgabe für diese Seite.</string>
+
 </resources>

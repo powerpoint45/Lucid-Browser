@@ -63,8 +63,9 @@ public class BrowserBarAdapter extends ArrayAdapter<Suggestion> {
 		else
 			views.icon.setImageResource(R.drawable.ic_search);
 
-		//if the theme is light then make icon dark
-		views.icon.setColorFilter(Color.BLACK, PorterDuff.Mode.MULTIPLY);
+		views.icon.setColorFilter(
+			Properties.appProp.darkTheme ? Color.WHITE : Color.BLACK,
+			PorterDuff.Mode.SRC_IN);
 
 		//set item title
 		views.title.setText(getItem(position).title);

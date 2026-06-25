@@ -38,6 +38,25 @@
         <item>@string/engine_baidu</item>
         <item>@string/engine_naver</item>
     </string-array>
-    
-    
+
+    <string-array name="useragent_modes">
+        <item>@string/user_agent_mode_auto</item>
+        <item>@string/user_agent_mode_desktop</item>
+        <item>@string/user_agent_mode_preset</item>
+        <item>@string/user_agent_mode_custom</item>
+    </string-array>
+
+    <string-array name="useragent_presets">
+        <item>@string/ua_preset_chrome_windows</item>
+        <item>@string/ua_preset_firefox_windows</item>
+        <item>@string/ua_preset_safari_macos</item>
+        <item>@string/ua_preset_chrome_macos</item>
+        <item>@string/ua_preset_firefox_macos</item>
+        <item>@string/ua_preset_chrome_ios</item>
+        <item>@string/ua_preset_safari_ios</item>
+        <item>@string/ua_preset_chrome_linux</item>
+        <item>@string/ua_preset_firefox_linux</item>
+    </string-array>
+
+
 </resources>
