@@ -86,22 +86,47 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
                         String[] parts = line.split("\\s+");
                         if (parts.length > 1) {
                             blockedDomains.add(parts[1]);
-                            //Log.d("DownloadHostsFileTask", parts[1]);
                         }
                     }
                 }
                 reader.close();
-                updateWasDownloaded = true;
+                if (connection != null) {
+                    connection.disconnect();
+                }
             } catch (IOException e) {
                 e.printStackTrace();
-                return null; // Return null to indicate an error
+                return null;
+            }
+            updateWasDownloaded = true;
+
+            saveBlockedDomainsToFile(blockedDomains, context);
+
+            Set<String> trackerDomains = new HashSet<>();
+            try {
+                URL url = new URL("https://easylist.to/easylist/easyprivacy.txt");
+                connection = (HttpURLConnection) url.openConnection();
+                BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (line.startsWith("||") && !line.startsWith("||+$") && !line.startsWith("||^")) {
+                        String domain = line.substring(2);
+                        int idx = domain.indexOf("^");
+                        if (idx > 0) domain = domain.substring(0, idx);
+                        domain = domain.replaceAll("[\\|\\*\\$]", "").trim();
+                        if (!domain.isEmpty() && !domain.startsWith("$")) {
+                            trackerDomains.add(domain);
+                        }
+                    }
+                }
+                reader.close();
+            } catch (IOException e) {
+                e.printStackTrace();
             } finally {
                 if (connection != null) {
                     connection.disconnect();
                 }
             }
-
-            saveBlockedDomainsToFile(blockedDomains, context);
+            saveTrackerDomainsToFile(trackerDomains, context);
         }
 
         return blockedDomains;
@@ -118,6 +143,10 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
             Toast.makeText(context, R.string.adblock_hosts_file_failed_to_load, Toast.LENGTH_SHORT).show();
         } else if (!result.isEmpty()) {
             Properties.setAdBlockHosts(result);
+            Set<String> trackerDomains = loadTrackerDomainsFromFile();
+            if (!trackerDomains.isEmpty()) {
+                Properties.setTrackerHosts(trackerDomains);
+            }
 
             if (updateWasDownloaded) {
                 Toast.makeText(context, R.string.adblock_hosts_file_loaded, Toast.LENGTH_SHORT).show();
@@ -162,6 +191,49 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
         try {
             fos = context.openFileOutput("ad_block_list.txt", Context.MODE_PRIVATE);
             for (String domain : blockedDomains) {
+                fos.write((domain + "\n").getBytes());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (fos != null) {
+                try {
+                    fos.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    private Set<String> loadTrackerDomainsFromFile() {
+        Set<String> trackerDomains = new HashSet<>();
+        BufferedReader reader = null;
+        try {
+            reader = new BufferedReader(new InputStreamReader(context.openFileInput("tracker_block_list.txt")));
+            String line;
+            while ((line = reader.readLine()) != null) {
+                trackerDomains.add(line.trim());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (reader != null) {
+                try {
+                    reader.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        return trackerDomains;
+    }
+
+    private void saveTrackerDomainsToFile(Set<String> trackerDomains, Context context) {
+        FileOutputStream fos = null;
+        try {
+            fos = context.openFileOutput("tracker_block_list.txt", Context.MODE_PRIVATE);
+            for (String domain : trackerDomains) {
                 fos.write((domain + "\n").getBytes());
             }
         } catch (IOException e) {

@@ -107,7 +107,7 @@
         </PreferenceCategory>
         <PreferenceCategory android:title="@string/cat_title_tools" >
             <ListPreference
-                android:defaultValue="ec"
+                android:defaultValue="d"
                 android:entries="@array/searchengines"
                 android:entryValues="@array/searchengines_values"
                 android:key="setsearchengine"

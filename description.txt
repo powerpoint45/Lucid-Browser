@@ -1,0 +1,19 @@
+Lucid Browser — Pro
+
+The official ad-free premium version of Lucid Browser. No ads means a smaller install, faster performance, and nothing in the way between you and the web.
+
+Privacy first — DuckDuckGo is the default search engine, and ad blocking powered by AdAway hosts keeps trackers and ads off the pages you visit.
+
+Everything you need is one swipe away in the sidebar:
+• 18 built-in color themes to match your style
+• Search engine switcher (DuckDuckGo, Google, Bing, and more)
+• Dark webpage mode — forces dark rendering on any site
+• User agent switcher for desktop or mobile browsing
+• JavaScript console with live execution and color-coded output
+• Ad blocking toggle with instant on/off
+
+Under the hood, Lucid Browser is lightweight and fast. The app is around 2 MB and opens a local custom homepage for instant start-ups. Multiple tabs, bookmark management with folder support, HTML and JSON bookmark import, browsing history, find in page, and a full settings screen give you everything a modern browser needs — without the bloat.
+
+Simple to use. Easy to carry. Built for speed.
+
+Open source: https://github.com/powerpoint45/Lucid-Browser

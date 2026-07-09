@@ -27,16 +27,18 @@
     </string-array>
 
     <string-array name="searchengines_values" translatable="false">
-        <item>ec</item>
+        <item>d</item>
         <item>g</item>
         <item>y</item>
         <item>b</item>
-        <item>d</item>
+        <item>ec</item>
         <item>a</item>
-        <item>i</item>
+        <item>qw</item>
+        <item>yu</item>
         <item>yd</item>
         <item>bd</item>
         <item>nv</item>
+        <item>bv</item>
     </string-array>
 
     <string-array name="useragent_modes_values" translatable="false">

@@ -17,11 +17,10 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.view.ViewTreeObserver;
 import android.webkit.CookieManager;
-import android.webkit.CookieSyncManager;
 import android.webkit.DownloadListener;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebSettings;
-import android.webkit.WebSettings.PluginState;
+
 import android.webkit.WebView;
 import android.view.View;
 import android.widget.EditText;
@@ -31,6 +30,7 @@ import android.widget.RelativeLayout;
 import com.powerpoint45.lucidbrowser.CustomWebViewClient;
 import com.powerpoint45.lucidbrowser.MainActivity;
 import com.powerpoint45.lucidbrowser.Properties;
+import com.powerpoint45.lucidbrowser.SiteSettingsManager;
 import com.powerpoint45.lucidbrowser.Tools;
 import com.powerpoint45.lucidbrowser.VideoEnabledWebChromeClient;
 import com.powerpoint45.lucidbrowser.WebAddress;
@@ -63,6 +63,19 @@ public class CustomWebView extends WebView {
 
 	private boolean videoPlaying;
 	VideoEnabledWebChromeClient chromeClient;
+	private android.view.GestureDetector swipeDetector;
+
+	// Cached effective settings for current page (set by applySiteSettings)
+	public volatile boolean effectiveAdBlocking = true;
+	public volatile boolean effectiveTrackerBlocking = true;
+	public volatile boolean imagesBlocked = false;
+	public volatile boolean currentHostHasOverrides = false;
+	// Last confirmed http/https URL — fallback when getUrl() returns about:blank
+	public String lastValidUrl = null;
+
+	private static final float SWIPE_MIN_VELOCITY = 800f;  // dp/s
+	private static final float SWIPE_MIN_DISTANCE = 80f;   // dp
+	private static final float SWIPE_AXIS_RATIO   = 1.5f;  // horizontal must dominate by this factor
 
 
 	@SuppressLint({ "SetJavaScriptEnabled", "NewApi" })
@@ -96,19 +109,17 @@ public class CustomWebView extends WebView {
 		this.setId(R.id.browser_page);
 		setUserAgent();
 
-		// Enable / Disable cookies
-		if (!Properties.webpageProp.enablecookies) {
-			CookieSyncManager.createInstance(activity);
+		// Enable / Disable cookies — private mode overrides the user pref
+		if (activity.isPrivateMode || !Properties.webpageProp.enablecookies) {
 			CookieManager cookieManager = CookieManager.getInstance();
 			cookieManager.setAcceptCookie(false);
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
 				cookieManager.setAcceptThirdPartyCookies(this, false);
 		} else {
-			CookieSyncManager.createInstance(activity);
 			CookieManager cookieManager = CookieManager.getInstance();
 			cookieManager.setAcceptCookie(true);
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-				cookieManager.setAcceptThirdPartyCookies(this, true);
+				cookieManager.setAcceptThirdPartyCookies(this, !Properties.trackerBlocking);
 		}
 
 		// Uncomment if wanted by users
@@ -120,21 +131,15 @@ public class CustomWebView extends WebView {
 		this.getSettings().setJavaScriptEnabled(true);
 		// }
 
-		// Enable / Disable Images
-		if (!Properties.webpageProp.enableimages) {
-			this.getSettings().setLoadsImagesAutomatically(false);
-		} else {
-			this.getSettings().setLoadsImagesAutomatically(true);
-		}
 
+		this.getSettings().setLoadsImagesAutomatically(true);
 		this.getSettings().setSupportZoom(true);
 		this.getSettings().setBuiltInZoomControls(true);
 		this.getSettings().setDisplayZoomControls(false);
-		this.getSettings().setPluginState(PluginState.ON);
-		this.getSettings().setDomStorageEnabled(true);
+		this.getSettings().setDomStorageEnabled(!activity.isPrivateMode);
 		this.getSettings().setUseWideViewPort(true);
-		this.getSettings().setSaveFormData(true);
-		this.getSettings().setSavePassword(true);
+		this.getSettings().setSaveFormData(!activity.isPrivateMode);
+		this.getSettings().setSavePassword(!activity.isPrivateMode);
 		this.getSettings().setAllowFileAccess(true);
 		methodInvoke(this.getSettings(), "setAllowUniversalAccessFromFileURLs", new Class[] { boolean.class }, new Object[] { true });
 		methodInvoke(this.getSettings(), "setAllowFileAccessFromFileURLs", new Class[] { boolean.class }, new Object[] { true });
@@ -150,13 +155,24 @@ public class CustomWebView extends WebView {
 		if (Properties.webpageProp.fontSize==4)
 			this.getSettings().setTextSize(WebSettings.TextSize.LARGEST);
 
+		applyDarkMode(Properties.pageDarkMode);
+
+		// Initialize effective blocking to global defaults
+		effectiveAdBlocking = Properties.adBlocking;
+		effectiveTrackerBlocking = Properties.trackerBlocking;
+		imagesBlocked = !Properties.webpageProp.enableimages;
+
 		this.setLayoutParams(new RelativeLayout.LayoutParams(
 				LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
 
-		// Long click handled via OnLongClickListener (returns true so performLongClick()
-		// returns true to Chromium, properly terminating the gesture).
+		// Only intercept long presses on actionable elements (links/images).
+		// For plain text (null extra), return false so Chromium handles text
+		// selection and shows the native copy/paste action bar.
 		setOnLongClickListener(v -> {
+			WebView.HitTestResult r = getHitTestResult();
+			if (r == null || r.getExtra() == null || r.getExtra().startsWith("file:"))
+				return false;
 			MainActivity act = activityRef != null ? activityRef.get() : null;
 			if (act != null) act.showWebViewLongPressDialog(v);
 			return true;
@@ -200,10 +216,42 @@ public class CustomWebView extends WebView {
 			}
 		});
 
+		final float density = getResources().getDisplayMetrics().density;
+		swipeDetector = new android.view.GestureDetector(activity,
+				new android.view.GestureDetector.SimpleOnGestureListener() {
+					@Override
+					public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2,
+										   float velocityX, float velocityY) {
+						if (e1 == null || e2 == null) return false;
+						float dx = e2.getX() - e1.getX();
+						float dy = e2.getY() - e1.getY();
+						float minDist = SWIPE_MIN_DISTANCE * density;
+						float minVel  = SWIPE_MIN_VELOCITY * density;
+						if (Math.abs(dx) < minDist) return false;
+						if (Math.abs(velocityX) < minVel) return false;
+						if (Math.abs(velocityX) < SWIPE_AXIS_RATIO * Math.abs(velocityY)) return false;
+						if (velocityX > 0 && canGoForward()) {
+							goForward();
+							return true;
+						} else if (velocityX < 0 && canGoBack()) {
+							goBack();
+							return true;
+						}
+						return false;
+					}
+				});
+		swipeDetector.setIsLongpressEnabled(false);
+
 	}
 
 
 
+
+	@Override
+	public boolean onTouchEvent(android.view.MotionEvent event) {
+		if (swipeDetector != null) swipeDetector.onTouchEvent(event);
+		return super.onTouchEvent(event);
+	}
 
 	public void notifyVideoEnded(){
 		Log.d("LB","notifyVideoEnded");
@@ -236,6 +284,114 @@ public class CustomWebView extends WebView {
 	}
 
 
+
+	@SuppressWarnings("deprecation")
+	public void applyDarkMode(boolean dark) {
+		WebSettings ws = getSettings();
+		if (ws == null) return;
+		try {
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+				ws.setAlgorithmicDarkeningAllowed(dark);
+			} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+				ws.setForceDark(dark ? WebSettings.FORCE_DARK_ON : WebSettings.FORCE_DARK_OFF);
+			}
+		} catch (Throwable t) {
+			android.util.Log.w("LucidBrowser", "applyDarkMode failed: " + t.getMessage());
+		}
+	}
+
+	public void applySiteSettings(SiteSettingsManager.SiteSettings settings) {
+		WebSettings ws = getSettings();
+		MainActivity act = activityRef != null ? activityRef.get() : null;
+
+		imagesBlocked = settings.effective(settings.blockImages, !Properties.webpageProp.enableimages);
+		ws.setLoadsImagesAutomatically(!imagesBlocked);
+
+		boolean effBlockJs = settings.effective(settings.blockJavaScript, false);
+		ws.setJavaScriptEnabled(!effBlockJs);
+
+		boolean effBlockCookies = settings.effective(settings.blockCookies, false);
+		if (effBlockCookies) {
+			CookieManager cm = CookieManager.getInstance();
+			cm.setAcceptCookie(false);
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+				cm.setAcceptThirdPartyCookies(this, false);
+		} else {
+			CookieManager cm = CookieManager.getInstance();
+			cm.setAcceptCookie(true);
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+				cm.setAcceptThirdPartyCookies(this, !settings.effectiveTrackerBlock());
+		}
+
+		if (settings.isOverridden(settings.desktopMode)) {
+			boolean effDesktop = settings.effectiveDesktopMode();
+			if (effDesktop) {
+				applyUserAgent("desktop", "", "");
+			} else {
+				applyUserAgent("auto", "", "");
+			}
+		}
+
+		effectiveAdBlocking = settings.effectiveAdBlock();
+		effectiveTrackerBlocking = settings.effectiveTrackerBlock();
+
+		if (settings.isOverridden(settings.darkModeOverride)) {
+			applyDarkMode(settings.effectiveDarkMode());
+		}
+	}
+
+	public void clearSiteSettingsOverrides() {
+		WebSettings ws = getSettings();
+		MainActivity act = activityRef != null ? activityRef.get() : null;
+		currentHostHasOverrides = false;
+
+		imagesBlocked = !Properties.webpageProp.enableimages;
+		ws.setLoadsImagesAutomatically(!imagesBlocked);
+
+		ws.setJavaScriptEnabled(true);
+
+		if (Properties.webpageProp.enablecookies) {
+			CookieManager cm = CookieManager.getInstance();
+			cm.setAcceptCookie(true);
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+				cm.setAcceptThirdPartyCookies(this, !Properties.trackerBlocking);
+		} else {
+			CookieManager cm = CookieManager.getInstance();
+			cm.setAcceptCookie(false);
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+				cm.setAcceptThirdPartyCookies(this, false);
+		}
+
+		applyUserAgent(
+			Properties.webpageProp.user_agent_mode,
+			Properties.webpageProp.user_agent_preset,
+			Properties.webpageProp.user_agent_custom
+		);
+
+		effectiveAdBlocking = Properties.adBlocking;
+		effectiveTrackerBlocking = Properties.trackerBlocking;
+		applyDarkMode(Properties.pageDarkMode);
+	}
+
+ public void recomputeEffectiveSettings() {
+		String url = getUrl();
+		if (url == null || url.isEmpty()) return;
+		String host = Tools.extractHost(url);
+		if (host == null) return;
+		MainActivity act = activityRef != null ? activityRef.get() : null;
+		if (act == null) return;
+		SiteSettingsManager mgr = new SiteSettingsManager(act);
+		if (mgr.hasOverrides(host)) {
+			applySiteSettings(mgr.getSettings(host));
+		} else {
+			clearSiteSettingsOverrides();
+		}
+		getSettings().setLoadsImagesAutomatically(!imagesBlocked);
+		if (imagesBlocked) {
+			loadUrl("javascript:(function(){var imgs=document.getElementsByTagName('img');for(var i=0;i<imgs.length;i++){imgs[i].style.display='none';imgs[i].removeAttribute('src');}})()");
+		}
+		act.updateSidebarOverrideVisibility();
+	}
 
 	public void setDesktopMode(final boolean enabled) {
 		String mode = Properties.webpageProp.user_agent_mode;
@@ -293,6 +449,16 @@ public class CustomWebView extends WebView {
 	}
 
 	public void setUserAgent() {
+		MainActivity act = activityRef != null ? activityRef.get() : null;
+		if (act != null && act.isPrivateMode) {
+			// Spoof as generic desktop Chrome — hides device, OS, and Android WebView fingerprint
+			getSettings().setUserAgentString(
+				"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+			);
+			getSettings().setUseWideViewPort(true);
+			getSettings().setLoadWithOverviewMode(true);
+			return;
+		}
 		applyUserAgent(
 			Properties.webpageProp.user_agent_mode,
 			Properties.webpageProp.user_agent_preset,
@@ -357,7 +523,7 @@ public class CustomWebView extends WebView {
 	}
 
 	public void setUrlBarText(String url){
-		if (url!=null){
+		if (url != null && activityRef != null && activityRef.get() != null){
 			CustomWebView WV = activityRef.get().webLayout.findViewById(R.id.browser_page);
 			if (WV!=null && this!=null && WV.equals(this)){
 				if ((activityRef.get().findViewById(R.id.browser_searchbar))!=null && !activityRef.get().findViewById(R.id.browser_searchbar).isFocused()){
@@ -378,6 +544,13 @@ public class CustomWebView extends WebView {
 
 	private void updateSecurityIcon(ImageView icon, String url) {
 		if (icon == null) return;
+		// If the URL bar is focused the user is typing — keep the icon hidden so the
+		// focus listener's visibility state isn't overridden by async page-load callbacks.
+		MainActivity act = activityRef != null ? activityRef.get() : null;
+		if (act != null && act.browserBar != null) {
+			View searchBar = act.browserBar.findViewById(R.id.browser_searchbar);
+			if (searchBar != null && searchBar.isFocused()) return;
+		}
 		if (url.startsWith("https://")) {
 			icon.setImageResource(R.drawable.ic_lock);
 

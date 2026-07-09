@@ -1,0 +1,21 @@
+2026-07-01 (v18)
+- Modern ad & tracker blocking dialog with icons, stats, and update buttons
+- Gear icon on blocking row opens the dialog directly
+- Private mode moved to top of sidebar
+- Tab grid: closing a background-mode tab now properly destroys it
+- Fixed blocking shield color not following sidebar theme
+- Fixed missing strings (Enable JavaScript preference, OK button)
+- Version bump to 18 / build 90
+
+2026-07-01
+- Added Private Browsing Mode (sidebar toggle)
+- Private tabs: no history, cookies, form data, or DOM storage
+- Private mode spoofs user agent (generic desktop Chrome)
+- Private UA option added to user agent picker
+- Recents thumbnail hidden in private mode (FLAG_SECURE)
+- Privacy cover screen shown when app is backgrounded in private mode
+
+2026-06-30
+- Fixed copy/paste not working on web pages
+- Added Print to PDF (via sidebar)
+- Added Reader Mode (via sidebar) — strips pages to clean article view

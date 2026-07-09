@@ -163,6 +163,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 						case "transparentnav":
 						case "reset":
 						case "useadblocking":
+						case "trackerblocking":
 						case "disablesuggestions":
 							killBrowser = true;
 							break;
@@ -180,7 +181,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
         globalPref.registerOnSharedPreferenceChangeListener(changeListener);
 		findPreference("update_ad_hosts").setOnPreferenceClickListener(new OnPreferenceClickListener() {
 			public boolean onPreferenceClick(Preference preference) {
-				if (Properties.adBlocking){
+				if (Properties.adBlocking || Properties.trackerBlocking){
 					Tools.toastString(R.string.download_started, SettingsV2.this);
 					DownloadHostsFileTask task = new DownloadHostsFileTask(SettingsV2.this, true);
 					task.execute();

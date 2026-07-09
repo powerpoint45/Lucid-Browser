@@ -1,6 +1,5 @@
 package com.powerpoint45.lucidbrowser;
 
-import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -56,19 +55,20 @@ public class BrowserBarAdapter extends ArrayAdapter<Suggestion> {
 			views = (ViewHolder)convertView.getTag();
 		}
 
+		convertView.setBackgroundColor(0xFF0F1830);
+
 		//detect if item is a direct link or not
 		if (getItem(position).url != null
 				|| (getItem(position).title.contains(".") && !getItem(position).title.contains(" ")))
-			views.icon.setImageResource(R.drawable.ic_link);
+			views.icon.setImageResource(R.drawable.ic_sidebar_bookmark);
 		else
-			views.icon.setImageResource(R.drawable.ic_search);
+			views.icon.setImageResource(R.drawable.ic_sidebar_search_engine);
 
-		views.icon.setColorFilter(
-			Properties.appProp.darkTheme ? Color.WHITE : Color.BLACK,
-			PorterDuff.Mode.SRC_IN);
+		views.icon.setColorFilter(0xFFE2F0F5, PorterDuff.Mode.SRC_IN);
 
 		//set item title
 		views.title.setText(getItem(position).title);
+		views.title.setTextColor(0xFFE2F0F5);
 
 		return convertView;
 	}

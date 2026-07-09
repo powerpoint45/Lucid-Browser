@@ -9,6 +9,7 @@ import android.util.TypedValue;
 import com.powerpoint45.lucidbrowserpro.R;
 
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Holds application-wide properties and settings.
@@ -16,9 +17,14 @@ import java.util.Set;
  */
 public class Properties {
 
-	public static Set<String> adBlockHosts; // Hosts for ad blocking
+	public static Set<String> adBlockHosts;
 	public static boolean adBlocking = true;
 	public static boolean autoUpdateAdHosts = true;
+	public static Set<String> trackerHosts;
+	public static boolean trackerBlocking = true;
+	public static final AtomicInteger adBlockCount = new AtomicInteger(0);
+	public static final AtomicInteger trackerBlockCount = new AtomicInteger(0);
+	public static boolean pageDarkMode = false;
 	//public static int ActionbarSize = 0; // Action bar size
 
 
@@ -67,7 +73,7 @@ public class Properties {
 		public static boolean enablecookies;
 		public static int fontSize;
 		public static String engine;
-		public static String assetHomePage = "file:///android_asset/ehome.html";
+		public static String assetHomePage = "file:///android_asset/dhome.html";
 		public static String user_agent_mode = "auto";
 		public static String user_agent_preset = "chrome_windows";
 		public static String user_agent_custom = "";
@@ -82,6 +88,14 @@ public class Properties {
 		Properties.adBlockHosts = adBlockHosts;
 	}
 
+	public static Set<String> getTrackerHosts() {
+		return trackerHosts;
+	}
+
+	public static void setTrackerHosts(Set<String> trackerHosts) {
+		Properties.trackerHosts = trackerHosts;
+	}
+
 	/**
 	 * Updates application settings based on SharedPreferences.
 	 * @param context The MainActivity context used to access resources and preferences.
@@ -90,7 +104,9 @@ public class Properties {
 		SharedPreferences globalPrefs = MainActivity.globalPrefs;
 
 		Properties.adBlocking = globalPrefs.getBoolean("useadblocking", true);
-		Properties.autoUpdateAdHosts = globalPrefs.getBoolean("autoUpdateAdHosts", true);
+		Properties.autoUpdateAdHosts = globalPrefs.getBoolean("hosts_auto_update", true);
+		Properties.trackerBlocking = globalPrefs.getBoolean("trackerblocking", true);
+		Properties.pageDarkMode = globalPrefs.getBoolean("page_dark_mode", false);
 
 		// Updating webpage properties
 		webpageProp.showBackdrop = globalPrefs.getBoolean("showbrowserbackdrop", true);
@@ -113,12 +129,12 @@ public class Properties {
 		webpageProp.enableimages = globalPrefs.getBoolean("enableimages", true);
 		webpageProp.enablecookies = globalPrefs.getBoolean("enablecookies", true);
 		webpageProp.fontSize = globalPrefs.getInt("webfontsize", 2);
-		webpageProp.engine = globalPrefs.getString("setsearchengine", "ec");
+		webpageProp.engine = globalPrefs.getString("setsearchengine", "d");
 		// Default homepage and search engine based on the selected engine
 		switch (webpageProp.engine) {
 			case "ec":
 				webpageProp.assetHomePage = "file:///android_asset/ehome.html";
-				webpageProp.engine = "https://www.ecosia.org/search?tt=lucid&q=";
+				webpageProp.engine = "https://www.ecosia.org/search?q=";
 				break;
 			case "g":
 				webpageProp.assetHomePage = "file:///android_asset/home.html";
@@ -140,9 +156,13 @@ public class Properties {
 				webpageProp.assetHomePage = "file:///android_asset/ahome.html";
 				webpageProp.engine = "http://www.ask.com/web?q=";
 				break;
-			case "i":
-				webpageProp.assetHomePage = "file:///android_asset/ihome.html";
-				webpageProp.engine = "https://www.ixquick.com/do/search?q=";
+			case "qw":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://www.qwant.com/?q=";
+				break;
+			case "yu":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://you.com/search?q=";
 				break;
 			case "yd":
 				webpageProp.assetHomePage = "file:///android_asset/ydhome.html";
@@ -156,6 +176,10 @@ public class Properties {
 				webpageProp.assetHomePage = "file:///android_asset/nvhome.html";
 				webpageProp.engine = "https://search.naver.com/search.naver?query=";
 				break;
+			case "bv":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://search.brave.com/search?q=";
+				break;
 		}
 
 		// Updating app properties
@@ -165,7 +189,7 @@ public class Properties {
 		appProp.fullscreen = globalPrefs.getBoolean("fullscreen", false);
 		appProp.transparentNav = globalPrefs.getBoolean("transparentnav", false);
 		appProp.TransparentStatus = globalPrefs.getBoolean("transparentstatus", true);
-		appProp.darkTheme = globalPrefs.getBoolean("holodark", false);
+		appProp.darkTheme = globalPrefs.getBoolean("holodark", true);
 		appProp.historyPaused = globalPrefs.getBoolean("history_paused", false);
 		appProp.systemPersistent = globalPrefs.getBoolean("systempersistent", false);
 		appProp.useQuickTabs = globalPrefs.getBoolean("enablequicktabs", true);

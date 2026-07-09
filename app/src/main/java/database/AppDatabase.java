@@ -8,10 +8,11 @@ import androidx.room.RoomDatabase;
 
 import com.powerpoint45.lucidbrowser.Tools;
 
-@Database(entities = {HistoryItem.class, DownloadItem.class}, version = 3)
+@Database(entities = {HistoryItem.class, DownloadItem.class, ReadingListItem.class}, version = 4)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract HistoryItemDao historyItemDao();
     public abstract DownloadItemDao downloadItemDao();
+    public abstract ReadingListItemDao readingListItemDao();
     static AppDatabase db;
 
     public static AppDatabase getDb(Context appContext){

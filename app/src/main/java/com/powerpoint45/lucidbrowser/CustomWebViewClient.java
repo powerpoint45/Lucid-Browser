@@ -116,6 +116,10 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                 e.printStackTrace();
                 return false;
             }
+        } else if (url.startsWith("reader_exit:")) {
+            MainActivity act = activityRef.get();
+            if (act != null) act.runOnUiThread(act::activateReaderMode);
+            return true;
         } else if (url.startsWith("https://maps.google.")
                 || url.startsWith("intent://maps.google.")) {
 
@@ -173,31 +177,62 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
     // Override for API 21 and above
     @Override
     public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-        if (Properties.adBlocking && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        CustomWebView cw = view instanceof CustomWebView ? (CustomWebView) view : null;
+        boolean adBlock = cw != null ? cw.effectiveAdBlocking : Properties.adBlocking;
+        boolean trackerBlock = cw != null ? cw.effectiveTrackerBlocking : Properties.trackerBlocking;
+        if ((adBlock || trackerBlock) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Uri uri = request.getUrl();
-            if (Properties.adBlockHosts!=null && Properties.adBlockHosts.contains(uri.getHost())) {
-                // Block the request by returning an empty response
+            String host = uri.getHost();
+            if (adBlock && Properties.adBlockHosts!=null && Properties.adBlockHosts.contains(host)) {
+                Properties.adBlockCount.incrementAndGet();
                 return new WebResourceResponse("text/plain", "utf-8", null);
-                //return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream("<p>Blockke Ad</p>".getBytes());
+            }
+            if (trackerBlock && Properties.trackerHosts!=null && Properties.trackerHosts.contains(host)) {
+                Properties.trackerBlockCount.incrementAndGet();
+                return new WebResourceResponse("text/plain", "utf-8", null);
             }
         }
-        // Allow the request to proceed normally
+        if (cw != null && cw.imagesBlocked && isImageRequest(request)) {
+            return null;
+        }
         return super.shouldInterceptRequest(view, request);
     }
 
-    // Override for below API 21
     @Override
     public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
-        if (Properties.adBlocking) {
+        CustomWebView cw = view instanceof CustomWebView ? (CustomWebView) view : null;
+        boolean adBlock = cw != null ? cw.effectiveAdBlocking : Properties.adBlocking;
+        boolean trackerBlock = cw != null ? cw.effectiveTrackerBlocking : Properties.trackerBlocking;
+        if (adBlock || trackerBlock) {
             Uri uri = Uri.parse(url);
-            if (Properties.adBlockHosts!=null && Properties.adBlockHosts.contains(uri.getHost())) {
-                // Block the request by returning an empty response
+            String host = uri.getHost();
+            if (adBlock && Properties.adBlockHosts!=null && Properties.adBlockHosts.contains(host)) {
+                Properties.adBlockCount.incrementAndGet();
+                return new WebResourceResponse("text/plain", "utf-8", null);
+            }
+            if (trackerBlock && Properties.trackerHosts!=null && Properties.trackerHosts.contains(host)) {
+                Properties.trackerBlockCount.incrementAndGet();
                 return new WebResourceResponse("text/plain", "utf-8", null);
             }
         }
-        // Allow the request to proceed normally
+        if (cw != null && cw.imagesBlocked && isImageRequest(url)) {
+            return null;
+        }
         return super.shouldInterceptRequest(view, url);
     }
+
+    private boolean isImageRequest(String url) {
+        if (url == null) return false;
+        String clean = url.split("[?#]")[0].toLowerCase();
+        return clean.endsWith(".png") || clean.endsWith(".jpg") || clean.endsWith(".jpeg") ||
+               clean.endsWith(".gif") || clean.endsWith(".webp") || clean.endsWith(".svg") ||
+               clean.endsWith(".bmp") || clean.endsWith(".ico") || clean.endsWith(".avif");
+    }
+
+    private boolean isImageRequest(WebResourceRequest request) {
+        return isImageRequest(request.getUrl().toString());
+    }
+
 
 
 
@@ -241,6 +276,44 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                 activityRef.get().toolbar.requestLayout();
             }
         }
+
+        // Reset reader mode when loading a regular URL (but not when we just loaded reader content)
+        MainActivity act = activityRef.get();
+        if (act != null && act.readerModeActive && !url.startsWith("data:")) {
+            if (act.readerModeContentLoading) {
+                act.readerModeContentLoading = false;
+            } else {
+                act.readerModeOriginalUrl = null;
+                act.readerModeActive = false;
+                act.updateReaderModeIndicator();
+            }
+        }
+
+// Apply site-specific settings only when host changes or override state changes
+	String host = Tools.extractHost(url);
+	CustomWebView cw = view instanceof CustomWebView ? (CustomWebView) view : null;
+	if (cw != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+		cw.lastValidUrl = url;
+	}
+	if (url.startsWith("file://") || url.startsWith("about:")) {
+		if (cw != null && cw.currentHostHasOverrides) {
+			cw.currentHostHasOverrides = false;
+			cw.clearSiteSettingsOverrides();
+		}
+	} else if (host != null && act != null) {
+		SiteSettingsManager siteMgr = new SiteSettingsManager(act);
+		boolean hasOverrides = siteMgr.hasOverrides(host);
+		if (cw != null && hasOverrides != cw.currentHostHasOverrides) {
+			cw.currentHostHasOverrides = hasOverrides;
+			if (hasOverrides) {
+				SiteSettingsManager.SiteSettings settings = siteMgr.getSettings(host);
+				cw.applySiteSettings(settings);
+			} else {
+				cw.clearSiteSettingsOverrides();
+			}
+		}
+		act.updateSidebarOverrideVisibility();
+	}
     }
 
     public void startRotatingRefreshView(){
@@ -248,11 +321,17 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
 
         // Aply animation to image view
         //activityRef.get().barHolder.findViewById(R.id.browser_refresh).setAnimation(an);
-        activityRef.get().barHolder.findViewById(R.id.browser_refresh).startAnimation(AnimationUtils.loadAnimation(activityRef.get(), R.anim.rotate_anim));
+        MainActivity a = activityRef.get();
+        if (a == null || a.barHolder == null) return;
+        View btn = a.barHolder.findViewById(R.id.browser_refresh);
+        if (btn != null) btn.startAnimation(AnimationUtils.loadAnimation(a, R.anim.rotate_anim));
     }
 
     public void endRefreshAnimation(){
-        activityRef.get().barHolder.findViewById(R.id.browser_refresh).clearAnimation();
+        MainActivity a = activityRef.get();
+        if (a == null || a.barHolder == null) return;
+        View btn = a.barHolder.findViewById(R.id.browser_refresh);
+        if (btn != null) btn.clearAnimation();
     }
 
 
@@ -274,32 +353,55 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
             @Override
             public void run() {
                 //Add history to database for History Activity
-                if (!Properties.appProp.historyPaused)
+                MainActivity act = activityRef.get();
+                if (act != null && !Properties.appProp.historyPaused && !act.isPrivateMode)
                     AppDatabase.getDb(view.getContext().getApplicationContext()).addURL(urlFinal, titleFinal);
             }
         }).start();
 
         Log.d("LB", "pageFinished");
-        if (view.getUrl() != null && view.getUrl().equals(Properties.webpageProp.assetHomePage)) {
-            //Replace the Search text on the document with properly localized string
-            String js = "javascript:(function() { ";
-            js += "document.getElementById('search').placeholder = '" + activityRef.get().getString(R.string.search) + "';";
-            if (Properties.webpageProp.engine.contains("ecosia.org/search?tt=lucid&q=")) {
-                js += "document.getElementById('add').name = 'tt';";
-                js += "document.getElementById('add').value = 'lucid';";
-            }
-            js += "})()";
+// Apply image blocking after page loads to avoid breaking navigation
+		CustomWebView cwFinished = view instanceof CustomWebView ? (CustomWebView) view : null;
+		if (cwFinished != null) {
+			cwFinished.getSettings().setLoadsImagesAutomatically(!cwFinished.imagesBlocked);
+			if (cwFinished.imagesBlocked) {
+				view.loadUrl("javascript:(function(){var imgs=document.getElementsByTagName('img');for(var i=0;i<imgs.length;i++){imgs[i].style.display='none';imgs[i].removeAttribute('src');}})()");
+			}
+		}
 
-            view.loadUrl(js);
-            Log.d("LL", "fixing placeholder");
+        if (view.getUrl() != null && view.getUrl().equals(Properties.webpageProp.assetHomePage)) {
+            MainActivity actHome = activityRef.get();
+            if (actHome != null) {
+                String js = "javascript:(function() { ";
+                js += "document.getElementById('search').placeholder = '" + actHome.getString(R.string.search) + "';";
+                js += "})()";
+                view.loadUrl(js);
+                Log.d("LL", "fixing placeholder");
+            }
         }
 
-        CustomWebView WV = activityRef.get().webLayout
+        MainActivity actInner = activityRef.get();
+        if (actInner == null) return;
+        CustomWebView WV = actInner.webLayout
                 .findViewById(R.id.browser_page);
 
         if (WV == view) {// check if this webview is being currently shown/used
-            if (activityRef.get().findViewById(R.id.browser_searchbar) != null)
-                if (activityRef.get().findViewById(R.id.browser_searchbar).isFocused())
+            // Auto-activate reader mode if site has it overridden & enabled
+            if (cwFinished != null && !url.startsWith("data:") && !url.startsWith("file://")) {
+                String host = Tools.extractHost(url);
+                if (host != null) {
+                    SiteSettingsManager siteMgr = new SiteSettingsManager(actInner);
+                    if (siteMgr.hasOverrides(host)) {
+                        SiteSettingsManager.SiteSettings settings = siteMgr.getSettings(host);
+                        if (settings.effectiveReaderMode() && !actInner.readerModeActive) {
+                            actInner.activateReaderMode(true);
+                        }
+                    }
+                }
+            }
+
+            if (actInner.findViewById(R.id.browser_searchbar) != null)
+                if (actInner.findViewById(R.id.browser_searchbar).isFocused())
                     if (view != null)
                         if (view.getUrl() != null && !view.getUrl().equals("about:blank")) {
                             ((CustomWebView)view).setUrlBarText(view.getUrl());
@@ -307,14 +409,14 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
             if (PB != null)
                 PB.setVisibility(ProgressBar.INVISIBLE);
 
-            ImageButton IB = activityRef.get().barHolder
+            ImageButton IB = actInner.barHolder
                     .findViewById(R.id.browser_refresh);
             if (IB != null) {
                 IB.setImageResource(R.drawable.btn_toolbar_reload_normal);
             }
 
             //Highlight bookmark icon if in bookmarks
-            ImageButton BI = activityRef.get().barHolder
+            ImageButton BI = actInner.barHolder
                     .findViewById(R.id.browser_bookmark);
             if (BI != null) {
                 String bookmarkName = null;
@@ -329,7 +431,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                 }
             }
             //force colorize toolbar
-            activityRef.get().toolbar.requestLayout();
+            actInner.toolbar.requestLayout();
         }
 
         addJavascriptInterface((CustomWebView) view);
@@ -404,30 +506,22 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
     public boolean errorPage = false;
     @Override
     public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-        // For API 23 and above
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Log.d("LB", "ERROR: code=" + error.getErrorCode() + " url=" + request.getUrl());
             if (error.getErrorCode() == WebViewClient.ERROR_CONNECT) {
-                // Handle ERR_CONNECTION_REFUSED
                 String url = request.getUrl().toString();
-                Log.d("CustomWebViewClient", "Received ERR_CONNECTION_REFUSED for URL: " + url);
-
                 if (url.startsWith("http://")) {
-                    String newUrl = "https://" + url.substring(7); // Replace http:// with https://
+                    String newUrl = "https://" + url.substring(7);
                     view.loadUrl(newUrl);
                 }
             }
-        } else {
-            // Handle older API levels if needed
-            super.onReceivedError(view, request, error);
         }
     }
 
     @Override
     public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-        // For older API levels (below 23)
+        Log.d("LB", "ERROR: code=" + errorCode + " desc=" + description + " url=" + failingUrl);
         if (errorCode == WebViewClient.ERROR_CONNECT) {
-            Log.d("CustomWebViewClient", "Received ERR_CONNECTION_REFUSED for URL: " + failingUrl);
-
             if (failingUrl.startsWith("http://")) {
                 String newUrl = "https://" + failingUrl.substring(7);
                 view.loadUrl(newUrl);

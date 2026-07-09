@@ -142,7 +142,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         Preference updateHosts = pref("update_ad_hosts");
         if (updateHosts != null) {
             updateHosts.setOnPreferenceClickListener(p -> {
-                if (Properties.adBlocking) {
+                if (Properties.adBlocking || Properties.trackerBlocking) {
                     Tools.toastString(R.string.download_started, requireContext());
                     new DownloadHostsFileTask(requireActivity(), true).execute();
                 }

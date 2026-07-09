@@ -1,3 +1,10 @@
+2026-06-25 (session 2)
+- Upgraded error console to full JS console with input field, JS execution, and color-coded output
+- Renamed "Error Console & Blocks" to "Console"
+- Color Theme picker now accessible directly from sidebar
+- Added Dark Webpage Mode toggle in sidebar with on/off indicator dot
+- New tab circle button ring, plus, and fill now follow the sidebar theme
+
 2026-06-25
 - Added Chrome on Android, Firefox on Android, Safari on iPhone to User Agent presets
 - User Agent dialog now shows the full UA string for whichever option is highlighted

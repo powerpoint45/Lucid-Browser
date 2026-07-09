@@ -2,10 +2,12 @@ package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.Intent;
 import android.net.http.SslCertificate;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.PorterDuff.Mode;
 import android.os.Build;
 import android.os.Bundle;
@@ -66,8 +68,9 @@ public class SetupLayouts extends MainActivity {
 
 		//setup url bar
 		AppCompatAutoCompleteTextView browserEditText = activity.browserBar.findViewById(R.id.browser_searchbar);
+		if (browserEditText == null) return;
 
-		if (!Properties.webpageProp.disablesuggestions)
+		if (!Properties.webpageProp.disablesuggestions && !activity.isPrivateMode)
 			browserEditText.setAdapter(new BrowserBarAdapter(activity));
 
 		browserEditText.setFocusable(true);
@@ -75,6 +78,8 @@ public class SetupLayouts extends MainActivity {
 		browserEditText.setScrollContainer(true);
 		browserEditText.setDropDownAnchor(R.id.toolbar);
 		browserEditText.setDropDownWidth(LayoutParams.MATCH_PARENT);
+		browserEditText.setDropDownBackgroundDrawable(
+				new ColorDrawable(activity.getResources().getColor(R.color.surface_elevated)));
 		browserEditText.setThreshold(0);
 		browserEditText.setHint(activity.getResources().getString(R.string.urlbardefault));
 		browserEditText.setHintTextColor(Properties.appProp.primaryIntColor);
@@ -294,31 +299,37 @@ public class SetupLayouts extends MainActivity {
 
 			@Override
 			public void onItemClick(AdapterView<?> arg0, View arg1, int pos,long arg3) {
-				
+				// Subtract header views so pos maps directly onto the adapter/webWindows indices
+				int headerCount = activity.browserListView.getHeaderViewsCount();
+				int adjPos = pos - headerCount;
+
 				if (activity.barHolder.findViewById(R.id.finder)!=null)
 					SetupLayouts.dismissFindBar(activity);
-				
+
 				MainActivity.imm.hideSoftInputFromInputMethod(activity.barHolder.findViewById(R.id.browser_searchbar).getWindowToken(), 0);
-				
+
 				ImageButton BookmarkButton = activity.barHolder.findViewById(R.id.browser_bookmark);
 				ImageButton refreshButton = activity.barHolder.findViewById(R.id.browser_refresh);
-				
+
 				if (activity.barHolder.findViewById(R.id.browser_searchbar) !=null)
 					activity.barHolder.findViewById(R.id.browser_searchbar).clearFocus();
-				
-				if (pos==activity.webWindows.size()){
+
+				if (adjPos < 0) return; // clicked a header row
+
+				if (adjPos==activity.webWindows.size()){
 					activity.drawerLayout.closeDrawer(activity.browserListView);
 					activity.openNewTab();
 					if (activity.barHolder.findViewById(R.id.browser_searchbar) !=null)
 						((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setText("");
-					
+
 				}
-				else{
+				else if (adjPos >= 0 && adjPos < activity.webWindows.size()){
+					activity.captureCurrentTabThumbnail();
 					activity.drawerLayout.closeDrawer(activity.browserListView);
 					((ViewGroup) activity.webLayout.findViewById(R.id.webviewholder)).removeAllViews();
-					((ViewGroup) activity.webLayout.findViewById(R.id.webviewholder)).addView(activity.webWindows.get(pos));
+					((ViewGroup) activity.webLayout.findViewById(R.id.webviewholder)).addView(activity.webWindows.get(adjPos));
 					if (activity.webLayout.findViewById(R.id.webpgbar)!=null){
-						if (activity.webWindows.get(pos).getProgress()<100){
+						if (activity.webWindows.get(adjPos).getProgress()<100){
 							refreshButton.setImageResource(R.drawable.btn_toolbar_stop_loading_normal);
 							activity.webLayout.findViewById(R.id.webpgbar).setVisibility(View.VISIBLE);
 						}
@@ -327,21 +338,21 @@ public class SetupLayouts extends MainActivity {
 							activity.webLayout.findViewById(R.id.webpgbar).setVisibility(View.INVISIBLE);
 						}
 					}
-					
+
 
 		    		String bookmarkName = null;
-		    		
-		    		if (activity.webWindows.get(pos)!=null)
-						if (activity.webWindows.get(pos).getUrl()!=null)
-							bookmarkName = BookmarksActivity.bookmarksMgr.root.containsBookmarkDeep(activity.webWindows.get(pos).getUrl());
-					
+
+		    		if (activity.webWindows.get(adjPos)!=null)
+						if (activity.webWindows.get(adjPos).getUrl()!=null)
+							bookmarkName = BookmarksActivity.bookmarksMgr.root.containsBookmarkDeep(activity.webWindows.get(adjPos).getUrl());
+
 		    		if (BookmarkButton!=null){
 		    			if (bookmarkName!=null)
 		    				BookmarkButton.setImageResource(R.drawable.btn_omnibox_bookmark_selected_normal);
 		    			else
 		    				BookmarkButton.setImageResource(R.drawable.btn_omnibox_bookmark_normal);
 		    		}
-					
+
 					//set url bar initial text
 					activity.refreshURLBar();
 				}
@@ -377,7 +388,10 @@ public class SetupLayouts extends MainActivity {
 
 			@Override
 			public void onDrawerOpened(@NonNull View arg0) {
-
+				activity.updateDarkModeIndicator();
+				activity.updateLoadImagesIndicator();
+				activity.updateSearchEngineLabel();
+				updateBlockCounters(activity);
 			}
 
 			@Override
@@ -434,15 +448,27 @@ public class SetupLayouts extends MainActivity {
 				case ACTIONBAR_BROWSER:
 					activity.barHolder = (LinearLayout) activity.getLayoutInflater().inflate(R.layout.browser_bar, null);
 
+					View seQuickBtn = activity.browserBar.findViewById(R.id.browser_search_engine_quick);
+					View secIcon    = activity.browserBar.findViewById(R.id.browser_security_icon);
+
+					// Populate and wire the quick search-engine button
+					activity.refreshSearchEngineQuickLabel();
+					if (seQuickBtn != null) {
+						seQuickBtn.setOnClickListener(v2 -> activity.showSearchEngineQuickPicker(v2));
+					}
+
 					(activity.browserBar.findViewById(R.id.browser_searchbar)).setOnFocusChangeListener(new View.OnFocusChangeListener() {
 						@Override
 						public void onFocusChange(View v, boolean hasFocus) {
 							if (!hasFocus){
 								activity.refreshURLBar();
-							}else {
+								if (seQuickBtn != null) seQuickBtn.setVisibility(View.GONE);
+								if (secIcon    != null) secIcon.setVisibility(View.VISIBLE);
+							} else {
 								activity.hideTabs();
+								if (seQuickBtn != null) seQuickBtn.setVisibility(View.VISIBLE);
+								if (secIcon    != null) secIcon.setVisibility(View.GONE);
 							}
-
 						}
 					});
 
@@ -550,6 +576,7 @@ public class SetupLayouts extends MainActivity {
 
 
 	static LinearLayout LL;
+	static LinearLayout sidebarHeader;
 
 	public static void colorizeSidebar(MainActivity activity) {
 
@@ -557,6 +584,12 @@ public class SetupLayouts extends MainActivity {
 			// Remove existing footers to avoid duplicates
 			activity.browserListView.removeFooterView(LL); // Remove the view if it's already there
 		}
+
+		// Sidebar header (list/grid toggle + tab count)
+		if (sidebarHeader != null) {
+			activity.browserListView.removeHeaderView(sidebarHeader);
+		}
+		sidebarHeader = (LinearLayout) inflater.inflate(R.layout.web_sidebar_header, null);
 
 
 		LL = (LinearLayout) inflater.inflate(R.layout.web_sidebar_footer, null);
@@ -587,6 +620,21 @@ public class SetupLayouts extends MainActivity {
 			}
 		}
 
+		// Style combined adblock/tracker row (nested layout, not caught by loop above)
+		TextView adblockLabel = LL.findViewById(R.id.adblock_row_label);
+		if (adblockLabel != null) adblockLabel.setTextColor(textColor);
+		for (int countId : new int[]{R.id.adblock_blocked_count, R.id.tracker_blocked_count}) {
+			TextView tv = LL.findViewById(countId);
+			if (tv != null) { tv.setTextColor(textColor); tv.setAlpha(0.6f); }
+		}
+		ImageView adblockRowIcon = LL.findViewById(R.id.adblock_row_icon);
+		if (adblockRowIcon != null) androidx.core.widget.ImageViewCompat.setImageTintList(adblockRowIcon, iconTint);
+		ImageView adblockGearIv = LL.findViewById(R.id.adblock_settings_gear);
+		if (adblockGearIv != null) {
+			androidx.core.widget.ImageViewCompat.setImageTintList(adblockGearIv, iconTint);
+			adblockGearIv.setOnClickListener(v -> showAdblockUpdateInfo(activity));
+		}
+
 		// Set background color for the sidebar based on the theme
 		if ("b".equals(Properties.sidebarProp.theme)) {
 			activity.browserListView.setBackgroundColor(Color.argb(254, 17, 17, 17));
@@ -596,8 +644,16 @@ public class SetupLayouts extends MainActivity {
 			activity.browserListView.setBackgroundColor(Properties.sidebarProp.sideBarColor);
 		}
 
-		((ImageView) LL.findViewById(R.id.status_toggle_adblock_icon)).setImageResource(Properties.adBlocking  ? R.drawable.circle_green : R.drawable.circle_gray);
-		LL.findViewById(R.id.adblock_icon_overlay_shield_icon).setVisibility(Properties.adBlocking ? View.VISIBLE : View.GONE);
+		applyAdblockShieldState(Properties.adBlocking || Properties.trackerBlocking);
+		updateBlockCounters(activity);
+
+		View adblockRow = LL.findViewById(R.id.browser_toggle_adblock);
+		if (adblockRow != null) {
+			adblockRow.setOnLongClickListener(v -> {
+				showAdblockUpdateInfo(activity);
+				return true;
+			});
+		}
 
 		TextView uaModeLabel = LL.findViewById(R.id.ua_current_mode_label);
 		if (uaModeLabel != null) {
@@ -606,9 +662,52 @@ public class SetupLayouts extends MainActivity {
 			uaModeLabel.setAlpha(0.6f);
 		}
 
+		TextView searchEngineLabel = LL.findViewById(R.id.search_engine_current_label);
+		if (searchEngineLabel != null) {
+			searchEngineLabel.setText(activity.getCurrentSearchEngineName());
+			searchEngineLabel.setTextColor(textColor);
+			searchEngineLabel.setAlpha(0.6f);
+		}
 
+
+
+		// Style sidebar header
+		int headerBg;
+		if ("b".equals(Properties.sidebarProp.theme)) {
+			headerBg = Color.argb(254, 17, 17, 17);
+		} else if ("w".equals(Properties.sidebarProp.theme)) {
+			headerBg = Color.argb(254, 255, 255, 255);
+		} else {
+			headerBg = Properties.sidebarProp.sideBarColor;
+		}
+		sidebarHeader.setBackgroundColor(headerBg);
+		TextView tabCountTv = sidebarHeader.findViewById(R.id.sidebar_tab_count);
+		if (tabCountTv != null) {
+			tabCountTv.setTextColor(textColor);
+			tabCountTv.setAlpha(0.6f);
+			int n = activity.webWindows != null ? activity.webWindows.size() : 0;
+			tabCountTv.setText(activity.getResources().getQuantityString(R.plurals.tab_count_plural, n, n));
+		}
+		ImageView listBtn = sidebarHeader.findViewById(R.id.header_list_btn);
+		ImageView gridBtn = sidebarHeader.findViewById(R.id.header_grid_btn);
+		if (listBtn != null) {
+			ColorStateList iconTintList = ColorStateList.valueOf(textColor);
+			androidx.core.widget.ImageViewCompat.setImageTintList(listBtn, ColorStateList.valueOf(Properties.appProp.primaryIntColor));
+			androidx.core.widget.ImageViewCompat.setImageTintList(gridBtn, iconTintList);
+			listBtn.setOnClickListener(v -> { /* already in list mode – no-op */ });
+			gridBtn.setOnClickListener(v -> activity.showTabOverview());
+		}
+		activity.browserListView.addHeaderView(sidebarHeader, null, false);
 
 		activity.browserListView.addFooterView(LL); // Add the newly styled layout as footer
+	}
+
+	static void updateSidebarTabCount(MainActivity activity) {
+		if (sidebarHeader == null) return;
+		TextView tv = sidebarHeader.findViewById(R.id.sidebar_tab_count);
+		if (tv == null) return;
+		int n = activity.webWindows != null ? activity.webWindows.size() : 0;
+		tv.setText(n + (n == 1 ? " Tab" : " Tabs"));
 	}
 	
 	
@@ -809,6 +908,17 @@ public class SetupLayouts extends MainActivity {
 		return sb.toString();
 	}
 
+	public static void updateSuggestionsAdapter(MainActivity activity) {
+		AppCompatAutoCompleteTextView searchBar = activity.browserBar != null
+				? activity.browserBar.findViewById(R.id.browser_searchbar) : null;
+		if (searchBar == null) return;
+		if (!Properties.webpageProp.disablesuggestions && !activity.isPrivateMode) {
+			searchBar.setAdapter(new BrowserBarAdapter(activity));
+		} else {
+			searchBar.setAdapter(null);
+		}
+	}
+
 	public static void updateUAModeLabel(MainActivity activity) {
 		if (LL != null) {
 			TextView uaModeLabel = LL.findViewById(R.id.ua_current_mode_label);
@@ -819,6 +929,7 @@ public class SetupLayouts extends MainActivity {
 	}
 
 	private static String getCurrentUALabel(MainActivity activity) {
+		if (activity.isPrivateMode) return activity.getString(R.string.user_agent_mode_private);
 		switch (Properties.webpageProp.user_agent_mode) {
 			case "desktop": return activity.getString(R.string.user_agent_mode_desktop);
 			case "preset":
@@ -859,5 +970,97 @@ public class SetupLayouts extends MainActivity {
 			}
 		} catch (Exception ignored) {}
 		return null;
+	}
+
+	// --- Ad-block shield state helpers ---
+
+	static void applyAdblockShieldState(boolean anyBlocking) {
+		if (LL == null) return;
+		ImageView circleIcon = LL.findViewById(R.id.status_toggle_adblock_icon);
+		ImageView shieldIcon = LL.findViewById(R.id.adblock_icon_overlay_shield_icon);
+		if (circleIcon == null || shieldIcon == null) return;
+		circleIcon.setImageResource(anyBlocking ? R.drawable.circle_green : R.drawable.circle_red);
+		shieldIcon.setAlpha(anyBlocking ? 1.0f : 0.3f);
+		if (anyBlocking) shieldIcon.clearColorFilter();
+		else shieldIcon.setColorFilter(android.graphics.Color.GRAY, android.graphics.PorterDuff.Mode.MULTIPLY);
+	}
+
+	static void applyAdblockShieldLoading() {
+		if (LL == null) return;
+		ImageView circleIcon = LL.findViewById(R.id.status_toggle_adblock_icon);
+		ImageView shieldIcon = LL.findViewById(R.id.adblock_icon_overlay_shield_icon);
+		if (circleIcon == null || shieldIcon == null) return;
+		circleIcon.setImageResource(R.drawable.circle_orange);
+		shieldIcon.setAlpha(0.3f);
+		shieldIcon.setColorFilter(android.graphics.Color.GRAY, android.graphics.PorterDuff.Mode.MULTIPLY);
+	}
+
+	static void updateBlockCounters(MainActivity activity) {
+		if (LL == null) return;
+		TextView adCount = LL.findViewById(R.id.adblock_blocked_count);
+		if (adCount != null) {
+			adCount.setText(activity.getString(R.string.ads_blocked_format,
+				Properties.adBlockCount.get()));
+		}
+		TextView trackerCount = LL.findViewById(R.id.tracker_blocked_count);
+		if (trackerCount != null) {
+			trackerCount.setText(activity.getString(R.string.trackers_blocked_format,
+				Properties.trackerBlockCount.get()));
+		}
+	}
+
+	static void showAdblockUpdateInfo(MainActivity activity) {
+		android.content.SharedPreferences prefs =
+			activity.getSharedPreferences("ad_block_prefs", android.content.Context.MODE_PRIVATE);
+		long lastUpdate = prefs.getLong("last_download_time", 0);
+
+		String dateStr;
+		if (lastUpdate == 0) {
+			dateStr = activity.getString(R.string.adblock_info_never_downloaded);
+		} else {
+			java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat(
+				"MMM d, yyyy 'at' h:mm a", java.util.Locale.getDefault());
+			dateStr = activity.getString(R.string.adblock_info_last_updated,
+				sdf.format(new java.util.Date(lastUpdate)));
+		}
+
+		int hostCount = Properties.adBlockHosts != null ? Properties.adBlockHosts.size() : 0;
+		int trackerCount = Properties.trackerHosts != null ? Properties.trackerHosts.size() : 0;
+		String notLoaded = activity.getString(R.string.adblock_info_not_loaded);
+
+		android.view.View dlgView = android.view.LayoutInflater.from(activity)
+			.inflate(R.layout.dialog_adblock_info, null);
+
+		TextView lastUpdatedTv = dlgView.findViewById(R.id.dlg_last_updated);
+		lastUpdatedTv.setText(dateStr);
+
+		TextView adCountTv = dlgView.findViewById(R.id.dlg_adblock_count);
+		adCountTv.setText(activity.getString(R.string.adblock_info_hosts,
+			hostCount > 0 ? activity.getString(R.string.adblock_info_entries, hostCount) : notLoaded));
+
+		TextView trackerCountTv = dlgView.findViewById(R.id.dlg_tracker_count);
+		trackerCountTv.setText(activity.getString(R.string.adblock_info_trackers,
+			trackerCount > 0 ? activity.getString(R.string.adblock_info_entries, trackerCount) : notLoaded));
+
+		androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
+			.setView(dlgView)
+			.create();
+
+		Runnable triggerDownload = () -> {
+			dialog.dismiss();
+			android.widget.Toast.makeText(activity, R.string.download_started, android.widget.Toast.LENGTH_SHORT).show();
+			applyAdblockShieldLoading();
+			DownloadHostsFileTask task = new DownloadHostsFileTask(activity, true);
+			task.setDownloadFinishListener(() -> activity.runOnUiThread(() ->
+				applyAdblockShieldState(Properties.adBlocking || Properties.trackerBlocking)));
+			task.execute();
+		};
+
+		dlgView.findViewById(R.id.dlg_btn_update_adblock).setOnClickListener(v -> triggerDownload.run());
+		dlgView.findViewById(R.id.dlg_btn_update_tracker).setOnClickListener(v -> triggerDownload.run());
+		dlgView.findViewById(R.id.dlg_btn_update_both).setOnClickListener(v -> triggerDownload.run());
+		dlgView.findViewById(R.id.dlg_btn_cancel).setOnClickListener(v -> dialog.dismiss());
+
+		dialog.show();
 	}
 }

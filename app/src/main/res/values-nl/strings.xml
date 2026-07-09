@@ -176,13 +176,22 @@
     <string name="theme_titanium">Titanium</string>
     <string name="theme_glacier">Glacier</string>
     <string name="theme_sand">Sand</string>
+    <string name="theme_nebula">Nebula</string>
+    <string name="theme_cherry">Cherry</string>
+    <string name="theme_carbon">Carbon</string>
+    <string name="theme_slate">Slate</string>
+    <string name="theme_mint">Mint</string>
+    <string name="theme_lavender">Lavender</string>
+    <string name="theme_crimson">Crimson</string>
+    <string name="theme_void">Void</string>
+    <string name="theme_brass">Brass</string>
     <string name="theme_my_theme">Mijn thema</string>
 
     <string name="ua_preset_chrome_android">Chrome op Android</string>
     <string name="ua_preset_firefox_android">Firefox op Android</string>
     <string name="ua_preset_safari_iphone">Safari op iPhone</string>
-    <string name="error_console">Error Console &amp; Blocks</string>
-    <string name="error_console_title">Error Console &amp; Blocks</string>
+    <string name="error_console">Console</string>
+    <string name="error_console_title">Console</string>
     <string name="console_no_output">Geen console-uitvoer voor deze pagina.</string>
 
 </resources>

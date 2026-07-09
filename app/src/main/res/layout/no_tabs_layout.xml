@@ -20,7 +20,7 @@
         android:layout_width="72dp"
         android:layout_height="72dp"
         android:layout_gravity="center_horizontal"
-        app:srcCompat="@drawable/web_logo_material"
+        app:srcCompat="@drawable/ic_launcher"
         android:alpha="0.92"/>
 
     <TextView

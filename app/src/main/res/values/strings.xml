@@ -79,6 +79,19 @@
 	<string name="edit_bookmark">Edit Bookmark</string>
 	<string name="toggle_desktop_mode">Toggle Desktop Mode</string>
 	<string name="find_in_page">Find in Page</string>
+    <string name="add_to_home_screen">Add to Home Screen</string>
+    <string name="print_page">Print</string>
+    <string name="reader_mode">Reader Mode</string>
+    <string name="reader_mode_no_content">No readable content found</string>
+    <string name="private_mode">Private Mode</string>
+    <string name="reading_list">Reading List</string>
+    <string name="save_to_reading_list">Save to Reading List</string>
+    <string name="reading_list_empty">Reading list is empty</string>
+    <string name="reading_list_saved">Saved to reading list</string>
+    <string name="reading_list_already_saved">Already in reading list</string>
+    <string name="reading_list_remove_confirm">Remove from reading list?</string>
+    <string name="tracker_blocking">Tracker Blocking</string>
+    <string name="toggle_tracking_protection">Tracking Protection</string>
 	<string name="confirm_exit_text">Are you sure you want to exit?</string>
 	<string name="exit_confirmation_title">Exit Confirmation</string>
 	<string name="exit_confirmation_summary">Check to enable an exit confirmation</string>
@@ -133,6 +146,9 @@
 	<string name="history_paused">History Paused</string>
 	<string name="history_active">History Active</string>
 
+	<string name="ok">OK</string>
+	<string name="enablejavascript">Enable JavaScript</string>
+
 	<!--Added 2-25-24-->
 	<string name="adblock_hosts_file_loaded">Ad blocking hosts file updated!</string>
 	<string name="adblock_hosts_file_failed_to_load">Error loading Ad Blocking Hosts</string>
@@ -175,6 +191,7 @@
     <string name="user_agent_mode_desktop">Desktop</string>
     <string name="user_agent_mode_preset">Preset</string>
     <string name="user_agent_mode_custom">Custom</string>
+    <string name="user_agent_mode_private">Private</string>
     <string name="user_agent_preset_title">User Agent Preset</string>
     <string name="user_agent_preset_summary">Select a predefined user agent</string>
     <string name="user_agent_custom_title">Custom User Agent</string>
@@ -194,8 +211,8 @@
     <string name="user_agent_sidebar_title">User Agent / Desktop</string>
 
     <!-- Error console -->
-    <string name="error_console">Error Console &amp; Blocks</string>
-    <string name="error_console_title">Error Console &amp; Blocks</string>
+    <string name="error_console">Console</string>
+    <string name="error_console_title">Console</string>
     <string name="console_no_output">No console output for this page.</string>
 
     <!-- Color theme preset picker -->
@@ -218,6 +235,72 @@
     <string name="theme_titanium">Titanium</string>
     <string name="theme_glacier">Glacier</string>
     <string name="theme_sand">Sand</string>
+    <string name="theme_nebula">Nebula</string>
+    <string name="theme_cherry">Cherry</string>
+    <string name="theme_carbon">Carbon</string>
+    <string name="theme_slate">Slate</string>
+    <string name="theme_mint">Mint</string>
+    <string name="theme_lavender">Lavender</string>
+    <string name="theme_crimson">Crimson</string>
+    <string name="theme_void">Void</string>
+    <string name="theme_brass">Brass</string>
     <string name="theme_my_theme">My Theme</string>
+
+    <!-- Tab overview / sidebar header -->
+    <string name="tab_overview_toggle_private_desc">Toggle private tabs</string>
+    <string name="tab_overview_private_tabs">Private Tabs</string>
+    <string name="tab_overview_normal_tabs">All Tabs</string>
+    <string name="tab_overview_close_desc">Close overview</string>
+    <string name="tab_overview_new_tab_desc">New tab</string>
+    <string name="tab_overview_close_tab_desc">Close tab</string>
+    <string name="sidebar_list_view_desc">List view</string>
+    <string name="sidebar_grid_view_desc">Tab overview</string>
+    <string name="dark_webpage_mode">Dark Webpage Mode</string>
+    <string name="tab_count_one">1 Tab</string>
+    <plurals name="tab_count_plural">
+        <item quantity="one">1 Tab</item>
+        <item quantity="other">%d Tabs</item>
+    </plurals>
+    <string name="tab_overview_all_tabs">All Tabs</string>
+
+    <!-- Sidebar blocking row -->
+    <string name="ad_tracker_blocking_label">Ad &amp; Tracker Blocking</string>
+    <string name="ads_blocked_zero">0 ads blocked</string>
+    <string name="trackers_blocked_zero">0 trackers blocked</string>
+    <string name="ads_blocked_format">%,d ads blocked</string>
+    <string name="trackers_blocked_format">%,d trackers blocked</string>
+    <string name="update_ad_block_hosts">Update Ad-Block Hosts</string>
+    <string name="update_tracker_hosts_btn">Update Tracker Hosts</string>
+    <string name="update_both_lists">Update Both</string>
+
+    <!-- Ad &amp; tracker blocking info dialog -->
+    <string name="adblock_info_title">Ad &amp; Tracker Blocking</string>
+    <string name="adblock_info_last_updated">Last updated %s</string>
+    <string name="adblock_info_never_downloaded">Lists have never been downloaded.</string>
+    <string name="adblock_info_hosts">Ad-block hosts: %s</string>
+    <string name="adblock_info_trackers">Tracker hosts: %s</string>
+    <string name="adblock_info_entries">%,d entries</string>
+    <string name="adblock_info_not_loaded">not loaded</string>
+
+    <!-- Site settings -->
+    <string name="site_settings">Site Settings</string>
+    <string name="site_settings_title">Site Settings</string>
+    <string name="site_settings_host">Settings for %s</string>
+    <string name="site_block_cookies">Block Cookies</string>
+    <string name="site_load_images">Load Images</string>
+    <string name="site_block_javascript">Block JavaScript</string>
+    <string name="site_desktop_mode">Desktop Mode</string>
+    <string name="site_reader_mode">Reader Mode</string>
+    <string name="site_ad_blocking">Ad Blocking</string>
+    <string name="site_tracker_blocking">Tracker Blocking</string>
+    <string name="site_uses_global">(uses global setting)</string>
+    <string name="site_use_global_values">Use global values</string>
+    <string name="site_section_content">Content</string>
+    <string name="site_section_security">Security</string>
+    <string name="site_section_display">Display</string>
+    <string name="site_dark_mode">Dark Mode</string>
+    <string name="site_reset">Reset to Default</string>
+    <string name="site_settings_applied">Settings applied</string>
+    <string name="sidebar_load_images">Load Images</string>
 
 </resources>

@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-131:12
-INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-131:12
-INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-131:12
-INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-131:12
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-138:12
+INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-138:12
+INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-138:12
+INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:2:1-138:12
 MERGED from [androidx.room:room-runtime:2.6.1] /home/michael/.gradle/caches/8.13/transforms/fb16c9c2735d47120834c0f771e9c004/transformed/room-runtime-2.6.1/AndroidManifest.xml:17:1-31:12
 MERGED from [com.google.android.material:material:1.12.0] /home/michael/.gradle/caches/8.13/transforms/375bd453e1a715ef45c568d4b0b46521/transformed/material-1.12.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.preference:preference:1.2.1] /home/michael/.gradle/caches/8.13/transforms/4f9894b8f67b0039112ed00262fb2685/transformed/preference-1.2.1/AndroidManifest.xml:17:1-24:12
@@ -71,7 +71,7 @@ MERGED from [androidx.print:print:1.0.0] /home/michael/.gradle/caches/8.13/trans
 	package
 		INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml
 	android:versionName
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:5:5-28
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:5:5-29
 		INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml
 	xmlns:tools
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:3:5-51
@@ -93,8 +93,8 @@ ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidM
 	android:name
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:9:22-90
 application
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:12:5-129:19
-INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:12:5-129:19
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:12:5-136:19
+INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:12:5-136:19
 MERGED from [androidx.room:room-runtime:2.6.1] /home/michael/.gradle/caches/8.13/transforms/fb16c9c2735d47120834c0f771e9c004/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
 MERGED from [androidx.room:room-runtime:2.6.1] /home/michael/.gradle/caches/8.13/transforms/fb16c9c2735d47120834c0f771e9c004/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
 MERGED from [com.google.android.material:material:1.12.0] /home/michael/.gradle/caches/8.13/transforms/375bd453e1a715ef45c568d4b0b46521/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
@@ -227,20 +227,20 @@ ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidM
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:81:13-54
 	android:name
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:83:13-75
-activity#com.powerpoint45.lucidbrowser.SettingsActivity
+activity#com.powerpoint45.lucidbrowser.ReadingListActivity
 ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:86:9-91:76
 	android:label
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:87:13-50
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:87:13-49
 	android:exported
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:89:13-37
 	android:configChanges
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:91:13-74
 	android:theme
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:88:13-56
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:88:13-54
 	android:name
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:90:13-74
-activity#com.powerpoint45.lucidbrowser.SettingsV2
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:93:9-103:20
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:90:13-77
+activity#com.powerpoint45.lucidbrowser.SettingsActivity
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:93:9-98:76
 	android:label
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:94:13-50
 	android:exported
@@ -248,51 +248,63 @@ ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidM
 	android:configChanges
 		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:98:13-74
 	android:theme
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:95:13-47
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:95:13-56
 	android:name
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:97:13-68
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:97:13-74
+activity#com.powerpoint45.lucidbrowser.SettingsV2
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:100:9-110:20
+	android:label
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:101:13-50
+	android:exported
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:103:13-37
+	android:configChanges
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:105:13-74
+	android:theme
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:102:13-47
+	android:name
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:104:13-68
 intent-filter#action:name:com.powerpoint45.lucidbrowser.SettingsV2+category:name:android.intent.category.DEFAULT
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:99:13-102:29
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:106:13-109:29
 action#com.powerpoint45.lucidbrowser.SettingsV2
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:100:17-82
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:107:17-82
 	android:name
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:100:25-80
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:107:25-80
 activity#com.powerpoint45.lucidbrowser.ImportBookmarksActivity
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:105:9-115:20
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:112:9-122:20
 	android:label
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:106:13-62
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:113:13-62
 	android:exported
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:108:13-37
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:115:13-37
 	android:configChanges
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:110:13-74
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:117:13-74
 	android:theme
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:107:13-47
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:114:13-47
 	android:name
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:109:13-81
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:116:13-81
 intent-filter#action:name:com.powerpoint45.lucidbrowser.ImportBookmarksActivity+category:name:android.intent.category.DEFAULT
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:111:13-114:29
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:118:13-121:29
 action#com.powerpoint45.lucidbrowser.ImportBookmarksActivity
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:112:17-96
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:119:17-96
 	android:name
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:112:25-93
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:119:25-93
 activity#com.powerpoint45.lucidbrowser.OpenFileActivity
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:117:9-127:20
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:124:9-134:20
 	android:label
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:118:13-53
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:125:13-53
 	android:exported
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:120:13-37
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:127:13-37
 	android:configChanges
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:122:13-74
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:129:13-74
 	android:theme
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:119:13-47
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:126:13-47
 	android:name
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:121:13-74
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:128:13-74
 intent-filter#action:name:com.powerpoint45.lucidbrowser.OpenFileActivity+category:name:android.intent.category.DEFAULT
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:123:13-126:29
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:130:13-133:29
 action#com.powerpoint45.lucidbrowser.OpenFileActivity
-ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:124:17-89
+ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:131:17-89
 	android:name
-		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:124:25-86
+		ADDED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml:131:25-86
 uses-sdk
 INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/michael/StudioProjects/LucidBrowserDonate/app/src/main/AndroidManifest.xml

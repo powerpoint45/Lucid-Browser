@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="label" translatable="false">Lucid Browser Pro</string>
+    <string name="label" translatable="false">Lucid Browser 2 Pro</string>
 
     <string name="engine_google" translatable="false">Google</string>
     <string name="engine_ecosia" translatable="false">Ecosia</string>
@@ -8,8 +8,10 @@
     <string name="engine_bing" translatable="false">Bing</string>
     <string name="engine_duckduckgo" translatable="false">DuckDuckGo</string>
     <string name="engine_ask" translatable="false">Ask</string>
-    <string name="engine_ixquick" translatable="false">ixquick</string>
+    <string name="engine_qwant" translatable="false">Qwant</string>
+    <string name="engine_you" translatable="false">You.com</string>
     <string name="engine_baidu" translatable="false">Baidu</string>
     <string name="engine_yandex" translatable="false">Yandex</string>
     <string name="engine_naver" translatable="false">Naver</string>
+    <string name="engine_brave" translatable="false">Brave Search</string>
 </resources>

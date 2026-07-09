@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal" >
+    android:orientation="horizontal"
+    android:background="@color/surface_elevated">
 
     <ImageView
         android:id="@+id/webImage"
@@ -17,7 +18,8 @@
         android:layout_height="wrap_content"
         android:padding="10dp"
         android:textSize="18sp"
-        android:fontFamily="sans-serif-light" >
+        android:fontFamily="sans-serif-light"
+        android:textColor="@color/url_text_color">
 
     </TextView>
 </LinearLayout>

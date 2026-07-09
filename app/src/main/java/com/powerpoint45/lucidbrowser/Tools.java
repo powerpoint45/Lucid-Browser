@@ -100,6 +100,25 @@ public abstract class Tools {
 		else
 			return Properties.webpageProp.engine+q.replace(" ", "%20").replace("+", "%2B").replace("&","%26");
 	}
+
+	public static String extractHost(String url) {
+		if (url == null) return null;
+		try {
+			url = url.split("#")[0].split("\\?")[0];
+			String withoutScheme = url;
+			if (url.startsWith("http://")) withoutScheme = url.substring(7);
+			else if (url.startsWith("https://")) withoutScheme = url.substring(8);
+			else return null;
+			int slashIdx = withoutScheme.indexOf('/');
+			if (slashIdx > 0) withoutScheme = withoutScheme.substring(0, slashIdx);
+			int colonIdx = withoutScheme.indexOf(':');
+			if (colonIdx > 0) withoutScheme = withoutScheme.substring(0, colonIdx);
+			if (withoutScheme.startsWith("www.")) withoutScheme = withoutScheme.substring(4);
+			return withoutScheme;
+		} catch (Exception e) {
+			return null;
+		}
+	}
 	
 	public static String getFileNameFromHeader(String header){
 		int pos = 0;

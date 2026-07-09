@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Orange circle background -->
+    <path
+        android:fillColor="#FF5500"
+        android:pathData="M24,0 A24,24 0 1 1 24,48 A24,24 0 1 1 24,0 Z"/>
+    <!-- White mane/head shape with ear tips -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,6 L19.5,9 L16,7.5 L14.5,13.5 Q9,16 9,23 Q9,31 14,36 L14,41 L24,44 L34,41 L34,36 Q39,31 39,23 Q39,16 33.5,13.5 L32,7.5 L28.5,9 Z"/>
+    <!-- Orange inner face ring -->
+    <path
+        android:fillColor="#FF5500"
+        android:pathData="M24,14 Q18,14 15,19 Q12,24 15,29 Q18,35 24,36 Q30,35 33,29 Q36,24 33,19 Q30,14 24,14 Z"/>
+    <!-- White face oval -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,16 Q19,16 17,20 Q15,24 17,28 Q19,33 24,34 Q29,33 31,28 Q33,24 31,20 Q29,16 24,16 Z"/>
+    <!-- Left eye -->
+    <path
+        android:fillColor="#FF5500"
+        android:pathData="M17.5,22 A2.5,2.5 0 1 0 22.5,22 A2.5,2.5 0 1 0 17.5,22 Z"/>
+    <!-- Right eye -->
+    <path
+        android:fillColor="#FF5500"
+        android:pathData="M25.5,22 A2.5,2.5 0 1 0 30.5,22 A2.5,2.5 0 1 0 25.5,22 Z"/>
+    <!-- Nose triangle -->
+    <path
+        android:fillColor="#FF5500"
+        android:pathData="M24,29 L21,25 L27,25 Z"/>
+</vector>

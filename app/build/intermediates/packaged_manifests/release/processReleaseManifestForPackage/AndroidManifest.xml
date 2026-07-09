@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.powerpoint45.lucidbrowserpro"
-    android:versionCode="80"
-    android:versionName="8" >
+    android:versionCode="92"
+    android:versionName="20" >
 
     <uses-sdk
         android:minSdkVersion="21"
@@ -88,6 +88,12 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:exported="false"
             android:label="@string/downloads"
+            android:theme="@style/BookmarksThemeDark" />
+        <activity
+            android:name="com.powerpoint45.lucidbrowser.ReadingListActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:exported="false"
+            android:label="@string/reading_list"
             android:theme="@style/BookmarksThemeDark" />
         <activity
             android:name="com.powerpoint45.lucidbrowser.SettingsActivity"

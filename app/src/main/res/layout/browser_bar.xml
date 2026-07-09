@@ -55,17 +55,39 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <!-- Lock / security icon on the left -->
-            <ImageView
-                android:id="@+id/browser_security_icon"
-                android:layout_width="17dp"
-                android:layout_height="17dp"
-                android:padding="2dp"
-                android:layout_centerVertical="true"
+            <!-- Left icon container: security icon OR search engine quick pick (same slot) -->
+            <FrameLayout
+                android:id="@+id/url_bar_left_icon"
+                android:layout_width="32dp"
+                android:layout_height="match_parent"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="10dp"
-                android:src="@drawable/ic_lock"
-                android:alpha="0.55"/>
+                android:layout_marginStart="6dp"
+                android:layout_centerVertical="true">
+
+                <ImageView
+                    android:id="@+id/browser_security_icon"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:padding="2dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_lock"
+                    android:alpha="0.55"/>
+
+                <!-- Shown while URL bar is focused; tap to change search engine -->
+                <TextView
+                    android:id="@+id/browser_search_engine_quick"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:textSize="9sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:ellipsize="none"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:textColor="@color/url_text_color"/>
+
+            </FrameLayout>
 
             <!-- Bookmark star (right edge of pill) -->
             <ImageButton
@@ -83,7 +105,7 @@
                 android:id="@+id/browser_searchbar"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_toEndOf="@+id/browser_security_icon"
+                android:layout_toEndOf="@+id/url_bar_left_icon"
                 android:layout_toStartOf="@+id/browser_bookmark"
                 android:background="@android:color/transparent"
                 android:ems="10"

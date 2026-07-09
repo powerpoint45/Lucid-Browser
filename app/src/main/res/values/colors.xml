@@ -44,13 +44,13 @@
     <!-- Ice-blue typography -->
     <color name="text_primary">#E2F0F5</color>
     <color name="text_secondary">#7AAEC6</color>
-    <color name="text_hint">#2E5070</color>
+    <color name="text_hint">#5A8FAA</color>
 
     <!-- URL bar — midnight ocean -->
     <color name="url_bar_bg">#0C1825</color>
     <color name="url_bar_stroke">#1A3352</color>
     <color name="url_text_color">#E2F0F5</color>
-    <color name="url_hint_color">#2E5070</color>
+    <color name="url_hint_color">#5A8FAA</color>
 
     <!-- Icon chrome -->
     <color name="icon_tint">#8FBDD6</color>

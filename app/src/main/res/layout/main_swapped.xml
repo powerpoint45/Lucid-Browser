@@ -84,4 +84,88 @@
         app:contentInsetLeft="0dp"
         app:contentInsetStart="0dp"/>
 
+    <!-- Full-screen tab grid overview overlay -->
+    <LinearLayout
+        android:id="@+id/tab_overview_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/surface_dark"
+        android:visibility="gone"
+        android:elevation="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="4dp"
+            android:background="@color/surface_card">
+
+            <TextView
+                android:id="@+id/tab_overview_count"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/tab_overview_all_tabs"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text_primary"/>
+
+            <ImageView
+                android:id="@+id/tab_overview_private_toggle"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="11dp"
+                android:src="@drawable/ic_private_tab"
+                android:alpha="0.35"
+                android:contentDescription="@string/tab_overview_toggle_private_desc"/>
+
+            <ImageView
+                android:id="@+id/tab_overview_new"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="11dp"
+                android:src="@drawable/ic_sidebar_add_home"
+                android:contentDescription="@string/tab_overview_new_tab_desc"/>
+
+            <ImageView
+                android:id="@+id/tab_overview_close"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="11dp"
+                android:src="@drawable/btn_toolbar_stop_loading_normal"
+                android:alpha="0.7"
+                android:contentDescription="@string/tab_overview_close_desc"/>
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/url_bar_stroke"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tab_overview_rv"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:clipToPadding="false"/>
+
+    </LinearLayout>
+
 </FrameLayout>

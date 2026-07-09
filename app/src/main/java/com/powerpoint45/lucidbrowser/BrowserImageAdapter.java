@@ -18,15 +18,16 @@ import views.CustomWebView;
 public class BrowserImageAdapter extends BaseAdapter{
 
 	MainActivity activity;
+	private int cachedCount;
+
 	public BrowserImageAdapter(MainActivity c) {
 		activity = c;
-
+		cachedCount = (c.webWindows != null ? c.webWindows.size() : 0) + 1;
     }
-	
+
 	@Override
 	public int getCount() {
-		// TODO Auto-generated method stub
-		return activity.webWindows.size()+1;
+		return cachedCount;
 	}
 
 	@Override
@@ -50,8 +51,10 @@ public class BrowserImageAdapter extends BaseAdapter{
 
 	@Override
 	public void notifyDataSetChanged() {
+		cachedCount = activity.webWindows.size() + 1;
 		super.notifyDataSetChanged();
 		activity.refreshTabs();
+		SetupLayouts.updateSidebarTabCount(activity);
 	}
 
 	@Override
@@ -91,7 +94,7 @@ public class BrowserImageAdapter extends BaseAdapter{
 
 
 		viewHolder.closeButton.setTag(pos);
-		if (pos==activity.webWindows.size()){
+		if (pos >= activity.webWindows.size()){
 			viewHolder.tabIcon.setVisibility(View.VISIBLE);
 			viewHolder.tabStatus.setText(R.string.new_window);
 			viewHolder.closeButton.setVisibility(View.GONE);
@@ -103,16 +106,24 @@ public class BrowserImageAdapter extends BaseAdapter{
 			lp.height = sizePx;
 			viewHolder.tabIcon.setLayoutParams(lp);
 			viewHolder.tabIcon.setBackgroundResource(R.drawable.new_tab_btn_bg);
-			// Mutate so we don't affect other views sharing this drawable
 			GradientDrawable circleBg = (GradientDrawable) viewHolder.tabIcon.getBackground().mutate();
+			int ntTextColor, ntBgColor;
 			if ("w".equals(Properties.sidebarProp.theme)) {
-				circleBg.setColor(Color.WHITE);
+				ntTextColor = Color.BLACK;
+				ntBgColor   = Color.argb(254, 255, 255, 255);
+			} else if ("c".equals(Properties.sidebarProp.theme)) {
+				ntTextColor = Properties.sidebarProp.sideBarTextColor;
+				ntBgColor   = Properties.sidebarProp.sideBarColor;
 			} else {
-				circleBg.setColor(activity.getResources().getColor(R.color.accent_soft));
+				ntTextColor = Color.WHITE;
+				ntBgColor   = Color.argb(254, 17, 17, 17);
 			}
+			circleBg.setColor(ntBgColor);
+			int strokePx = Math.round(1.5f * activity.getResources().getDisplayMetrics().density);
+			circleBg.setStroke(strokePx, ntTextColor);
 			int pad = Math.round(12 * activity.getResources().getDisplayMetrics().density);
 			viewHolder.tabIcon.setPadding(pad, pad, pad, pad);
-			viewHolder.tabIcon.setColorFilter(activity.getResources().getColor(R.color.accent_primary), Mode.SRC_IN);
+			viewHolder.tabIcon.setColorFilter(ntTextColor, Mode.SRC_IN);
 		}
 		else{
 			// Restore to normal tab row dimensions
@@ -124,7 +135,13 @@ public class BrowserImageAdapter extends BaseAdapter{
 			viewHolder.tabIcon.setBackground(null);
 			viewHolder.tabIcon.setPadding(0, 0, 0, 0);
 			viewHolder.tabIcon.clearColorFilter();
-			viewHolder.tabIcon.setVisibility(View.GONE);
+			if (activity.isPrivateMode) {
+				viewHolder.tabIcon.setVisibility(View.VISIBLE);
+				viewHolder.tabIcon.setImageResource(R.drawable.ic_private_tab);
+				viewHolder.tabIcon.setColorFilter(android.graphics.Color.argb(255, 150, 100, 210), Mode.SRC_IN);
+			} else {
+				viewHolder.tabIcon.setVisibility(View.GONE);
+			}
 			viewHolder.closeButton.setVisibility(View.VISIBLE);
 
 
@@ -137,14 +154,14 @@ public class BrowserImageAdapter extends BaseAdapter{
 					&&(WV.getUrl()!=null && !WV.getUrl().startsWith("file:///android_asset/")))
 				//title points to asset home but url is something else
 				viewHolder.tabStatus.setText(WV.getUrl());
-			else if (WV.getUrl()!=null)
+			else if (WV.getUrl()!=null && WV.getTitle()!=null)
 				viewHolder.tabStatus.setText(WV.getTitle());
 			else if (WV.getUrl()!=null && WV.getProgress()!=100)
 				viewHolder.tabStatus.setText(WV.getUrl());
 			else
 				viewHolder.tabStatus.setText("...");
 
-			if (viewHolder.tabStatus.getText().toString()==null || viewHolder.tabStatus.getText().toString().equals(""))
+			if (viewHolder.tabStatus.getText().toString().isEmpty())
 				viewHolder.tabStatus.setText("...");
 			
 			viewHolder.closeButton.setVisibility(View.VISIBLE);

@@ -26,17 +26,19 @@
         <item>@string/sidebar_custom</item>
     </string-array>
 
-    <string-array name="searchengines">
-        <item>@string/engine_ecosia</item>
+   <string-array name="searchengines">
+        <item>@string/engine_duckduckgo</item>
         <item>@string/engine_google</item>
         <item>@string/engine_yahoo</item>
         <item>@string/engine_bing</item>
-        <item>@string/engine_duckduckgo</item>
+        <item>@string/engine_ecosia</item>
         <item>@string/engine_ask</item>
-        <item>@string/engine_ixquick</item>
+        <item>@string/engine_qwant</item>
+        <item>@string/engine_you</item>
         <item>@string/engine_yandex</item>
         <item>@string/engine_baidu</item>
         <item>@string/engine_naver</item>
+        <item>@string/engine_brave</item>
     </string-array>
 
     <string-array name="useragent_modes">

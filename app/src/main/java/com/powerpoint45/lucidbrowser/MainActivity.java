@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.ColorDrawable;
+import android.widget.ArrayAdapter;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -23,8 +25,13 @@ import android.os.Handler;
 import android.os.Message;
 
 import android.preference.PreferenceManager;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.util.Log;
 import android.view.ContextMenu;
 import android.view.ContextMenu.ContextMenuInfo;
@@ -48,6 +55,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ProgressBar;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.appcompat.app.ActionBar;
@@ -64,8 +72,12 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Vector;
+
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import bookmarkModel.Bookmark;
 import bookmarkModel.BookmarksManager;
@@ -104,6 +116,81 @@ public class MainActivity extends BrowserHandler {
 	static Dialog dialog;
 	public static final List<String> consoleLog = new ArrayList<>();
 
+	public boolean isPrivateMode = false;
+	private Vector<CustomWebView> normalWebWindows;
+	private Vector<CustomWebView> privateWebWindows;
+
+	// Tab thumbnail cache for the grid overview
+	final java.util.HashMap<CustomWebView, Bitmap> tabThumbnails = new java.util.HashMap<>();
+	private TabGridAdapter tabGridAdapter;
+	private boolean tabGridShowingPrivate = false;
+	private View privacyCoverView;
+
+	String readerModeOriginalUrl = null;
+	boolean readerModeActive = false;
+	boolean readerModeContentLoading = false;
+
+	// Returns a JS object so evaluateJavascript delivers it unpacked (not double-encoded).
+	// Strict extraction: requires semantic article element + 300 chars (auto-activation only)
+	private static final String READER_EXTRACT_JS =
+		"(function(){" +
+		"var t=document.title||'';" +
+		"var c=document.querySelector('article')" +
+		"||document.querySelector('[itemprop=\"articleBody\"]')" +
+		"||document.querySelector('[role=\"article\"]')" +
+		"||document.querySelector('main article')" +
+		"||document.querySelector('.post-content')" +
+		"||document.querySelector('.entry-content')" +
+		"||document.querySelector('.article-content')" +
+		"||document.querySelector('.story-body')" +
+		"||document.querySelector('.content-body')" +
+		"||document.querySelector('.article-body')" +
+		"||document.querySelector('#article-body');" +
+		"if(!c)return null;" +
+		"var d=c.cloneNode(true);" +
+		"['script','style','nav','header','footer','aside','noscript','iframe','form','button'].forEach(function(n){" +
+		"Array.prototype.forEach.call(d.querySelectorAll(n),function(e){e.parentNode&&e.parentNode.removeChild(e);});});" +
+		"['ad','ads','banner','sidebar','share','social','comment','popup','modal','newsletter','subscribe','related','promo'].forEach(function(k){" +
+		"Array.prototype.forEach.call(d.querySelectorAll('[class*=\"'+k+'\"],[id*=\"'+k+'\"]'),function(e){e.parentNode&&e.parentNode.removeChild(e);});});" +
+		"var imgs=d.getElementsByTagName('img');" +
+		"for(var i=0;i<imgs.length;i++){imgs[i].removeAttribute('width');imgs[i].removeAttribute('height');imgs[i].style.maxWidth='100%';imgs[i].style.height='auto';}" +
+		"var txt=(d.textContent||d.innerText||'').trim();" +
+		"if(txt.length<300)return null;" +
+		"return{title:t,html:d.innerHTML};" +
+		"})();";
+
+	// Lenient extraction: includes main + body fallback (manual toggle)
+	private static final String READER_EXTRACT_JS_MANUAL =
+		"(function(){" +
+		"var t=document.title||'';" +
+		"var c=document.querySelector('article')" +
+		"||document.querySelector('[itemprop=\"articleBody\"]')" +
+		"||document.querySelector('[role=\"article\"]')" +
+		"||document.querySelector('main article')" +
+		"||document.querySelector('main')" +
+		"||document.querySelector('.post-content')" +
+		"||document.querySelector('.entry-content')" +
+		"||document.querySelector('.article-content')" +
+		"||document.querySelector('.story-body')" +
+		"||document.querySelector('.content-body')" +
+		"||document.querySelector('.article-body')" +
+		"||document.querySelector('#article-body')" +
+		"||document.querySelector('#main-content')" +
+		"||document.querySelector('#content')" +
+		"||document.body;" +
+		"if(!c)return null;" +
+		"var d=c.cloneNode(true);" +
+		"['script','style','nav','header','footer','aside','noscript','iframe','form','button'].forEach(function(n){" +
+		"Array.prototype.forEach.call(d.querySelectorAll(n),function(e){e.parentNode&&e.parentNode.removeChild(e);});});" +
+		"['ad','ads','banner','sidebar','share','social','comment','popup','modal','newsletter','subscribe','related','promo'].forEach(function(k){" +
+		"Array.prototype.forEach.call(d.querySelectorAll('[class*=\"'+k+'\"],[id*=\"'+k+'\"]'),function(e){e.parentNode&&e.parentNode.removeChild(e);});});" +
+		"var imgs=d.getElementsByTagName('img');" +
+		"for(var i=0;i<imgs.length;i++){imgs[i].removeAttribute('width');imgs[i].removeAttribute('height');imgs[i].style.maxWidth='100%';imgs[i].style.height='auto';}" +
+		"var txt=(d.textContent||d.innerText||'').trim();" +
+		"if(txt.length<100)return null;" +
+		"return{title:t,html:d.innerHTML};" +
+		"})();";
+
 
 
 	@SuppressLint("InflateParams")
@@ -125,7 +212,9 @@ public class MainActivity extends BrowserHandler {
 
 		webLayout                 = (WebLayoutView) inflater.inflate(R.layout.page_web, null);
 		browserListViewAdapter    = new BrowserImageAdapter(this);
-		webWindows                = new Vector<>();
+		normalWebWindows          = new Vector<>();
+		privateWebWindows         = new Vector<>();
+		webWindows                = normalWebWindows;
 
 
 
@@ -165,6 +254,8 @@ public class MainActivity extends BrowserHandler {
 		if (Properties.appProp.fullscreen)
 			getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
+		setupPrivacyCover();
+
 		tintManager = new SystemBarTintManager(activity);
 
 		SetupLayouts.setuplayouts(activity);
@@ -173,8 +264,8 @@ public class MainActivity extends BrowserHandler {
         if (!globalPrefs.getBoolean("showcased",false))
             new Showcaser(activity, Showcaser.STEP_BROWSER_SIDEBAR);
 
-		//Start loading adBlock Hosts if enabled
-		if (Properties.adBlocking){
+		//Start loading adBlock and tracker hosts if either is enabled
+		if (Properties.adBlocking || Properties.trackerBlocking){
 			new DownloadHostsFileTask(context, false).execute();
 		}
 
@@ -307,7 +398,7 @@ public class MainActivity extends BrowserHandler {
 				((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(0));
 				justAddedWV = true;
 			}
-			browserListViewAdapter.notifyDataSetChanged();
+			notifyTabsChanged();
 		}
 
 		assert webLayout != null;
@@ -345,7 +436,7 @@ public class MainActivity extends BrowserHandler {
 					if (WV.getProgress() != 100)
 						WV.stopLoading();
 					else
-						WV.reload();
+						WV.loadUrl(WV.getUrl());
 
 					Log.d("lbb","refreshed");
 				}
@@ -398,6 +489,12 @@ public class MainActivity extends BrowserHandler {
 			case R.id.browser_open_downloads:
 				startActivity(new Intent(MainActivity.this, DownloadsActivity.class));
 				break;
+			case R.id.browser_open_reading_list:
+				startActivity(new Intent(MainActivity.this, ReadingListActivity.class));
+				break;
+			case R.id.browser_save_to_reading_list:
+				saveToReadingList();
+				break;
 			case R.id.browser_open_bookmarks:
 				Intent i = new Intent(activity, BookmarksActivity.class);
 				Tools.launchIntentForResult(i,v,activity,ActivityIds.REQUEST_PICK_BOOKMARK);
@@ -430,52 +527,43 @@ public class MainActivity extends BrowserHandler {
 			case R.id.reset_homepage:
 				((EditText) dialog.findViewById(R.id.homepage_url)).setText("");
 				break;
-			case R.id.browser_toggle_adblock:
-
-				globalPrefs.edit().putBoolean("useadblocking", !Properties.adBlocking).apply();
-				Properties.adBlocking = !Properties.adBlocking;
-				((ImageView) findViewById(R.id.status_toggle_adblock_icon)).setImageResource(Properties.adBlocking ? R.drawable.circle_green : R.drawable.circle_gray);
-				findViewById(R.id.adblock_icon_overlay_shield_icon).setVisibility(Properties.adBlocking ? View.VISIBLE : View.GONE);
-
-
-
-				if (Properties.adBlocking && Properties.adBlockHosts==null){
-					findViewById(R.id.adblock_icon_overlay_shield_icon).setVisibility(View.GONE);
-
-					((ImageView) findViewById(R.id.status_toggle_adblock_icon)).setImageResource(R.drawable.circle_orange);
-					DownloadHostsFileTask downloadHostsFileTask	= new DownloadHostsFileTask(this, false);
-					downloadHostsFileTask.setDownloadFinishListener(new DownloadHostsFileTask.DownloadFinishListener() {
-						@Override
-						public void onDownloadFinish() {
-							MainActivity.this.runOnUiThread(new Runnable() {
-								@Override
-								public void run() {
-									((ImageView) findViewById(R.id.status_toggle_adblock_icon)).setImageResource(Properties.adBlocking ? R.drawable.circle_green : R.drawable.circle_gray);
-									findViewById(R.id.adblock_icon_overlay_shield_icon).setVisibility(Properties.adBlocking ? View.VISIBLE : View.GONE);
-									//Reload windows
-									for (int I = 0; I < webWindows.size(); I++) {
-										webWindows.get(I).reload();
-									}
-									drawerLayout.closeDrawers();
-								}
-							});
-						}
-					});
-					downloadHostsFileTask.execute();
-				}else {
-					Handler handler = new Handler();
-					Runnable r = new Runnable() {
-						public void run() {
-							drawerLayout.closeDrawers();
-						}
-					};
-					handler.postDelayed(r, 500);
-					//Reload windows
-					for (int I = 0; I < webWindows.size(); I++) {
-						webWindows.get(I).reload();
-					}
+			case R.id.browser_toggle_adblock: {
+				boolean anyWasOn = Properties.adBlocking || Properties.trackerBlocking;
+				boolean newState = !anyWasOn;
+				globalPrefs.edit()
+					.putBoolean("useadblocking", newState)
+					.putBoolean("trackerblocking", newState)
+					.apply();
+				Properties.adBlocking = newState;
+				Properties.trackerBlocking = newState;
+				SetupLayouts.applyAdblockShieldState(newState);
+				if (newState && (Properties.adBlockHosts == null || Properties.trackerHosts == null)) {
+					SetupLayouts.applyAdblockShieldLoading();
+					DownloadHostsFileTask dlTask = new DownloadHostsFileTask(this, false);
+					dlTask.setDownloadFinishListener(() -> MainActivity.this.runOnUiThread(() -> {
+						SetupLayouts.applyAdblockShieldState(Properties.adBlocking || Properties.trackerBlocking);
+						for (int I = 0; I < webWindows.size(); I++) webWindows.get(I).reload();
+						drawerLayout.closeDrawers();
+					}));
+					dlTask.execute();
+				} else {
+					new Handler().postDelayed(() -> drawerLayout.closeDrawers(), 500);
+					for (int I = 0; I < webWindows.size(); I++) webWindows.get(I).reload();
 				}
+				break;
+			}
 
+          case R.id.browser_toggle_load_images:
+				Properties.webpageProp.enableimages = !Properties.webpageProp.enableimages;
+				globalPrefs.edit().putBoolean("enableimages", Properties.webpageProp.enableimages).apply();
+				updateLoadImagesIndicator();
+				for (CustomWebView wv : webWindows) {
+					wv.recomputeEffectiveSettings();
+				}
+				break;
+
+			case R.id.browser_site_settings:
+				showSiteSettingsDialog();
 				break;
 
 			case R.id.browser_user_agent:
@@ -489,8 +577,35 @@ public class MainActivity extends BrowserHandler {
 				Tools.launchIntentForResult(settingsIntent,v,activity,ActivityIds.REQUEST_OPEN_SETTINGS);
 				break;
 
+			case R.id.browser_search_engine:
+				showSearchEngineDialog();
+				break;
+
+			case R.id.browser_color_theme:
+				showThemePickerFromSidebar();
+				break;
+
+			case R.id.browser_toggle_dark_mode:
+				Properties.pageDarkMode = !Properties.pageDarkMode;
+				globalPrefs.edit().putBoolean("page_dark_mode", Properties.pageDarkMode).apply();
+				updateDarkModeIndicator();
+				for (CustomWebView wv : webWindows) wv.recomputeEffectiveSettings();
+				break;
+
 			case R.id.find_exit:
 				SetupLayouts.dismissFindBar(activity);
+				break;
+			case R.id.browser_private_mode:
+				togglePrivateMode();
+				break;
+			case R.id.browser_add_to_home:
+				addToHomeScreen();
+				break;
+			case R.id.browser_print:
+				printCurrentPage();
+				break;
+			case R.id.browser_reader_mode:
+				activateReaderMode();
 				break;
 			case R.id.browser_exit:
 				doExiting();
@@ -572,7 +687,7 @@ public class MainActivity extends BrowserHandler {
 		}
 		webWindows.clear();
 		refreshTabs();
-		browserListViewAdapter.notifyDataSetChanged();
+		notifyTabsChanged();
 	}
 
 
@@ -672,9 +787,11 @@ public class MainActivity extends BrowserHandler {
 				}
 			}
 		}
+		CustomWebView closedWv = webWindows.get(pos);
 		webWindows.set(pos,null);
 		webWindows.remove(pos);
-		browserListViewAdapter.notifyDataSetChanged();
+		removeTabThumbnail(closedWv);
+		notifyTabsChanged();
 	}
 
     /**
@@ -775,7 +892,7 @@ public class MainActivity extends BrowserHandler {
 			((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(webWindows.size() - 1));
 			if (barHolder.findViewById(R.id.browser_searchbar) != null)
 				((EditText) barHolder.findViewById(R.id.browser_searchbar)).setText(url);
-			browserListViewAdapter.notifyDataSetChanged();
+			notifyTabsChanged();
 		}
 	}
 
@@ -827,6 +944,325 @@ public class MainActivity extends BrowserHandler {
 			// Chromium to drop click handling on the second dismiss cycle.
 			((WebView) webView).requestFocus();
 		});
+	}
+
+	private void saveToReadingList() {
+		CustomWebView WV = getFocussedWebView();
+		String url = WV.getUrl();
+		String title = WV.getTitle();
+		if (url == null || url.equals("about:blank")) return;
+		final String fUrl = url;
+		final String fTitle = (title != null && !title.isEmpty()) ? title : url;
+		new Thread(() -> {
+			database.AppDatabase db = database.AppDatabase.getDb(MainActivity.this);
+			database.ReadingListItem existing = db.readingListItemDao().getAll().stream()
+				.filter(item -> item.url.equals(fUrl)).findFirst().orElse(null);
+			if (existing != null) {
+				runOnUiThread(() -> Tools.toastString(R.string.reading_list_already_saved, MainActivity.this));
+				return;
+			}
+			database.ReadingListItem item = new database.ReadingListItem();
+			item.url = fUrl;
+			item.title = fTitle;
+			item.savedTime = String.valueOf(System.currentTimeMillis());
+			db.readingListItemDao().insertAll(item);
+			runOnUiThread(() -> Tools.toastString(R.string.reading_list_saved, MainActivity.this));
+		}).start();
+	}
+
+	private void togglePrivateMode() {
+		isPrivateMode = !isPrivateMode;
+		final boolean targetMode = isPrivateMode;
+
+		// FLAG_SECURE and cookies can be applied immediately — no adapter interaction
+		if (isPrivateMode) {
+			getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+			CookieManager.getInstance().setAcceptCookie(false);
+		} else {
+			getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+			if (privacyCoverView != null) privacyCoverView.setVisibility(View.GONE);
+			CookieManager.getInstance().setAcceptCookie(Properties.webpageProp.enablecookies);
+			CookieManager.getInstance().flush();
+		}
+
+		// Detach current WebView immediately (safe — no adapter count change)
+		final ViewGroup holder = webLayout.findViewById(R.id.webviewholder);
+		holder.removeAllViews();
+
+		// Defer the webWindows swap + adapter notifications to the next frame.
+		// Changing webWindows synchronously alters getCount() mid-draw, causing
+		// HeaderViewListAdapter to map items to wrong footer indices → crash.
+		browserListView.post(() -> {
+			webWindows = targetMode ? privateWebWindows : normalWebWindows;
+
+			if (webWindows.isEmpty()) {
+				openNewTab();
+			} else {
+				int last = webWindows.size() - 1;
+				holder.addView(webWindows.get(last));
+				CustomWebView wv = webLayout.findViewById(R.id.browser_page);
+				if (wv != null) wv.setUrlBarText(wv.getUrl());
+			}
+
+			notifyTabsChanged();
+			updatePrivateModeIndicator();
+			SetupLayouts.updateUAModeLabel(this);
+			SetupLayouts.updateSuggestionsAdapter(this);
+		});
+	}
+
+	private void setupPrivacyCover() {
+		int dp = (int) getResources().getDisplayMetrics().density;
+
+		FrameLayout cover = new FrameLayout(this);
+		cover.setBackgroundColor(Color.BLACK);
+		cover.setVisibility(View.GONE);
+
+		LinearLayout inner = new LinearLayout(this);
+		inner.setOrientation(LinearLayout.VERTICAL);
+		inner.setGravity(android.view.Gravity.CENTER);
+
+		ImageView icon = new ImageView(this);
+		icon.setImageResource(R.drawable.ic_sidebar_private);
+		int iconSize = 56 * dp;
+		LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(iconSize, iconSize);
+		icon.setLayoutParams(iconLp);
+		icon.setColorFilter(Color.WHITE, android.graphics.PorterDuff.Mode.SRC_IN);
+
+		TextView label = new TextView(this);
+		label.setText(R.string.private_mode);
+		label.setTextColor(Color.WHITE);
+		label.setTextSize(18f);
+		label.setPadding(0, 16 * dp, 0, 8 * dp);
+
+		TextView hint = new TextView(this);
+		hint.setText("Tap to continue");
+		hint.setTextColor(0xAAFFFFFF);
+		hint.setTextSize(13f);
+
+		inner.addView(icon);
+		inner.addView(label);
+		inner.addView(hint);
+
+		cover.addView(inner, new FrameLayout.LayoutParams(
+			FrameLayout.LayoutParams.MATCH_PARENT,
+			FrameLayout.LayoutParams.WRAP_CONTENT,
+			android.view.Gravity.CENTER
+		));
+
+		cover.setOnClickListener(v -> cover.setVisibility(View.GONE));
+
+		mainLayout.addView(cover, new FrameLayout.LayoutParams(
+			FrameLayout.LayoutParams.MATCH_PARENT,
+			FrameLayout.LayoutParams.MATCH_PARENT
+		));
+
+		privacyCoverView = cover;
+	}
+
+	private void updatePrivateModeIndicator() {
+		ImageView dot = findViewById(R.id.status_private_mode_icon);
+		if (dot != null)
+			dot.setImageResource(isPrivateMode ? R.drawable.circle_green : R.drawable.circle_gray);
+	}
+
+	private void addToHomeScreen() {
+		CustomWebView wv = webLayout != null ? (CustomWebView) webLayout.findViewById(R.id.browser_page) : null;
+		if (wv == null) return;
+		final String url = wv.getUrl();
+		if (url == null || url.startsWith("file:///android_asset/")) return;
+		final String title = (wv.getTitle() != null && !wv.getTitle().isEmpty()) ? wv.getTitle() : url;
+		final android.graphics.Bitmap favicon = wv.getFavicon();
+
+		// Check whether the page declares a web app manifest
+		wv.evaluateJavascript(
+			"(function(){var l=document.querySelector('link[rel=\"manifest\"]');return l?l.href:'';})()",
+			rawResult -> {
+				String manifestUrl = rawResult != null ? rawResult.replace("\"", "") : "";
+				if (!manifestUrl.isEmpty() && !manifestUrl.equals("null")) {
+					showInstallOrAddDialog(url, title, favicon, manifestUrl);
+				} else {
+					createPinShortcut(url, title, favicon);
+				}
+			});
+	}
+
+	private void showInstallOrAddDialog(String url, String pageTitle, android.graphics.Bitmap favicon, String manifestUrl) {
+		new AlertDialog.Builder(this)
+			.setTitle(R.string.add_to_home_screen)
+			.setMessage("This page supports installation as an app.")
+			.setPositiveButton("Install as App", (d, w) ->
+				fetchManifestAndInstall(url, pageTitle, favicon, manifestUrl))
+			.setNeutralButton("Add Shortcut", (d, w) ->
+				createPinShortcut(url, pageTitle, favicon))
+			.setNegativeButton(android.R.string.cancel, null)
+			.show();
+	}
+
+	private void fetchManifestAndInstall(String url, String fallbackTitle, android.graphics.Bitmap favicon, String manifestUrl) {
+		new Thread(() -> {
+			String appName = fallbackTitle;
+			try {
+				java.net.HttpURLConnection conn =
+					(java.net.HttpURLConnection) new java.net.URL(manifestUrl).openConnection();
+				conn.setConnectTimeout(5000);
+				conn.setReadTimeout(5000);
+				java.io.BufferedReader reader = new java.io.BufferedReader(
+					new java.io.InputStreamReader(conn.getInputStream()));
+				StringBuilder sb = new StringBuilder();
+				String line;
+				while ((line = reader.readLine()) != null) sb.append(line);
+				reader.close();
+				org.json.JSONObject json = new org.json.JSONObject(sb.toString());
+				String name = json.optString("short_name", json.optString("name", ""));
+				if (!name.isEmpty()) appName = name;
+			} catch (Exception ignored) {}
+			final String label = appName;
+			runOnUiThread(() -> createPinShortcut(url, label, favicon));
+		}).start();
+	}
+
+	private void createPinShortcut(String url, String label, android.graphics.Bitmap favicon) {
+		// setClass() is required — setPackage() with ACTION_VIEW fails from the home screen launcher
+		Intent launchIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+		launchIntent.setClass(this, MainActivity.class);
+		launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+
+		androidx.core.graphics.drawable.IconCompat icon;
+		if (favicon != null && !favicon.isRecycled()) {
+			int size = (int) (72 * getResources().getDisplayMetrics().density);
+			android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
+			android.graphics.Canvas canvas = new android.graphics.Canvas(bmp);
+			canvas.drawColor(android.graphics.Color.WHITE);
+			int pad = size / 6;
+			android.graphics.Rect dst = new android.graphics.Rect(pad, pad, size - pad, size - pad);
+			canvas.drawBitmap(favicon, null, dst, null);
+			icon = androidx.core.graphics.drawable.IconCompat.createWithBitmap(bmp);
+		} else {
+			icon = androidx.core.graphics.drawable.IconCompat.createWithResource(this, R.drawable.ic_launcher);
+		}
+
+		String shortLabel = label.length() > 25 ? label.substring(0, 25) : label;
+		androidx.core.content.pm.ShortcutInfoCompat shortcut =
+			new androidx.core.content.pm.ShortcutInfoCompat.Builder(this, url)
+				.setShortLabel(shortLabel)
+				.setLongLabel(label)
+				.setIcon(icon)
+				.setIntent(launchIntent)
+				.build();
+
+		if (androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported(this)) {
+			androidx.core.content.pm.ShortcutManagerCompat.requestPinShortcut(this, shortcut, null);
+		} else {
+			android.widget.Toast.makeText(this, "Home screen pinning not supported on this device",
+				android.widget.Toast.LENGTH_SHORT).show();
+		}
+	}
+
+	private void printCurrentPage() {
+		CustomWebView wv = webLayout.findViewById(R.id.browser_page);
+		if (wv == null) return;
+		PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
+		if (pm == null) return;
+		String jobName = wv.getTitle() != null ? wv.getTitle() : "Web Page";
+		pm.print(jobName, wv.createPrintDocumentAdapter(jobName), new PrintAttributes.Builder().build());
+	}
+
+	public void activateReaderMode() {
+		activateReaderMode(false);
+	}
+
+	void activateReaderMode(boolean strict) {
+		CustomWebView wv = webLayout.findViewById(R.id.browser_page);
+		if (wv == null) return;
+
+		if (readerModeOriginalUrl != null) {
+			String url = readerModeOriginalUrl;
+			readerModeOriginalUrl = null;
+			readerModeActive = false;
+			updateReaderModeIndicator();
+			wv.loadUrl(url);
+			return;
+		}
+
+		String originalUrl = wv.getUrl();
+		if (originalUrl == null || originalUrl.equals("about:blank")) originalUrl = wv.lastValidUrl;
+		if (originalUrl == null) return;
+		final String finalUrl = originalUrl;
+		readerModeOriginalUrl = finalUrl;
+
+		String js = strict ? READER_EXTRACT_JS : READER_EXTRACT_JS_MANUAL;
+		wv.evaluateJavascript(js, value -> runOnUiThread(() -> {
+			if (value == null || value.equals("null")) {
+				readerModeOriginalUrl = null;
+				if (!strict) Tools.toastString(R.string.reader_mode_no_content, MainActivity.this);
+				return;
+			}
+			try {
+				org.json.JSONObject obj = new org.json.JSONObject(value);
+				String title = obj.optString("title", "");
+				String html  = obj.optString("html", "");
+				readerModeContentLoading = true;
+				wv.loadDataWithBaseURL(finalUrl, buildReaderHtml(title, html), "text/html", "UTF-8", null);
+				readerModeActive = true;
+				updateReaderModeIndicator();
+			} catch (Exception e) {
+				readerModeOriginalUrl = null;
+			}
+		}));
+	}
+
+	private void applyReaderModeChange(CustomWebView wv, boolean wantReader) {
+		if (wantReader && !readerModeActive) {
+			activateReaderMode(false);
+		} else if (!wantReader && readerModeActive) {
+			activateReaderMode(false);
+		} else if (!readerModeActive) {
+			// No reader mode state change — reload so other settings (dark mode, images, JS) take effect
+			String reloadUrl = wv.getUrl();
+			if (reloadUrl == null || reloadUrl.isEmpty() || reloadUrl.equals("about:blank")) {
+				reloadUrl = wv.lastValidUrl;
+			}
+			if (reloadUrl != null && !reloadUrl.startsWith("file://") && !reloadUrl.startsWith("about:")) {
+				wv.loadUrl(reloadUrl);
+			}
+		}
+		// If wantReader && readerModeActive: settings already applied to WebView, no reload needed
+	}
+
+	private String buildReaderHtml(String title, String html) {
+		String t = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+		return "<!DOCTYPE html><html><head>" +
+			"<meta charset='utf-8'>" +
+			"<meta name='viewport' content='width=device-width,initial-scale=1,user-scalable=yes,minimum-scale=0.25,maximum-scale=10'>" +
+			"<style>" +
+			":root{--bg:#fafafa;--text:#222;--link:#1565c0;--border:#ddd;--subtle:#666;--code-bg:#f0f0f0}" +
+			"@media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--text:#e5e5ea;--link:#64b5f6;--border:#3a3a3c;--subtle:#8e8e93;--code-bg:#2c2c2e}}" +
+			"body{font-family:Georgia,'Times New Roman',serif;max-width:700px;margin:0 auto;" +
+			"padding:0 20px 80px;line-height:1.8;font-size:18px;color:var(--text);background:var(--bg)}" +
+			".reader-bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);" +
+			"padding:10px 0;margin-bottom:20px;display:flex;align-items:center;gap:12px}" +
+			".reader-exit{font-size:14px;color:var(--link);text-decoration:none;padding:5px 12px;" +
+			"border:1px solid var(--link);border-radius:6px;white-space:nowrap;flex-shrink:0}" +
+			".reader-site{font-size:12px;color:var(--subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+			"h1.reader-title{font-size:1.7em;line-height:1.3;margin:0 0 1em;" +
+			"border-bottom:1px solid var(--border);padding-bottom:0.5em;color:var(--text)}" +
+			"h1,h2,h3,h4,h5,h6{line-height:1.3;color:var(--text)}" +
+			"img{max-width:100%;height:auto!important;display:block;margin:1em auto}" +
+			"a{color:var(--link)}" +
+			"p{margin:0 0 1em}" +
+			"blockquote{border-left:3px solid var(--border);margin:1em 0;padding:0 1em;color:var(--subtle)}" +
+			"pre,code{font-family:monospace;background:var(--code-bg);padding:2px 5px;border-radius:3px;font-size:0.9em}" +
+			"pre{padding:12px;overflow-x:auto;white-space:pre-wrap}" +
+			"table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--border);padding:6px}" +
+			"</style></head><body>" +
+			"<div class='reader-bar'>" +
+			"<a href='reader_exit:' class='reader-exit'>&#8592; Exit</a>" +
+			"<span class='reader-site'>" + t + "</span>" +
+			"</div>" +
+			"<h1 class='reader-title'>" + t + "</h1>" +
+			html +
+			"</body></html>";
 	}
 
 	@Override
@@ -1007,7 +1443,7 @@ public class MainActivity extends BrowserHandler {
 				((ViewGroup) webLayout.findViewById(R.id.webviewholder)).removeAllViews();
 				((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(webWindows.size() - 1));
 				((EditText) barHolder.findViewById(R.id.browser_searchbar)).setText("...");
-				browserListViewAdapter.notifyDataSetChanged();
+				notifyTabsChanged();
 				if (activity.barHolder.findViewById(R.id.browser_searchbar) !=null)
 					activity.barHolder.findViewById(R.id.browser_searchbar).clearFocus();
 				break;
@@ -1051,6 +1487,12 @@ public class MainActivity extends BrowserHandler {
 
 	public void backPressed(){
 		Log.d("LB", "backPressed");
+		// Dismiss tab grid overview first if visible
+		View overlay = mainLayout.findViewById(R.id.tab_overview_overlay);
+		if (overlay != null && overlay.getVisibility() == View.VISIBLE) {
+			hideTabOverview();
+			return;
+		}
 		CustomWebView WV = webLayout.findViewById(R.id.browser_page);
 
 		if (WV!=null && WV.isVideoPlaying()) {
@@ -1116,7 +1558,7 @@ public class MainActivity extends BrowserHandler {
 
 		// Notify UI so the ListView and chip strip don't crash on the next frame
 		refreshTabs();
-		browserListViewAdapter.notifyDataSetChanged();
+		notifyTabsChanged();
 
 		// Clear browser-level storage
 		try { WebViewDatabase.getInstance(activity).clearFormData(); } catch (Exception ignored) {}
@@ -1151,7 +1593,7 @@ public class MainActivity extends BrowserHandler {
 //				CustomWebView wv = new CustomWebView(MainActivity.this, "na");
 //				wv.restoreState(mainBundle.getBundle("WV"+I));
 //				webWindows.add(wv);
-//                browserListViewAdapter.notifyDataSetChanged();
+//                notifyTabsChanged();
 //            }
 //            ((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(tabNumber));
 //        }else{//If no InstanceState is found, just add a single page
@@ -1160,16 +1602,44 @@ public class MainActivity extends BrowserHandler {
 //					!getIntent().getAction().equals(Intent.ACTION_VIEW)){//if page was requested from a different app, do not load home page
 //                webWindows.add(new CustomWebView(MainActivity.this, null));
 //                ((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(0));
-//                browserListViewAdapter.notifyDataSetChanged();
+//                notifyTabsChanged();
 //            }
 //        }
 //    }
 
 	 @Override
 	 public void onPause(){
-	 	//BookmarksActivity.bookmarksMgr.saveBookmarksManager();
 	 	super.onPause();
+		if (isPrivateMode && privacyCoverView != null) {
+			privacyCoverView.setVisibility(View.VISIBLE);
+		}
 	 }
+
+	@Override
+	protected void onResume() {
+		super.onResume();
+		if (isPrivateMode && privacyCoverView != null && privacyCoverView.getVisibility() == View.VISIBLE) {
+			final String home = prefs.getString("setbrowserhome", Properties.webpageProp.assetHomePage);
+			privacyCoverView.post(() -> {
+				if (webWindows.isEmpty()) {
+					openNewTab();
+				} else {
+					// Ensure the WebView is in the holder (it may have been removed if the holder was rebuilt)
+					ViewGroup holder = webLayout != null ? (ViewGroup) webLayout.findViewById(R.id.webviewholder) : null;
+					if (holder != null && holder.getChildCount() == 0) {
+						holder.addView(webWindows.get(webWindows.size() - 1));
+					}
+					CustomWebView wv = webLayout != null ? (CustomWebView) webLayout.findViewById(R.id.browser_page) : null;
+					if (wv == null) wv = webWindows.get(webWindows.size() - 1);
+					wv.loadUrl(home);
+					// Clear URL bar directly — bypasses the WV.equals(this) guard in setUrlBarText
+					EditText searchBar = barHolder != null ? (EditText) barHolder.findViewById(R.id.browser_searchbar) : null;
+					if (searchBar != null) searchBar.setText("");
+				}
+				privacyCoverView.setVisibility(View.GONE);
+			});
+		}
+	}
 
 	@Override
  	public void onStop(){
@@ -1203,7 +1673,7 @@ public class MainActivity extends BrowserHandler {
 					SetupLayouts.setBarColors(activity);
 					if (webWindows.size() > 0)
 						webWindows.get(getTabNumber()).setUrlBarText(webWindows.get(getTabNumber()).getUrl());
-					browserListViewAdapter.notifyDataSetChanged();
+					notifyTabsChanged();
 					actionBarControls.show();
 				}
 
@@ -1267,24 +1737,29 @@ public class MainActivity extends BrowserHandler {
          Bundle mainBundle = new Bundle();
          if (Properties.webpageProp.closetabsonexit && isFinishing()){
              new BundleManager(activity).saveToPreferences(new Bundle());
-         } else{
-			 CustomWebView WV = webLayout.findViewById(R.id.browser_page);
-             int tabNumber = getTabNumber();
-             mainBundle.putInt("numtabs",webWindows.size());
-
-			 if (tabNumber==-1)
-				 tabNumber = 0;
+         } else {
+			 // Always save NORMAL tabs — private tabs are never persisted
+			 int tabNumber = isPrivateMode ? 0 : getTabNumber();
+			 if (tabNumber == -1) tabNumber = 0;
+			 mainBundle.putInt("numtabs", normalWebWindows.size());
 			 mainBundle.putInt("tabnumber", tabNumber);
-
-			 if (WV!=null)
-				 for (int I=0;I<webWindows.size();I++){
-					 Bundle bundle = new Bundle();
-					 webWindows.get(I).saveState(bundle);
-					 mainBundle.putBundle("WV"+I,bundle);
-				 }
-
+			 for (int I = 0; I < normalWebWindows.size(); I++) {
+				 Bundle bundle = new Bundle();
+				 normalWebWindows.get(I).saveState(bundle);
+				 mainBundle.putBundle("WV" + I, bundle);
+			 }
 			 new BundleManager(activity).saveToPreferences(mainBundle);
          }
+
+		 // Destroy private tabs only when actually exiting — backgrounding preserves them so
+		 // the user can resume their private session.
+		 if (isFinishing()) {
+			 for (CustomWebView wv : privateWebWindows) {
+				 try { wv.stopLoading(); wv.clearHistory(); wv.clearCache(true); wv.destroy(); }
+				 catch (Exception ignored) {}
+			 }
+			 privateWebWindows.clear();
+		 }
     }
 
 	/**
@@ -1321,6 +1796,164 @@ public class MainActivity extends BrowserHandler {
 
 
 
+	private void notifyTabsChanged() {
+		browserListView.post(() -> browserListViewAdapter.notifyDataSetChanged());
+		SetupLayouts.updateSidebarTabCount(this);
+	}
+
+	// --- Tab thumbnail capture ---
+
+	void captureCurrentTabThumbnail() {
+		CustomWebView wv = getFocussedWebView();
+		if (wv == null || wv.getWidth() <= 0 || wv.getHeight() <= 0) return;
+		try {
+			int w = wv.getWidth();
+			int h = wv.getHeight();
+			float scale = Math.min(420f / w, 300f / h);
+			int bw = Math.max(1, (int)(w * scale));
+			int bh = Math.max(1, (int)(h * scale));
+			Bitmap bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.RGB_565);
+			android.graphics.Canvas canvas = new android.graphics.Canvas(bmp);
+			canvas.scale(scale, scale);
+			wv.draw(canvas);
+			Bitmap old = tabThumbnails.put(wv, bmp);
+			if (old != null && !old.isRecycled()) old.recycle();
+		} catch (Exception ignored) {}
+	}
+
+	void removeTabThumbnail(CustomWebView wv) {
+		Bitmap bmp = tabThumbnails.remove(wv);
+		if (bmp != null && !bmp.isRecycled()) bmp.recycle();
+	}
+
+	// --- Tab grid overview ---
+
+	public void showTabOverview() {
+		captureCurrentTabThumbnail();
+
+		View overlay = mainLayout.findViewById(R.id.tab_overview_overlay);
+		if (overlay == null) return;
+
+		if (drawerLayout.isDrawerOpen(browserListView))
+			drawerLayout.closeDrawer(browserListView);
+
+		tabGridShowingPrivate = isPrivateMode;
+		rebuildTabGrid();
+		overlay.setVisibility(View.VISIBLE);
+	}
+
+	private void rebuildTabGrid() {
+		View overlay = mainLayout.findViewById(R.id.tab_overview_overlay);
+		if (overlay == null) return;
+		androidx.recyclerview.widget.RecyclerView rv = mainLayout.findViewById(R.id.tab_overview_rv);
+
+		Vector<CustomWebView> gridSource = tabGridShowingPrivate ? privateWebWindows : normalWebWindows;
+		int activeIndex = tabGridShowingPrivate == isPrivateMode ? getTabNumber() : -1;
+
+		List<CustomWebView> tabs = new ArrayList<>(gridSource);
+		tabGridAdapter = new TabGridAdapter(tabs, tabThumbnails, activeIndex, tabGridShowingPrivate,
+			new TabGridAdapter.Listener() {
+				@Override
+				public void onTabClicked(int position) {
+					Vector<CustomWebView> src = tabGridShowingPrivate ? privateWebWindows : normalWebWindows;
+					final CustomWebView targetWv = (position >= 0 && position < src.size()) ? src.get(position) : null;
+					hideTabOverview();
+					if (targetWv == null) return;
+
+					if (tabGridShowingPrivate != isPrivateMode) {
+						togglePrivateMode();
+						browserListView.post(() -> {
+							int idx = webWindows.indexOf(targetWv);
+							if (idx >= 0) {
+								((ViewGroup) webLayout.findViewById(R.id.webviewholder)).removeAllViews();
+								((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(idx));
+								refreshURLBar();
+								browserListViewAdapter.notifyDataSetChanged();
+							}
+						});
+					} else if (position >= 0 && position < webWindows.size()) {
+						((ViewGroup) webLayout.findViewById(R.id.webviewholder)).removeAllViews();
+						((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(position));
+						refreshURLBar();
+						browserListViewAdapter.notifyDataSetChanged();
+					}
+				}
+
+				@Override
+				public void onTabClosed(int position) {
+					Vector<CustomWebView> src = tabGridShowingPrivate ? privateWebWindows : normalWebWindows;
+					if (position < 0 || position >= src.size()) return;
+					CustomWebView closedWv = src.get(position);
+					tabGridAdapter.removeAt(position);
+					if (tabGridShowingPrivate == isPrivateMode) {
+						// closeTab handles thumbnail removal and WebView destruction internally
+						closeTab(position);
+					} else {
+						// Closing a tab from the inactive mode — must destroy manually
+						removeTabThumbnail(closedWv);
+						closedWv.stopLoading();
+						closedWv.loadUrl("about:blank");
+						closedWv.destroy();
+						src.remove(position);
+					}
+					updateTabOverviewCount();
+					if (gridSource.isEmpty()) hideTabOverview();
+				}
+			});
+
+		if (rv.getLayoutManager() == null) {
+			rv.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(this, 2));
+		}
+		rv.setAdapter(tabGridAdapter);
+
+		updateTabOverviewCount();
+
+		// Private toggle button: dim when showing normal, highlight when showing private
+		ImageView privateTgl = mainLayout.findViewById(R.id.tab_overview_private_toggle);
+		if (privateTgl != null) {
+			privateTgl.setAlpha(tabGridShowingPrivate ? 1.0f : 0.35f);
+			if (tabGridShowingPrivate) {
+				privateTgl.setColorFilter(android.graphics.Color.argb(255, 150, 100, 210),
+					android.graphics.PorterDuff.Mode.SRC_IN);
+			} else {
+				privateTgl.clearColorFilter();
+			}
+			privateTgl.setOnClickListener(v -> {
+				tabGridShowingPrivate = !tabGridShowingPrivate;
+				rebuildTabGrid();
+			});
+		}
+
+		mainLayout.findViewById(R.id.tab_overview_close).setOnClickListener(v -> hideTabOverview());
+		mainLayout.findViewById(R.id.tab_overview_new).setOnClickListener(v -> {
+			boolean openPrivate = tabGridShowingPrivate;
+			hideTabOverview();
+			if (openPrivate != isPrivateMode) {
+				togglePrivateMode();
+				browserListView.post(this::openNewTab);
+			} else {
+				openNewTab();
+			}
+		});
+	}
+
+	private void updateTabOverviewCount() {
+		TextView countTv = mainLayout.findViewById(R.id.tab_overview_count);
+		if (countTv == null) return;
+		Vector<CustomWebView> src = tabGridShowingPrivate ? privateWebWindows : normalWebWindows;
+		int n = src.size();
+		String label = tabGridShowingPrivate
+			? getString(R.string.tab_overview_private_tabs)
+			: getResources().getQuantityString(R.plurals.tab_count_plural, n, n);
+		countTv.setText(tabGridShowingPrivate ? label + " (" + n + ")" : label);
+	}
+
+	public void hideTabOverview() {
+		View overlay = mainLayout.findViewById(R.id.tab_overview_overlay);
+		if (overlay != null) overlay.setVisibility(View.GONE);
+		tabGridAdapter = null;
+	}
+
 	public void refreshTabs() {
 		if (Properties.appProp.useQuickTabs) {
 			tabsChipGroup.removeAllViews();
@@ -1351,7 +1984,7 @@ public class MainActivity extends BrowserHandler {
 							CustomWebView moved = webWindows.remove(fromIndex);
 							webWindows.add(toIndex, moved);
 							refreshTabs();
-							browserListViewAdapter.notifyDataSetChanged();
+							notifyTabsChanged();
 							switchToTab(toIndex);
 						}
 						return true;
@@ -1454,15 +2087,22 @@ public class MainActivity extends BrowserHandler {
 		chip.setTag(index);
 		chip.setFocusable(true);
 
-		// Set the background color of the chip
-		int tabChipBg = Properties.appProp.darkTheme
-				? Properties.appProp.urlBarColor
-				: Color.WHITE;
-		chip.setChipBackgroundColor(ColorStateList.valueOf(tabChipBg));
-
-		// Set the text and close icon color of the chip
-		chip.setTextColor(Properties.appProp.primaryIntColor);
-		chip.setCloseIconTint(ColorStateList.valueOf(Properties.appProp.primaryIntColor));
+		if (isPrivateMode) {
+			chip.setChipBackgroundColor(ColorStateList.valueOf(Color.argb(255, 55, 20, 90)));
+			chip.setTextColor(Color.WHITE);
+			chip.setCloseIconTint(ColorStateList.valueOf(Color.WHITE));
+			chip.setChipIconResource(R.drawable.ic_private_tab);
+			chip.setChipIconVisible(true);
+			chip.setChipIconTint(ColorStateList.valueOf(Color.WHITE));
+			chip.setChipIconSize(Properties.numToDp(14, this));
+		} else {
+			int tabChipBg = Properties.appProp.darkTheme
+					? Properties.appProp.urlBarColor
+					: Color.WHITE;
+			chip.setChipBackgroundColor(ColorStateList.valueOf(tabChipBg));
+			chip.setTextColor(Properties.appProp.primaryIntColor);
+			chip.setCloseIconTint(ColorStateList.valueOf(Properties.appProp.primaryIntColor));
+		}
 
 		chip.setOnClickListener(new OnClickListener() {
 			@Override
@@ -1493,6 +2133,7 @@ public class MainActivity extends BrowserHandler {
 	}
 
 	private void switchToTab(int position) {
+		captureCurrentTabThumbnail();
 		((ViewGroup) webLayout.findViewById(R.id.webviewholder)).removeAllViews();
 		((ViewGroup) webLayout.findViewById(R.id.webviewholder)).addView(webWindows.get(position));
 		CustomWebView WV = webLayout.findViewById(R.id.browser_page);
@@ -1531,6 +2172,14 @@ public class MainActivity extends BrowserHandler {
 
 
 	private void showUserAgentDialog() {
+		final String[] presetKeys = {
+			"chrome_windows","firefox_windows","safari_macos","chrome_macos","firefox_macos",
+			"chrome_linux","firefox_linux","chrome_ios","safari_ios",
+			"chrome_android","firefox_android","safari_iphone"
+		};
+		final int privateIndex = 2 + presetKeys.length;     // 14
+		final int customIndex  = 2 + presetKeys.length + 1; // 15
+
 		String[] labels = {
 			getString(R.string.user_agent_mode_auto),
 			getString(R.string.user_agent_mode_desktop),
@@ -1546,25 +2195,24 @@ public class MainActivity extends BrowserHandler {
 			getString(R.string.ua_preset_chrome_android),
 			getString(R.string.ua_preset_firefox_android),
 			getString(R.string.ua_preset_safari_iphone),
+			getString(R.string.user_agent_mode_private),
 			getString(R.string.user_agent_mode_custom) + "…",
 		};
-		final String[] presetKeys = {
-			"chrome_windows","firefox_windows","safari_macos","chrome_macos","firefox_macos",
-			"chrome_linux","firefox_linux","chrome_ios","safari_ios",
-			"chrome_android","firefox_android","safari_iphone"
-		};
-		final int customIndex = 2 + presetKeys.length; // 14
 
 		int checked = 0;
-		String mode = Properties.webpageProp.user_agent_mode;
-		if ("desktop".equals(mode)) {
-			checked = 1;
-		} else if ("preset".equals(mode)) {
-			for (int i = 0; i < presetKeys.length; i++) {
-				if (presetKeys[i].equals(Properties.webpageProp.user_agent_preset)) { checked = i + 2; break; }
+		if (isPrivateMode) {
+			checked = privateIndex;
+		} else {
+			String mode = Properties.webpageProp.user_agent_mode;
+			if ("desktop".equals(mode)) {
+				checked = 1;
+			} else if ("preset".equals(mode)) {
+				for (int i = 0; i < presetKeys.length; i++) {
+					if (presetKeys[i].equals(Properties.webpageProp.user_agent_preset)) { checked = i + 2; break; }
+				}
+			} else if ("custom".equals(mode)) {
+				checked = customIndex;
 			}
-		} else if ("custom".equals(mode)) {
-			checked = customIndex;
 		}
 
 		int dp8 = (int)(8 * getResources().getDisplayMetrics().density);
@@ -1588,7 +2236,7 @@ public class MainActivity extends BrowserHandler {
 		uaPreviewTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
 		uaPreviewTv.setPadding(0, dp8, 0, 0);
 		uaPreviewTv.setTextColor(Properties.appProp.darkTheme ? 0xBBFFFFFF : 0xBB000000);
-		uaPreviewTv.setText(getFullUAForIndex(checked, presetKeys, customIndex));
+		uaPreviewTv.setText(getFullUAForIndex(checked, presetKeys, privateIndex, customIndex));
 		titleLayout.addView(uaPreviewTv);
 
 		final int[] selectedIndex = {checked};
@@ -1597,7 +2245,7 @@ public class MainActivity extends BrowserHandler {
 			.setCustomTitle(titleLayout)
 			.setSingleChoiceItems(labels, checked, (dialog, which) -> {
 				selectedIndex[0] = which;
-				uaPreviewTv.setText(getFullUAForIndex(which, presetKeys, customIndex));
+				uaPreviewTv.setText(getFullUAForIndex(which, presetKeys, privateIndex, customIndex));
 			})
 			.setPositiveButton(android.R.string.ok, (dialog, which) -> {
 				int sel = selectedIndex[0];
@@ -1605,8 +2253,11 @@ public class MainActivity extends BrowserHandler {
 					applyUASelection("auto", null);
 				} else if (sel == 1) {
 					applyUASelection("desktop", null);
-				} else if (sel >= 2 && sel < customIndex) {
+				} else if (sel >= 2 && sel < privateIndex) {
 					applyUASelection("preset", presetKeys[sel - 2]);
+				} else if (sel == privateIndex) {
+					// Private UA — enable private mode if not already active
+					if (!isPrivateMode) togglePrivateMode();
 				} else {
 					showCustomUAInput();
 				}
@@ -1616,7 +2267,7 @@ public class MainActivity extends BrowserHandler {
 	}
 
 	@SuppressLint("NewApi")
-	private String getFullUAForIndex(int index, String[] presetKeys, int customIndex) {
+	private String getFullUAForIndex(int index, String[] presetKeys, int privateIndex, int customIndex) {
 		if (index == 0) {
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
 				return android.webkit.WebSettings.getDefaultUserAgent(this);
@@ -1631,8 +2282,10 @@ public class MainActivity extends BrowserHandler {
 			} catch (Exception e) {
 				return orig;
 			}
-		} else if (index >= 2 && index < customIndex) {
+		} else if (index >= 2 && index < privateIndex) {
 			return Properties.getPresetUserAgent(presetKeys[index - 2]);
+		} else if (index == privateIndex) {
+			return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
 		} else {
 			String custom = Properties.webpageProp.user_agent_custom;
 			return custom != null ? custom : "";
@@ -1688,47 +2341,634 @@ public class MainActivity extends BrowserHandler {
 	}
 
 	private void showErrorConsole() {
-		int dp12 = (int)(12 * getResources().getDisplayMetrics().density);
+		float density = getResources().getDisplayMetrics().density;
+		int dp8  = (int)(8  * density);
+		int dp12 = (int)(12 * density);
+		int dp16 = (int)(16 * density);
+		int dp40 = (int)(40 * density);
+
+		int bgColor     = 0xFF1A1A2E;
+		int inputBg     = 0xFF16213E;
+		int dividerColor= 0xFF0F3460;
+		int promptColor = 0xFF50FA7B;
+
+		// Root layout
+		LinearLayout root = new LinearLayout(this);
+		root.setOrientation(LinearLayout.VERTICAL);
+		root.setBackgroundColor(bgColor);
+
+		// Log output
 		ScrollView sv = new ScrollView(this);
+		sv.setBackgroundColor(bgColor);
 		final TextView tv = new TextView(this);
 		tv.setTypeface(Typeface.MONOSPACE);
 		tv.setTextSize(11f);
+		tv.setTextColor(0xFFE0E0E0);
 		tv.setPadding(dp12, dp12, dp12, dp12);
+		tv.setLineSpacing(density * 2, 1f);
 		updateConsoleText(tv);
 		sv.addView(tv);
 
+		LinearLayout.LayoutParams svParams = new LinearLayout.LayoutParams(
+			LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+		root.addView(sv, svParams);
+
+		// Divider
+		View divider = new View(this);
+		divider.setBackgroundColor(dividerColor);
+		root.addView(divider, new LinearLayout.LayoutParams(
+			LinearLayout.LayoutParams.MATCH_PARENT, (int)density));
+
+		// Input row
+		LinearLayout inputRow = new LinearLayout(this);
+		inputRow.setOrientation(LinearLayout.HORIZONTAL);
+		inputRow.setBackgroundColor(inputBg);
+		inputRow.setGravity(Gravity.CENTER_VERTICAL);
+		inputRow.setPadding(dp8, dp8, dp8, dp8);
+
+		TextView prompt = new TextView(this);
+		prompt.setText("›");
+		prompt.setTypeface(Typeface.MONOSPACE);
+		prompt.setTextSize(18f);
+		prompt.setTextColor(promptColor);
+		prompt.setPadding(dp8, 0, dp8, 0);
+		inputRow.addView(prompt);
+
+		EditText jsInput = new EditText(this);
+		jsInput.setTypeface(Typeface.MONOSPACE);
+		jsInput.setTextSize(12f);
+		jsInput.setTextColor(0xFFE0E0E0);
+		jsInput.setHintTextColor(0xFF6272A4);
+		jsInput.setHint("JavaScript expression…");
+		jsInput.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+		jsInput.setSingleLine(false);
+		jsInput.setMaxLines(3);
+		jsInput.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_ENTER_ACTION);
+		inputRow.addView(jsInput, new LinearLayout.LayoutParams(0,
+			LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+		TextView runBtn = new TextView(this);
+		runBtn.setText("▶");
+		runBtn.setTextSize(16f);
+		runBtn.setTextColor(promptColor);
+		runBtn.setPadding(dp12, dp8, dp8, dp8);
+		runBtn.setTypeface(null, Typeface.BOLD);
+		inputRow.addView(runBtn);
+
+		root.addView(inputRow, new LinearLayout.LayoutParams(
+			LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
 		AlertDialog d = new AlertDialog.Builder(this)
-			.setTitle(R.string.error_console_title)
-			.setView(sv)
+			.setTitle("JavaScript Console")
+			.setView(root)
 			.setNeutralButton(R.string.clear_all, null)
 			.setPositiveButton(android.R.string.ok, null)
 			.create();
+
+		Runnable scrollToBottom = () -> sv.post(() -> sv.fullScroll(ScrollView.FOCUS_DOWN));
+
+		Runnable runJs = () -> {
+			String code = jsInput.getText().toString().trim();
+			if (code.isEmpty()) return;
+			CustomWebView wv = webLayout != null ? webLayout.findViewById(R.id.browser_page) : null;
+			if (wv == null) return;
+			String displayCode = code.length() > 80 ? code.substring(0, 77) + "…" : code;
+			consoleLog.add("[>] " + displayCode);
+			updateConsoleText(tv);
+			scrollToBottom.run();
+			wv.evaluateJavascript(code, result -> runOnUiThread(() -> {
+				if (result != null && !result.equals("null")) {
+					consoleLog.add("[<] " + result);
+				} else {
+					consoleLog.add("[<] undefined");
+				}
+				updateConsoleText(tv);
+				scrollToBottom.run();
+			}));
+			jsInput.setText("");
+		};
+
+		jsInput.setOnEditorActionListener((v, actionId, event) -> {
+			if (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+					&& event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
+				runJs.run();
+				return true;
+			}
+			return false;
+		});
+		runBtn.setOnClickListener(v -> runJs.run());
+
 		d.setOnShowListener(di -> {
 			d.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(vv -> {
 				consoleLog.clear();
 				updateConsoleText(tv);
 			});
-			sv.post(() -> sv.fullScroll(ScrollView.FOCUS_DOWN));
+			scrollToBottom.run();
 		});
 		d.show();
+		if (d.getWindow() != null)
+			d.getWindow().setBackgroundDrawable(new ColorDrawable(0xFF1A1A2E));
 	}
 
 	private void updateConsoleText(TextView tv) {
 		if (consoleLog.isEmpty()) {
 			tv.setText(getString(R.string.console_no_output));
-		} else {
-			StringBuilder sb = new StringBuilder();
-			for (String entry : consoleLog) {
-				sb.append(entry).append("\n\n");
+			return;
+		}
+		SpannableStringBuilder sb = new SpannableStringBuilder();
+		for (int i = 0; i < consoleLog.size(); i++) {
+			String entry = consoleLog.get(i);
+			int start = sb.length();
+			sb.append(entry);
+			int color;
+			if      (entry.startsWith("[E]")) color = 0xFFFF5555;
+			else if (entry.startsWith("[W]")) color = 0xFFFFB86C;
+			else if (entry.startsWith("[>]")) color = 0xFF8BE9FD;
+			else if (entry.startsWith("[<]")) color = 0xFF50FA7B;
+			else if (entry.startsWith("[D]")) color = 0xFF6272A4;
+			else                              color = 0xFFE0E0E0;
+			sb.setSpan(new ForegroundColorSpan(color), start, sb.length(),
+				android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+			if (i < consoleLog.size() - 1) sb.append("\n\n");
+		}
+		tv.setText(sb);
+	}
+
+	public String getCurrentSearchEngineName() {
+		String[] keys   = getResources().getStringArray(R.array.searchengines_values);
+		String[] names  = getResources().getStringArray(R.array.searchengines);
+		String current  = globalPrefs.getString("setsearchengine", "d");
+		for (int i = 0; i < keys.length; i++) {
+			if (keys[i].equals(current)) return names[i];
+		}
+		return current;
+	}
+
+	public void updateSearchEngineLabel() {
+		View footer = browserListView.getFooterViewsCount() > 0
+				? browserListView.getChildAt(browserListView.getChildCount() - 1) : null;
+		if (footer != null) {
+			TextView label = footer.findViewById(R.id.search_engine_current_label);
+			if (label != null) label.setText(getCurrentSearchEngineName());
+		}
+	}
+
+	public void refreshSearchEngineQuickLabel() {
+		if (browserBar == null) return;
+		TextView btn = browserBar.findViewById(R.id.browser_search_engine_quick);
+		if (btn == null) return;
+		btn.setText(getSearchEngineShortLabel());
+	}
+
+	private String getSearchEngineShortLabel() {
+		String key = globalPrefs.getString("setsearchengine", "d");
+		switch (key) {
+			case "g":  return "G";
+			case "d":  return "DDG";
+			case "b":  return "Bing";
+			case "y":  return "Yahoo";
+			case "a":  return "Ask";
+			case "qw": return "Qwant";
+			case "yu": return "You";
+			case "yd": return "Yandex";
+			case "bd": return "Baidu";
+			case "nv": return "Naver";
+			case "ec": return "Eco";
+			case "bv": return "Brave";
+			default:   return "?";
+		}
+	}
+
+	public void showSearchEngineQuickPicker(View anchor) {
+		String[] keys  = getResources().getStringArray(R.array.searchengines_values);
+		String[] names = getResources().getStringArray(R.array.searchengines);
+
+		float density = getResources().getDisplayMetrics().density;
+		int padV = Math.round(12 * density);
+		int padH = Math.round(20 * density);
+
+		android.widget.LinearLayout list = new android.widget.LinearLayout(this);
+		list.setOrientation(android.widget.LinearLayout.VERTICAL);
+		list.setBackgroundColor(0xFF0F1830);
+
+		android.widget.PopupWindow popup = new android.widget.PopupWindow(
+				list,
+				android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+				android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+				true);
+		popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xFF0F1830));
+
+		for (int i = 0; i < names.length; i++) {
+			final String chosenKey = keys[i];
+			android.widget.LinearLayout itemLayout = new android.widget.LinearLayout(this);
+			itemLayout.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+			itemLayout.setPadding(padH, padV, padH, padV);
+			itemLayout.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+			android.widget.ImageView iv = new android.widget.ImageView(this);
+			int iconRes = 0;
+			switch (keys[i]) {
+				case "ec": iconRes = R.drawable.ic_search_ecosia; break;
+				case "g":  iconRes = R.drawable.ic_search_google; break;
+				case "y":  iconRes = R.drawable.ic_search_yahoo; break;
+				case "b":  iconRes = R.drawable.ic_search_bing; break;
+				case "d":  iconRes = R.drawable.ic_search_duckduckgo; break;
+				case "a":  iconRes = R.drawable.ic_search_ask; break;
+				case "qw": iconRes = R.drawable.ic_search_qwant; break;
+				case "yu": iconRes = R.drawable.ic_search_you; break;
+				case "yd": iconRes = R.drawable.ic_search_yandex; break;
+				case "bd": iconRes = R.drawable.ic_search_baidu; break;
+				case "nv": iconRes = R.drawable.ic_search_naver; break;
+				case "bv": iconRes = R.drawable.ic_search_brave; break;
 			}
-			tv.setText(sb.toString().trim());
+			if (iconRes != 0) {
+				iv.setImageResource(iconRes);
+				iv.setVisibility(View.VISIBLE);
+				iv.setLayoutParams(new android.widget.LinearLayout.LayoutParams(
+						Math.round(24 * density), Math.round(24 * density)));
+				iv.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+				setMarginEnd(iv, Math.round(12 * density));
+				itemLayout.addView(iv);
+			}
+
+			android.widget.TextView tv = new android.widget.TextView(this);
+			tv.setText(names[i]);
+			tv.setTextColor(0xFFE2F0F5);
+			tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
+			itemLayout.addView(tv);
+
+			itemLayout.setOnClickListener(v -> {
+				popup.dismiss();
+				globalPrefs.edit().putString("setsearchengine", chosenKey).apply();
+				Properties.updatePreferences(this);
+				updateSearchEngineLabel();
+				refreshSearchEngineQuickLabel();
+			});
+			list.addView(itemLayout);
+		}
+
+		popup.setElevation(8 * density);
+		popup.showAsDropDown(anchor);
+	}
+
+	private void setMarginEnd(View v, int margin) {
+		android.view.ViewGroup.MarginLayoutParams params = (android.view.ViewGroup.MarginLayoutParams) v.getLayoutParams();
+		params.setMarginEnd(margin);
+	}
+
+	private void showSearchEngineDialog() {
+		String[] keys  = getResources().getStringArray(R.array.searchengines_values);
+		String[] names = getResources().getStringArray(R.array.searchengines);
+		String current = globalPrefs.getString("setsearchengine", "d");
+
+		int checkedItem = 0;
+		for (int i = 0; i < keys.length; i++) {
+			if (keys[i].equals(current)) { checkedItem = i; break; }
+		}
+
+		ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, names) {
+			@Override
+			public View getView(int position, View convertView, ViewGroup parent) {
+				View view = LayoutInflater.from(getContext()).inflate(R.layout.search_engine_dialog_item, parent, false);
+				ImageView icon = view.findViewById(R.id.search_engine_icon);
+				TextView name = view.findViewById(R.id.search_engine_name);
+				name.setText(names[position]);
+				String key = keys[position];
+				int iconRes = 0;
+				switch (key) {
+					case "ec": iconRes = R.drawable.ic_search_ecosia; break;
+					case "g":  iconRes = R.drawable.ic_search_google; break;
+					case "y":  iconRes = R.drawable.ic_search_yahoo; break;
+					case "b":  iconRes = R.drawable.ic_search_bing; break;
+					case "d":  iconRes = R.drawable.ic_search_duckduckgo; break;
+					case "a":  iconRes = R.drawable.ic_search_ask; break;
+					case "qw": iconRes = R.drawable.ic_search_qwant; break;
+					case "yu": iconRes = R.drawable.ic_search_you; break;
+					case "yd": iconRes = R.drawable.ic_search_yandex; break;
+					case "bd": iconRes = R.drawable.ic_search_baidu; break;
+					case "nv": iconRes = R.drawable.ic_search_naver; break;
+					case "bv": iconRes = R.drawable.ic_search_brave; break;
+				}
+				if (iconRes != 0) {
+					icon.setImageResource(iconRes);
+					icon.setVisibility(View.VISIBLE);
+				}
+				return view;
+			}
+		};
+
+		new AlertDialog.Builder(this)
+				.setTitle(R.string.search_engine)
+				.setSingleChoiceItems(adapter, checkedItem, (dialog, which) -> {
+					dialog.dismiss();
+					String chosen = keys[which];
+					globalPrefs.edit().putString("setsearchengine", chosen).apply();
+					Properties.updatePreferences(this);
+					updateSearchEngineLabel();
+					refreshSearchEngineQuickLabel();
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
+	}
+
+	private void showThemePickerFromSidebar() {
+		java.util.List<ColorTheme> themes = new java.util.ArrayList<>(ColorThemes.PRESET_THEMES);
+		ColorTheme myTheme = ColorThemes.getMyTheme(globalPrefs, this);
+		if (myTheme != null) themes.add(myTheme);
+		String activeKey = ColorThemes.getActiveThemeKey(globalPrefs, this);
+
+		ArrayAdapter<ColorTheme> adapter = new ArrayAdapter<ColorTheme>(
+				this, R.layout.theme_picker_item, themes) {
+			@Override
+			public View getView(int position, View convertView, ViewGroup parent) {
+				if (convertView == null)
+					convertView = LayoutInflater.from(getContext())
+							.inflate(R.layout.theme_picker_item, parent, false);
+				ColorTheme theme = getItem(position);
+				if (theme == null) return convertView;
+				TextView nameView   = convertView.findViewById(R.id.theme_name);
+				View check          = convertView.findViewById(R.id.theme_check);
+				View swatchBg       = convertView.findViewById(R.id.swatch_bg);
+				View swatchAccent   = convertView.findViewById(R.id.swatch_accent);
+				View swatchBar      = convertView.findViewById(R.id.swatch_bar);
+				nameView.setText(getString(theme.nameResId));
+				check.setVisibility(theme.key.equals(activeKey) ? View.VISIBLE : View.INVISIBLE);
+				check.getBackground().setColorFilter(theme.textColor, android.graphics.PorterDuff.Mode.SRC_IN);
+				swatchBg.getBackground().setColorFilter(theme.actionBarColor, android.graphics.PorterDuff.Mode.SRC_IN);
+				swatchAccent.getBackground().setColorFilter(theme.textColor, android.graphics.PorterDuff.Mode.SRC_IN);
+				swatchBar.getBackground().setColorFilter(theme.urlBarColor | 0xFF000000, android.graphics.PorterDuff.Mode.SRC_IN);
+				return convertView;
+			}
+		};
+
+		new AlertDialog.Builder(this)
+				.setTitle(R.string.theme_picker_title)
+				.setAdapter(adapter, (dialog, which) -> {
+					ColorThemes.applyTheme(themes.get(which), globalPrefs, this);
+					Properties.updatePreferences(this);
+					SetupLayouts.setUpActionBar(SetupLayouts.ACTIONBAR_BROWSER, this);
+					SetupLayouts.colorizeSidebar(this);
+					SetupLayouts.setBarColors(this);
+					notifyTabsChanged();
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
+	}
+
+	public void updateLoadImagesIndicator() {
+		ImageView icon = findViewById(R.id.status_toggle_load_images_icon);
+		if (icon == null) return;
+		CustomWebView wv = webLayout != null ? webLayout.findViewById(R.id.browser_page) : null;
+		boolean loaded = wv != null ? !wv.imagesBlocked : Properties.webpageProp.enableimages;
+		icon.setImageResource(loaded ? R.drawable.circle_green : R.drawable.circle_red);
+	}
+
+	public void updateReaderModeIndicator() {
+		ImageView icon = findViewById(R.id.status_reader_mode_icon);
+		if (icon != null)
+			icon.setImageResource(readerModeActive ? R.drawable.circle_green : R.drawable.circle_gray);
+	}
+
+	@SuppressLint("InflateParams")
+	public void showSiteSettingsDialog() {
+		CustomWebView WV = webLayout.findViewById(R.id.browser_page);
+		if (WV == null) return;
+
+		String url = WV.getUrl();
+		// Fall back to last valid HTTPS URL when WebView reports about:blank (e.g. data content)
+		if (url == null || url.isEmpty() || url.equals("about:blank")) {
+			url = WV.lastValidUrl;
+		}
+		if (url == null || url.isEmpty() || url.startsWith("file://") || url.startsWith("about:")) {
+			Tools.toastString(R.string.urlbardefault, this);
+			return;
+		}
+
+		String host = Tools.extractHost(url);
+		if (host == null || host.isEmpty()) {
+			Tools.toastString(R.string.urlbardefault, this);
+			return;
+		}
+
+		SiteSettingsManager siteManager = new SiteSettingsManager(this);
+		SiteSettingsManager.SiteSettings settings = siteManager.getSettings(host);
+
+		// Check if site has any overrides
+		final boolean hasAnyOverrides = siteManager.hasOverrides(host);
+
+		// Store effective values for restore when unchecking "use global"
+		final boolean effBlockCookies   = settings.effectiveBlockCookies();
+		final boolean effLoadImages     = settings.effectiveLoadImages();
+		final boolean effBlockJs        = settings.effectiveBlockJavaScript();
+		final boolean effReaderMode     = settings.effectiveReaderMode();
+		final boolean effAdBlock        = settings.effectiveAdBlock();
+		final boolean effTrackerBlock   = settings.effectiveTrackerBlock();
+		final boolean effDesktopMode    = settings.effectiveDesktopMode();
+		final boolean effDarkMode       = settings.effectiveDarkMode();
+
+		View dialogView = inflater.inflate(R.layout.dialog_site_settings, null);
+		TextView hostLabel = dialogView.findViewById(R.id.site_settings_host_label);
+		hostLabel.setText(String.format(getResources().getString(R.string.site_settings_host), host));
+
+		// Use global values checkbox
+		android.widget.CheckBox cbUseGlobal = dialogView.findViewById(R.id.site_use_global_values);
+		cbUseGlobal.setChecked(!hasAnyOverrides);
+
+		Switch swBlockCookies   = dialogView.findViewById(R.id.site_block_cookies_switch);
+		Switch swLoadImages     = dialogView.findViewById(R.id.site_load_images_switch);
+		Switch swBlockJs        = dialogView.findViewById(R.id.site_block_javascript_switch);
+		Switch swReaderMode     = dialogView.findViewById(R.id.site_reader_mode_switch);
+		Switch swAdBlock        = dialogView.findViewById(R.id.site_ad_block_switch);
+		Switch swTrackerBlock   = dialogView.findViewById(R.id.site_tracker_block_switch);
+		Switch swDesktopMode    = dialogView.findViewById(R.id.site_desktop_mode_switch);
+		Switch swDarkMode       = dialogView.findViewById(R.id.site_dark_mode_switch);
+
+		Switch[] allSwitches = {swBlockCookies, swLoadImages, swBlockJs, swReaderMode, swAdBlock, swTrackerBlock, swDesktopMode, swDarkMode};
+
+		// Set global default values on switches
+		swBlockCookies.setChecked(false);
+		swLoadImages.setChecked(Properties.webpageProp.enableimages);
+		swBlockJs.setChecked(false);
+		swReaderMode.setChecked(false);
+		swAdBlock.setChecked(Properties.adBlocking);
+		swTrackerBlock.setChecked(Properties.trackerBlocking);
+		swDesktopMode.setChecked(Properties.isDesktopMode());
+		swDarkMode.setChecked(Properties.pageDarkMode);
+
+		// If site has overrides, uncheck "use global" and apply effective values
+		if (hasAnyOverrides) {
+			cbUseGlobal.setChecked(false);
+			swBlockCookies.setChecked(settings.effectiveBlockCookies());
+			swLoadImages.setChecked(settings.effectiveLoadImages());
+			swBlockJs.setChecked(settings.effectiveBlockJavaScript());
+			swReaderMode.setChecked(settings.effectiveReaderMode());
+			swAdBlock.setChecked(settings.effectiveAdBlock());
+			swTrackerBlock.setChecked(settings.effectiveTrackerBlock());
+			swDesktopMode.setChecked(settings.effectiveDesktopMode());
+			swDarkMode.setChecked(settings.effectiveDarkMode());
+		}
+
+		// When "use global" is checked, disable all switches and show global values
+		cbUseGlobal.setOnCheckedChangeListener((buttonView, isChecked) -> {
+			if (isChecked) {
+				swBlockCookies.setChecked(false);
+				swLoadImages.setChecked(Properties.webpageProp.enableimages);
+				swBlockJs.setChecked(false);
+				swReaderMode.setChecked(false);
+				swAdBlock.setChecked(Properties.adBlocking);
+				swTrackerBlock.setChecked(Properties.trackerBlocking);
+				swDesktopMode.setChecked(Properties.isDesktopMode());
+				swDarkMode.setChecked(Properties.pageDarkMode);
+			} else if (hasAnyOverrides) {
+				// Restore effective (override) values when unchecking
+				swBlockCookies.setChecked(effBlockCookies);
+				swLoadImages.setChecked(effLoadImages);
+				swBlockJs.setChecked(effBlockJs);
+				swReaderMode.setChecked(effReaderMode);
+				swAdBlock.setChecked(effAdBlock);
+				swTrackerBlock.setChecked(effTrackerBlock);
+				swDesktopMode.setChecked(effDesktopMode);
+				swDarkMode.setChecked(effDarkMode);
+			}
+			for (Switch sw : allSwitches) {
+				sw.setEnabled(!isChecked);
+				((View) sw.getParent()).setAlpha(isChecked ? 0.35f : 1.0f);
+			}
+		});
+
+		// Apply initial disabled/transparent state immediately on open
+		boolean startGlobal = cbUseGlobal.isChecked();
+		for (Switch sw : allSwitches) {
+			sw.setEnabled(!startGlobal);
+			((View) sw.getParent()).setAlpha(startGlobal ? 0.35f : 1.0f);
+		}
+
+		AlertDialog.Builder builder = new AlertDialog.Builder(this);
+		builder.setTitle(R.string.site_settings_title);
+		builder.setView(dialogView);
+		builder.setPositiveButton(android.R.string.ok, (d, w) -> {
+			if (cbUseGlobal.isChecked()) {
+				siteManager.resetSettings(host);
+				WV.clearSiteSettingsOverrides();
+				applyReaderModeChange(WV, false);
+			} else {
+				int newBlockCookies   = computeOverride(swBlockCookies.isChecked(), false);
+				int newBlockImages    = invertOverride(computeOverride(swLoadImages.isChecked(), Properties.webpageProp.enableimages));
+				int newBlockJs        = computeOverride(swBlockJs.isChecked(), false);
+				int newReaderMode     = computeOverride(swReaderMode.isChecked(), false);
+				int newAdBlock        = computeOverride(swAdBlock.isChecked(), Properties.adBlocking);
+				int newTrackerBlock   = computeOverride(swTrackerBlock.isChecked(), Properties.trackerBlocking);
+				int newDesktopMode    = computeOverride(swDesktopMode.isChecked(), Properties.isDesktopMode());
+				int newDarkMode       = computeOverride(swDarkMode.isChecked(), Properties.pageDarkMode);
+
+				settings.blockCookies         = newBlockCookies;
+				settings.blockImages          = newBlockImages;
+				settings.blockJavaScript      = newBlockJs;
+				settings.readerMode           = newReaderMode;
+				settings.adBlockOverride      = newAdBlock;
+				settings.trackerBlockOverride = newTrackerBlock;
+				settings.desktopMode          = newDesktopMode;
+				settings.darkModeOverride     = newDarkMode;
+
+				siteManager.saveSettings(settings);
+				WV.applySiteSettings(settings);
+				applyReaderModeChange(WV, settings.effectiveReaderMode());
+			}
+			updateSidebarOverrideVisibility();
+			Tools.toastString(R.string.site_settings_applied, this);
+		});
+		builder.setNeutralButton(R.string.site_reset, (d, w) -> {
+			siteManager.resetSettings(host);
+			WV.clearSiteSettingsOverrides();
+			applyReaderModeChange(WV, false);
+			updateSidebarOverrideVisibility();
+			Tools.toastString(R.string.site_settings_applied, this);
+		});
+		builder.setNegativeButton(android.R.string.cancel, null);
+		builder.create().show();
+	}
+
+	/**
+	 * Convert a boolean value + global default into an override int.
+	 * If value matches global default → USE_GLOBAL (0).
+	 * If value is true → ENABLED (1).
+	 * If value is false → DISABLED (2).
+	 */
+	private int computeOverride(boolean value, boolean globalDefault) {
+		if (value == globalDefault) return SiteSettingsManager.USE_GLOBAL;
+		return value ? SiteSettingsManager.ENABLED : SiteSettingsManager.DISABLED;
+	}
+
+	/**
+	 * Invert an override value: ENABLED <-> DISABLED, USE_GLOBAL stays USE_GLOBAL.
+	 */
+	private int invertOverride(int value) {
+		if (value == SiteSettingsManager.USE_GLOBAL) return SiteSettingsManager.USE_GLOBAL;
+		return value == SiteSettingsManager.ENABLED ? SiteSettingsManager.DISABLED : SiteSettingsManager.ENABLED;
+	}
+
+	private void setOverrideIndicator(View root, int id, boolean overridden) {
+		ImageView iv = root.findViewById(id);
+		if (iv != null) iv.setVisibility(overridden ? View.VISIBLE : View.GONE);
+	}
+
+public void updateDarkModeIndicator() {
+		ImageView icon = findViewById(R.id.status_toggle_dark_mode_icon);
+		if (icon != null)
+			icon.setImageResource(Properties.pageDarkMode ? R.drawable.circle_green : R.drawable.circle_red);
+	}
+
+	/** Refresh sidebar toggles with the effective (global + site override) state */
+	public void updateSidebarOverrideVisibility() {
+		CustomWebView WV = webLayout != null ? webLayout.findViewById(R.id.browser_page) : null;
+		if (WV == null) return;
+
+		showSidebarButtons(true);
+
+		String url = WV.getUrl();
+		String host = (url != null && !url.isEmpty() && !url.startsWith("file://"))
+				? Tools.extractHost(url) : null;
+
+		boolean imagesLoaded, darkMode, anyBlocking;
+		if (host != null && !host.isEmpty()) {
+			SiteSettingsManager.SiteSettings s = new SiteSettingsManager(this).getSettings(host);
+			imagesLoaded  = s.effectiveLoadImages();
+			darkMode      = s.effectiveDarkMode();
+			anyBlocking   = s.effectiveAdBlock() || s.effectiveTrackerBlock();
+		} else {
+			imagesLoaded  = Properties.webpageProp.enableimages;
+			darkMode      = Properties.pageDarkMode;
+			anyBlocking   = Properties.adBlocking || Properties.trackerBlocking;
+		}
+
+		ImageView imgIcon = findViewById(R.id.status_toggle_load_images_icon);
+		if (imgIcon != null)
+			imgIcon.setImageResource(imagesLoaded ? R.drawable.circle_green : R.drawable.circle_red);
+
+		ImageView darkIcon = findViewById(R.id.status_toggle_dark_mode_icon);
+		if (darkIcon != null)
+			darkIcon.setImageResource(darkMode ? R.drawable.circle_green : R.drawable.circle_red);
+
+		SetupLayouts.applyAdblockShieldState(anyBlocking);
+	}
+
+	void showSidebarButtons(boolean visible) {
+		final int[] idsToToggle = {
+			R.id.sidebar_adblock_container,
+			R.id.sidebar_load_images_container,
+			R.id.sidebar_dark_mode_container,
+			R.id.sidebar_reader_mode_container
+		};
+		for (int id : idsToToggle) {
+			View v = findViewById(id);
+			if (v != null) v.setVisibility(visible ? View.VISIBLE : View.GONE);
 		}
 	}
 
 	/**
 	 * Gets webviews ready for app close. Helps to clear out memory
 	 */
- 	void clearAllTabsForExit(){
+  	void clearAllTabsForExit(){
          for (int i =0; i<webWindows.size();i++){
              webWindows.get(i).loadUrl("about:blank");
          }

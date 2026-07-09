@@ -8,6 +8,38 @@
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
 
+    <!-- Private mode toggle -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp">
+
+        <TextView
+            android:id="@+id/browser_private_mode"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?selectableItemBackground"
+            android:clickable="true"
+            android:onClick="browserActionClicked"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="52dp"
+            android:drawableStart="@drawable/ic_sidebar_private"
+            android:drawablePadding="14dp"
+            android:text="@string/private_mode"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"/>
+
+        <ImageView
+            android:id="@+id/status_private_mode_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="18dp"
+            android:src="@drawable/circle_gray"/>
+
+    </FrameLayout>
+
     <TextView
         android:id="@+id/browser_open_bookmarks"
         android:layout_width="match_parent"
@@ -94,6 +126,72 @@
         android:textColor="@color/text_primary"/>
 
     <TextView
+        android:id="@+id/browser_add_to_home"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:onClick="browserActionClicked"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_sidebar_add_home"
+        android:drawablePadding="14dp"
+        android:text="@string/add_to_home_screen"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"/>
+
+    <TextView
+        android:id="@+id/browser_print"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:onClick="browserActionClicked"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_sidebar_print"
+        android:drawablePadding="14dp"
+        android:text="@string/print_page"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"/>
+
+    <FrameLayout
+        android:id="@+id/sidebar_reader_mode_container"
+        android:layout_width="match_parent"
+        android:layout_height="48dp">
+
+        <TextView
+            android:id="@+id/browser_reader_mode"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?selectableItemBackground"
+            android:clickable="true"
+            android:onClick="browserActionClicked"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="52dp"
+            android:drawableStart="@drawable/ic_sidebar_reader"
+            android:drawablePadding="14dp"
+            android:text="@string/reader_mode"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"/>
+
+        <ImageView
+            android:id="@+id/status_reader_mode_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="18dp"
+            android:src="@drawable/circle_gray"/>
+
+    </FrameLayout>
+
+    <TextView
         android:id="@+id/browser_find_on_page"
         android:layout_width="match_parent"
         android:layout_height="48dp"
@@ -124,6 +222,40 @@
         android:drawableStart="@drawable/ic_sidebar_set_home"
         android:drawablePadding="14dp"
         android:text="@string/set_home"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"/>
+
+    <TextView
+        android:id="@+id/browser_open_reading_list"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:onClick="browserActionClicked"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_reading_list"
+        android:drawablePadding="14dp"
+        android:text="@string/reading_list"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"/>
+
+    <TextView
+        android:id="@+id/browser_save_to_reading_list"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:onClick="browserActionClicked"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_reading_list_add"
+        android:drawablePadding="14dp"
+        android:text="@string/save_to_reading_list"
         android:textSize="14sp"
         android:textColor="@color/text_primary"/>
 
@@ -168,13 +300,151 @@
 
     </LinearLayout>
 
-    <!-- Ad-block toggle -->
+    <!-- Search engine selector -->
+    <LinearLayout
+        android:id="@+id/browser_search_engine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:onClick="browserActionClicked"
+        android:minHeight="48dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="10dp"
+            android:drawableStart="@drawable/ic_sidebar_search_engine"
+            android:drawablePadding="14dp"
+            android:text="@string/search_engine"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"/>
+
+        <TextView
+            android:id="@+id/search_engine_current_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="50dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp"
+            android:textSize="11sp"
+            android:textColor="@color/text_secondary"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+    </LinearLayout>
+
+    <!-- Ad &amp; Tracker blocking combined toggle -->
     <FrameLayout
+        android:id="@+id/sidebar_adblock_container"
+        android:layout_width="match_parent"
+        android:layout_height="70dp">
+
+        <LinearLayout
+            android:id="@+id/browser_toggle_adblock"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="?selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:onClick="browserActionClicked"
+            android:paddingStart="16dp"
+            android:paddingEnd="72dp">
+
+            <ImageView
+                android:id="@+id/adblock_row_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_sidebar_adblock"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="14dp">
+
+                <TextView
+                    android:id="@+id/adblock_row_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/ad_tracker_blocking_label"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary"/>
+
+                <TextView
+                    android:id="@+id/adblock_blocked_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/ads_blocked_zero"
+                    android:textSize="11sp"
+                    android:textColor="@color/text_secondary"/>
+
+                <TextView
+                    android:id="@+id/tracker_blocked_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/trackers_blocked_zero"
+                    android:textSize="11sp"
+                    android:textColor="@color/text_secondary"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/status_toggle_adblock_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="30dp"
+            android:src="@drawable/circle_green"/>
+
+        <ImageView
+            android:id="@+id/adblock_icon_overlay_shield_icon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="24dp"
+            android:src="@drawable/ic_shield_check"/>
+
+        <ImageView
+            android:id="@+id/adblock_settings_gear"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="50dp"
+            android:src="@drawable/ic_sidebar_settings"
+            android:alpha="0.5"
+            android:background="?selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="1dp"
+            android:contentDescription="@string/adblock_settings"
+            android:importantForAccessibility="no"/>
+
+    </FrameLayout>
+
+    <!-- Load Images toggle -->
+    <FrameLayout
+        android:id="@+id/sidebar_load_images_container"
         android:layout_width="match_parent"
         android:layout_height="48dp">
 
         <TextView
-            android:id="@+id/browser_toggle_adblock"
+            android:id="@+id/browser_toggle_load_images"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="?selectableItemBackground"
@@ -184,29 +454,39 @@
             android:gravity="center_vertical"
             android:paddingStart="16dp"
             android:paddingEnd="52dp"
-            android:drawableStart="@drawable/ic_sidebar_adblock"
+            android:drawableStart="@drawable/ic_sidebar_images"
             android:drawablePadding="14dp"
-            android:text="@string/toggle_adblock"
+            android:text="@string/sidebar_load_images"
             android:textSize="14sp"
             android:textColor="@color/text_primary"/>
 
         <ImageView
-            android:id="@+id/status_toggle_adblock_icon"
+            android:id="@+id/status_toggle_load_images_icon"
             android:layout_width="10dp"
             android:layout_height="10dp"
             android:layout_gravity="end|center_vertical"
             android:layout_marginEnd="18dp"
             android:src="@drawable/circle_green"/>
 
-        <ImageView
-            android:id="@+id/adblock_icon_overlay_shield_icon"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_gravity="end|center_vertical"
-            android:layout_marginEnd="12dp"
-            android:src="@drawable/ic_shield_check"/>
-
     </FrameLayout>
+
+    <!-- Site Settings -->
+    <TextView
+        android:id="@+id/browser_site_settings"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:onClick="browserActionClicked"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_sidebar_site_settings"
+        android:drawablePadding="14dp"
+        android:text="@string/site_settings"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"/>
 
     <!-- Error console -->
     <TextView
@@ -253,6 +533,57 @@
         android:text="@string/menu_settings"
         android:textSize="14sp"
         android:textColor="@color/text_secondary"/>
+
+    <TextView
+        android:id="@+id/browser_color_theme"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:onClick="browserActionClicked"
+        android:fontFamily="sans-serif"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawableStart="@drawable/ic_color_theme"
+        android:drawablePadding="14dp"
+        android:text="@string/pref_color_theme_title"
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"/>
+
+    <!-- Dark mode toggle -->
+    <FrameLayout
+        android:id="@+id/sidebar_dark_mode_container"
+        android:layout_width="match_parent"
+        android:layout_height="48dp">
+
+        <TextView
+            android:id="@+id/browser_toggle_dark_mode"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?selectableItemBackground"
+            android:clickable="true"
+            android:onClick="browserActionClicked"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="52dp"
+            android:drawableStart="@drawable/ic_sidebar_dark_mode"
+            android:drawablePadding="14dp"
+            android:text="@string/dark_webpage_mode"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"/>
+
+        <ImageView
+            android:id="@+id/status_toggle_dark_mode_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="18dp"
+            android:src="@drawable/circle_gray"/>
+
+    </FrameLayout>
 
     <TextView
         android:id="@+id/browser_exit"

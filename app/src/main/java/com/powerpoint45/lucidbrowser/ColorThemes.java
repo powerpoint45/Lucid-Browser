@@ -20,7 +20,16 @@ public class ColorThemes {
         new ColorTheme("rose",     R.string.theme_rose,     0xFF1A0614, 0xFFEC4899, 0xA014050F, true,  "b"),
         new ColorTheme("titanium", R.string.theme_titanium, 0xFF111318, 0xFFD4D8E1, 0xA00D1015, true,  "b"),
         new ColorTheme("glacier",  R.string.theme_glacier,  0xFFDCEEFB, 0xFF1565C0, 0xA0C5E0F5, false, "w"),
-        new ColorTheme("sand",     R.string.theme_sand,     0xFFF5EFE6, 0xFF7C5430, 0xA0EDE4D6, false, "w")
+        new ColorTheme("sand",     R.string.theme_sand,     0xFFF5EFE6, 0xFF7C5430, 0xA0EDE4D6, false, "w"),
+        new ColorTheme("nebula",   R.string.theme_nebula,   0xFF0D0520, 0xFFD946EF, 0xA00A0318, true,  "b"),
+        new ColorTheme("cherry",   R.string.theme_cherry,   0xFF1A0508, 0xFFFF4B6E, 0xA0140306, true,  "b"),
+        new ColorTheme("carbon",   R.string.theme_carbon,   0xFF0A0A0A, 0xFFFBBF24, 0xA0080808, true,  "b"),
+        new ColorTheme("slate",    R.string.theme_slate,    0xFF0F172A, 0xFF94A3B8, 0xA00C1424, true,  "b"),
+        new ColorTheme("mint",     R.string.theme_mint,     0xFFE8F8F0, 0xFF059669, 0xA0D8F0E4, false, "w"),
+        new ColorTheme("lavender", R.string.theme_lavender, 0xFFF0ECF8, 0xFF7C3AED, 0xA0E4DCF4, false, "w"),
+        new ColorTheme("crimson",  R.string.theme_crimson,  0xFF140008, 0xFFEF4444, 0xA00F0005, true,  "b"),
+        new ColorTheme("void",     R.string.theme_void,     0xFF030305, 0xFF00E5FF, 0xA0020203, true,  "b"),
+        new ColorTheme("brass",    R.string.theme_brass,    0xFF120E00, 0xFFD97706, 0xA00E0B00, true,  "b")
     ));
 
     // Backup pref keys
