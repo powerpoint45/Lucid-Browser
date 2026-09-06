@@ -92,9 +92,11 @@ public class BrowserBarAdapter extends ArrayAdapter<Suggestion> {
 					if (constraint.length() > 1) {
 						if (BookmarksActivity.bookmarksMgr != null) {
 							for (Bookmark b : BookmarksActivity.bookmarksMgr.root.getAllBookMarks()) {
-								if (b.getDisplayName().toLowerCase().contains(constraint.toString().toLowerCase())
-										|| b.getUrl().replace("www", "").replace("http://", "").replace("https://", "")
-										.contains(constraint.toString().toLowerCase())) {
+								String dispName = b.getDisplayName();
+								String bmUrl = b.getUrl();
+								if ((dispName != null && dispName.toLowerCase().contains(constraint.toString().toLowerCase()))
+										|| (bmUrl != null && bmUrl.replace("www", "").replace("http://", "").replace("https://", "")
+										.contains(constraint.toString().toLowerCase()))) {
 									suggestions.add(new Suggestion(b.getDisplayName(), b.getUrl()));
 								}
 							}

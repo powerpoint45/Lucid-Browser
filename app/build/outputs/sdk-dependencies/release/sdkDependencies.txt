@@ -1019,10 +1019,10 @@ library {
   maven_library {
     groupId: "androidx.multidex"
     artifactId: "multidex"
-    version: "2.0.0"
+    version: "2.0.1"
   }
   digests {
-    sha256: "\300\027\000\t\020r\340\377]\216\302\320\016\254k\217\226\352\030d`\200B^\234\343\306\247\265\366n3"
+    sha256: "B\3352\377\237\227\370Wq\270* \000:\215p\366\212\267\264\2722\211d1,\340s&\223\333\t"
   }
   repo_index {
   }
@@ -1237,8 +1237,8 @@ library_dependencies {
 library_dependencies {
   library_index: 26
   library_dep_index: 23
-  library_dep_index: 24
   library_dep_index: 25
+  library_dep_index: 24
 }
 library_dependencies {
   library_index: 27
@@ -1722,6 +1722,6 @@ repositories {
 }
 repositories {
   maven_repo {
-    url: "https://jcenter.bintray.com/"
+    url: "https://repo.maven.apache.org/maven2/"
   }
 }

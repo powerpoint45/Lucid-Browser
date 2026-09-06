@@ -39,6 +39,11 @@
         <item>bd</item>
         <item>nv</item>
         <item>bv</item>
+        <item>sp</item>
+        <item>wf</item>
+        <item>sg</item>
+        <item>az</item>
+        <item>eb</item>
     </string-array>
 
     <string-array name="useragent_modes_values" translatable="false">

@@ -64,7 +64,7 @@ public class BookmarksListAdapter extends BaseAdapter {
 			//if icon exists then just return cached view but if not then do not because the icon may have been downloaded
 			//and if url view is the same as the current url
 			if (((Boolean)holder.icon.getTag())!=null && holder.url.getText()!=null&&
-					((Boolean)holder.icon.getTag())==true && holder.url.getText().equals(bookmarks.get(arg0).getUrl())
+					((Boolean)holder.icon.getTag())==true && bookmarks.get(arg0).getUrl() != null && holder.url.getText().toString().equals(bookmarks.get(arg0).getUrl())
 					&& holder.title.getText().toString().equals(bookmarks.get(arg0).getDisplayName())) {
 				return convertView;
 			}
@@ -85,7 +85,7 @@ public class BookmarksListAdapter extends BaseAdapter {
 		
 		holder.title.setText(bookmarkTitle);
 		
-		if (bookmarkURL.equals(Properties.webpageProp.assetHomePage)){
+		if (bookmarkURL != null && bookmarkURL.equals(Properties.webpageProp.assetHomePage)){
 			holder.title.setText("about:home");
 			
 			if (!Properties.appProp.darkTheme)

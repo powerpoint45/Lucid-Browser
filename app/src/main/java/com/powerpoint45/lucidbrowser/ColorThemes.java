@@ -142,7 +142,7 @@ public class ColorThemes {
                     && theme.textColor == currentText
                     && theme.urlBarColor == currentUrlBar
                     && theme.darkTheme == currentDark
-                    && theme.sidebarTheme.equals(currentSidebar)) {
+                    && currentSidebar != null && theme.sidebarTheme != null && theme.sidebarTheme.equals(currentSidebar)) {
                 return theme.key;
             }
         }
@@ -153,7 +153,7 @@ public class ColorThemes {
                 && myTheme.textColor == currentText
                 && myTheme.urlBarColor == currentUrlBar
                 && myTheme.darkTheme == currentDark
-                && myTheme.sidebarTheme.equals(currentSidebar)) {
+                && currentSidebar != null && myTheme.sidebarTheme != null && myTheme.sidebarTheme.equals(currentSidebar)) {
             return myTheme.key;
         }
 

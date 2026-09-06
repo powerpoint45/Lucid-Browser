@@ -1,6 +1,7 @@
 package com.powerpoint45.lucidbrowser;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.app.DownloadManager;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -109,7 +110,7 @@ public class DownloadsActivity extends AppCompatActivity {
     }
 
     private void clearAll() {
-        new AlertDialog.Builder(this)
+         new MaterialAlertDialogBuilder(this)
                 .setMessage(R.string.clear_all_downloads_confirm)
                 .setPositiveButton(android.R.string.yes, (d, w) -> new Thread(() -> {
                     AppDatabase.getDb(getApplicationContext()).downloadItemDao().deleteAll();

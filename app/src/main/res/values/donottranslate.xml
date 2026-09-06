@@ -14,4 +14,9 @@
     <string name="engine_yandex" translatable="false">Yandex</string>
     <string name="engine_naver" translatable="false">Naver</string>
     <string name="engine_brave" translatable="false">Brave Search</string>
+    <string name="engine_startpage" translatable="false">Startpage</string>
+    <string name="engine_wolfram" translatable="false">Wolfram Alpha</string>
+    <string name="engine_sogou" translatable="false">Sogou</string>
+    <string name="engine_amazon" translatable="false">Amazon</string>
+    <string name="engine_ebay" translatable="false">eBay</string>
 </resources>

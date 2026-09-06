@@ -104,7 +104,7 @@ public class OpenFileActivity extends AppCompatActivity {
                 if (tf == null)
                     tf = views.textView.getTypeface();
 
-                if (!views.textView.getTypeface().equals(tf))
+                if (tf != null && !views.textView.getTypeface().equals(tf))
                     views.textView.setTypeface(tf);
 
                 if (files[position].isDirectory()){

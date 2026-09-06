@@ -190,8 +190,62 @@
     <string name="ua_preset_chrome_android">Chrome на Android</string>
     <string name="ua_preset_firefox_android">Firefox на Android</string>
     <string name="ua_preset_safari_iphone">Safari на iPhone</string>
+    <string name="reader_mode_no_content">Читаемый контент не найден</string>
     <string name="error_console">Консоль</string>
     <string name="error_console_title">Консоль</string>
     <string name="console_no_output">Нет вывода консоли для этой страницы.</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">Открыть внешнее приложение?</string>
+    <string name="intent_open_message" formatted="false">Эта страница хочет открыть %s. Вы хотите продолжить?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">Скачать файл</string>
+    <string name="download_dialog_hint">Имя файла</string>
+    <string name="download_dialog_default_name">скачанный_файл</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">Эту страницу можно установить как приложение.</string>
+    <string name="pwa_install_button">Установить как приложение</string>
+    <string name="pwa_add_shortcut">Добавить ярлык</string>
+    <string name="shortcut_added_toast">Ярлык добавлен на главный экран</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">Нажмите, чтобы продолжить</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">Консоль JavaScript</string>
+    <string name="js_console_hint">Выражение JavaScript…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">Открыть внешнее приложение</string>
+    <string name="open_external_app_message" formatted="false">Эта страница хочет открыть %s.</string>
+    <string name="btn_open">Открыть</string>
+    <string name="btn_stay_on_page">Остаться на странице</string>
+    <string name="btn_load_website">Загрузить сайт</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">Этот сайт не использует HTTPS. Отправляемая информация может быть видна другим.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">Невозможно открыть выбор файла</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">Все настройки сайтов</string>
+    <string name="site_settings_list_empty">Пользовательские настройки сайтов пока отсутствуют.</string>
+    <string name="site_settings_list_clear_all">Очистить всё</string>
+    <string name="site_settings_list_clear_confirm">Удалить все пользовательские настройки сайтов?</string>
+    <string name="site_settings_list_delete">Удалить</string>
+    <string name="site_settings_list_delete_confirm">Удалить пользовательские настройки для %s?</string>
+    <string name="site_settings_override_indicator">(пользовательские)</string>
+    <string name="site_settings_view_all">Просмотреть все настройки сайтов</string>
+    <string name="site_settings_updated">Настройки сайта обновлены</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">Закрыть все вкладки</string>
+    <string name="close_all_tabs_title">Закрыть все вкладки?</string>
+    <string name="close_all_tabs_message">Вы уверены, что хотите закрыть все открытые вкладки?</string>
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

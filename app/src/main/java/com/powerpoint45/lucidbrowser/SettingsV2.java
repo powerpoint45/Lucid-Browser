@@ -2,7 +2,8 @@ package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -274,7 +275,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 		
 		if (firstStart) {
 			String sidebarTheme = globalPref.getString("sidebartheme", "b");
-			if (!sidebarTheme.equals("c")) {
+			if (sidebarTheme == null || !sidebarTheme.equals("c")) {
 
 				
 				((PreferenceGroup) findPreference("sideappearance"))
@@ -450,22 +451,27 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 					importBookmark(bookmark, folder, manager);
 				}else {
 					//Log.d("LL", line);
-					if (line.contains("<DT>") && line.contains("<H3")){//has a bookmark folder name
-						String part = line.substring(line.indexOf("<H3"));
-						String part2 = part.substring(part.indexOf(">")+1);
-						currentFolderName = part2.substring(0,part2.indexOf("</H3"));
-						Log.d("LL",currentFolderName);
-					}else if (line.contains("<DT>") && line.contains("<A HREF=")){
-						String part1 = line.substring(line.indexOf("<A HREF="+'"')+9);
-						String url = part1.substring(0, part1.indexOf('"'));
-						String title = part1.substring(part1.indexOf(">")+1,part1.indexOf("<"));
+				if (line.contains("<DT>") && line.contains("<H3")){//has a bookmark folder name
+					String part = line.substring(line.indexOf("<H3"));
+					int gtIdx = part.indexOf(">");
+					int endIdx = part.indexOf("</H3");
+					if (gtIdx >= 0 && endIdx > gtIdx) currentFolderName = part.substring(gtIdx + 1, endIdx);
+					Log.d("LL", currentFolderName != null ? currentFolderName : "");
+				}else if (line.contains("<DT>") && line.contains("<A HREF=")){
+					int hrefStart = line.indexOf("<A HREF=\"") + 9;
+					if (hrefStart >= 9) {
+						String part1 = line.substring(hrefStart);
+						int quoteIdx = part1.indexOf('"');
+						int gtIdx = part1.indexOf('>');
+						int ltIdx = part1.indexOf('<', gtIdx > 0 ? gtIdx : 0);
+						String url = quoteIdx > 0 ? part1.substring(0, quoteIdx) : "";
+						String title = (gtIdx >= 0 && ltIdx > gtIdx) ? part1.substring(gtIdx + 1, ltIdx) : "";
 						Bookmark bookmark = new Bookmark();
 						bookmark.setDisplayName(title);
 						bookmark.setUrl(url);
 						importBookmark(bookmark,currentFolderName, manager);
-
 					}
-
+				}
 				}
 			}
 
@@ -487,7 +493,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 		if (folderName!=null && !folderName.equals("")){
 			List<BookmarkFolder> folders = manager.root.getContainedFolders();
 			for (int i = 0; i<folders.size(); i++){
-				if (folders.get(i).getDisplayName().equals(folderName)) {
+				if (folders.get(i).getDisplayName() != null && folders.get(i).getDisplayName().equals(folderName)) {
 					folder = folders.get(i);
 					break;
 				}
@@ -502,7 +508,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 		boolean bookmarkAlreadyExists = false;
 		if (folder!=null){
 			for (Bookmark b: folder.getAllBookMarks()){
-				if (b.getUrl().equals(bookmarkToAdd.getUrl())){
+				if (b.getUrl() != null && bookmarkToAdd.getUrl() != null && b.getUrl().equals(bookmarkToAdd.getUrl())){
 					bookmarkAlreadyExists = true;
 					break;
 				}
@@ -514,7 +520,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 			}
 		}else {
 			for (Bookmark b: manager.root.getAllBookMarks()){
-				if (b.getUrl().equals(bookmarkToAdd.getUrl())){
+				if (b.getUrl() != null && bookmarkToAdd.getUrl() != null && b.getUrl().equals(bookmarkToAdd.getUrl())){
 					bookmarkAlreadyExists = true;
 					break;
 				}
@@ -557,7 +563,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 		@SuppressLint("SimpleDateFormat") DateFormat df = new SimpleDateFormat("ddMMyyyyhhmm");
 		inputText.setHint(getResources().getString(R.string.bookmarks)+ df.format(new Date()) + "LB".replace(" ","")+".txt");
 
-		new AlertDialog.Builder(SettingsV2.this)
+		new MaterialAlertDialogBuilder(SettingsV2.this)
 				.setTitle(R.string.backup_title)
 				.setView(inputText)
 				.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
@@ -671,7 +677,7 @@ public class SettingsV2 extends AppCompatPreferenceActivity {
 		@SuppressLint("SimpleDateFormat") DateFormat df = new SimpleDateFormat("ddMMyyyyhhmm");
 		inputText.setHint(getResources().getString(R.string.bookmarks)+ df.format(new Date()) +".txt");
 
-		new AlertDialog.Builder(SettingsV2.this)
+		new MaterialAlertDialogBuilder(SettingsV2.this)
 				.setTitle(R.string.backup_title)
 				.setView(inputText)
 				.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {

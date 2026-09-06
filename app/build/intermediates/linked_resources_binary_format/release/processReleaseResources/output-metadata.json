@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 92,
-      "versionName": "20",
+      "versionCode": 95,
+      "versionName": "20.3",
       "outputFile": "linked-resources-binary-format-release.ap_"
     }
   ],

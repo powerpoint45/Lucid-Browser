@@ -2,8 +2,11 @@ package views;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.app.DownloadManager;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
@@ -23,9 +26,12 @@ import android.webkit.WebSettings;
 
 import android.webkit.WebView;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import com.powerpoint45.lucidbrowser.CustomWebViewClient;
 import com.powerpoint45.lucidbrowser.MainActivity;
@@ -41,7 +47,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 
-@SuppressWarnings("deprecation")
 public class CustomWebView extends WebView {
 
 	private static Field sConfigCallback;
@@ -70,6 +75,7 @@ public class CustomWebView extends WebView {
 	public volatile boolean effectiveTrackerBlocking = true;
 	public volatile boolean imagesBlocked = false;
 	public volatile boolean currentHostHasOverrides = false;
+	public volatile String currentOverrideHost = null;
 	// Last confirmed http/https URL — fallback when getUrl() returns about:blank
 	public String lastValidUrl = null;
 
@@ -212,7 +218,7 @@ public class CustomWebView extends WebView {
 				if (headerFileName!=null)
 					fileName = headerFileName;
 
-				onDownloadStartNoStream(activityRef.get(), url, userAgent, contentDisposition, mimetype, fileName, false);
+				onDownloadStartNoStream(activityRef != null ? activityRef.get() : null, url, userAgent, contentDisposition, mimetype, fileName, false);
 			}
 		});
 
@@ -262,10 +268,19 @@ public class CustomWebView extends WebView {
 	//Only Enable Swipe refresh when top of page is reeched
 	@Override
 	protected void onScrollChanged(int l, int t, int oldl, int oldt) {
-
-		boolean enableSwipeRefresh = this.getScrollY()==0 && activityRef.get().webLayout.getY()==Tools.getStatusMargine(getContext());
-		if (activityRef.get().findViewById(R.id.swipe_refresh).isEnabled()!= enableSwipeRefresh)
-			activityRef.get().findViewById(R.id.swipe_refresh).setEnabled(enableSwipeRefresh);
+		MainActivity act = activityRef != null ? activityRef.get() : null;
+		if (act == null) {
+			super.onScrollChanged(l, t, oldl, oldt);
+			return;
+		}
+		View swipeView = act.findViewById(R.id.swipe_refresh);
+		if (swipeView == null) {
+			super.onScrollChanged(l, t, oldl, oldt);
+			return;
+		}
+		boolean enableSwipeRefresh = this.getScrollY()==0 && act.webLayout.getY()==Tools.getStatusMargine(getContext());
+		if (swipeView.isEnabled()!= enableSwipeRefresh)
+			swipeView.setEnabled(enableSwipeRefresh);
 		super.onScrollChanged(l, t, oldl, oldt);
 	}
 
@@ -285,13 +300,13 @@ public class CustomWebView extends WebView {
 
 
 
-	@SuppressWarnings("deprecation")
 	public void applyDarkMode(boolean dark) {
 		WebSettings ws = getSettings();
 		if (ws == null) return;
 		try {
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 				ws.setAlgorithmicDarkeningAllowed(dark);
+				ws.setForceDark(dark ? WebSettings.FORCE_DARK_ON : WebSettings.FORCE_DARK_OFF);
 			} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
 				ws.setForceDark(dark ? WebSettings.FORCE_DARK_ON : WebSettings.FORCE_DARK_OFF);
 			}
@@ -344,6 +359,7 @@ public class CustomWebView extends WebView {
 		WebSettings ws = getSettings();
 		MainActivity act = activityRef != null ? activityRef.get() : null;
 		currentHostHasOverrides = false;
+		currentOverrideHost = null;
 
 		imagesBlocked = !Properties.webpageProp.enableimages;
 		ws.setLoadsImagesAutomatically(!imagesBlocked);
@@ -381,14 +397,19 @@ public class CustomWebView extends WebView {
 		MainActivity act = activityRef != null ? activityRef.get() : null;
 		if (act == null) return;
 		SiteSettingsManager mgr = new SiteSettingsManager(act);
+		SiteSettingsManager.SiteSettings settings = mgr.getSettings(host);
 		if (mgr.hasOverrides(host)) {
-			applySiteSettings(mgr.getSettings(host));
+			applySiteSettings(settings);
 		} else {
 			clearSiteSettingsOverrides();
 		}
 		getSettings().setLoadsImagesAutomatically(!imagesBlocked);
 		if (imagesBlocked) {
 			loadUrl("javascript:(function(){var imgs=document.getElementsByTagName('img');for(var i=0;i<imgs.length;i++){imgs[i].style.display='none';imgs[i].removeAttribute('src');}})()");
+		}
+		// Apply reader mode if overridden — use activity's helper to handle state change
+		if (settings.isOverridden(settings.readerMode) && act.readerModeActive != settings.effectiveReaderMode()) {
+			act.applyReaderModeChange(this, settings.effectiveReaderMode());
 		}
 		act.updateSidebarOverrideVisibility();
 	}
@@ -419,18 +440,13 @@ public class CustomWebView extends WebView {
 				desktopMode = false;
 				break;
 			case "desktop":
-				try {
-					String ua = webSettings.getUserAgentString();
-					String androidOSString = ua.substring(ua.indexOf("("), ua.indexOf(")") + 1);
-					newUserAgent = origionalUserAgent.replace(androidOSString, "(X11; Linux x86_64)");
-				} catch (Exception e) {
-					e.printStackTrace();
-					newUserAgent = origionalUserAgent;
-				}
+				String chromeVerDesktop = Properties.extractChromeVersion(origionalUserAgent);
+				newUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " + chromeVerDesktop + " Safari/537.36";
 				desktopMode = true;
 				break;
 			case "preset":
-				newUserAgent = Properties.getPresetUserAgent(preset);
+				String chromeVerPreset = Properties.extractChromeVersion(origionalUserAgent);
+				newUserAgent = Properties.getPresetUserAgent(preset, chromeVerPreset);
 				desktopMode = Properties.isDesktopMode();
 				break;
 			case "custom":
@@ -476,13 +492,8 @@ public class CustomWebView extends WebView {
 
 		String newUserAgent = origionalUserAgent;
 		if (enabled) {
-			try {
-				String ua = webSettings.getUserAgentString();
-				String androidOSString = ua.substring(ua.indexOf("("), ua.indexOf(")") + 1);
-				newUserAgent = origionalUserAgent.replace(androidOSString, "(X11; Linux x86_64)");
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
+			String chromeVer = Properties.extractChromeVersion(origionalUserAgent);
+			newUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " + chromeVer + " Safari/537.36";
 		}
 
 		webSettings.setUserAgentString(newUserAgent);
@@ -584,8 +595,8 @@ public class CustomWebView extends WebView {
 	 * @param privateBrowsing If the request is coming from a private browsing tab.
 	 */
 	public static void onDownloadStartNoStream(final Activity activity,
-											   String url, String userAgent, String contentDisposition,
-											   String mimetype, String fileName, boolean privateBrowsing) {
+	                                           String url, String userAgent, String contentDisposition,
+	                                           String mimetype, String fileName, boolean privateBrowsing) {
 
 		Log.d("LB", "onDownloadStartNoStream " + url);
 
@@ -596,11 +607,55 @@ public class CustomWebView extends WebView {
 			webAddress.setPath(encodePath(webAddress.getPath()));
 		} catch (Exception e) {
 			Log.e("browser", "Exception trying to parse url: " + url, e);
-			return; // Exit if URL is not valid.
+			return;
 		}
 
 		String addressString = webAddress.toString();
 		Uri uri = Uri.parse(addressString);
+
+		final String safeFileName;
+		if (fileName == null || fileName.isEmpty()) {
+			String fallback = uri.getLastPathSegment();
+			safeFileName = (fallback != null && !fallback.isEmpty()) ? fallback : activity.getString(R.string.download_dialog_default_name);
+		} else {
+			safeFileName = fileName;
+		}
+
+		final String[] chosenFileName = {safeFileName};
+
+		activity.runOnUiThread(() -> {
+			EditText input = new EditText(activity);
+			input.setText(safeFileName);
+			input.setSelection(0, safeFileName.length());
+			input.setHint(activity.getString(R.string.download_dialog_hint));
+
+			TextView info = new TextView(activity);
+			info.setText(webAddress.getHost());
+			info.setTextSize(12f);
+			info.setPadding(0, 0, 0, 8);
+
+			LinearLayout content = new LinearLayout(activity);
+			content.setOrientation(LinearLayout.VERTICAL);
+			content.setPadding(24, 16, 24, 8);
+			content.addView(info);
+			content.addView(input);
+
+			new MaterialAlertDialogBuilder(activity)
+				.setTitle(activity.getString(R.string.download_dialog_title))
+				.setView(content)
+				.setPositiveButton(android.R.string.ok, (dialog, which) -> {
+					String name = input.getText().toString().trim();
+					if (!name.isEmpty()) chosenFileName[0] = name;
+					proceedDownload(activity, url, userAgent, mimetype, webAddress, chosenFileName[0]);
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
+		});
+	}
+
+	private static void proceedDownload(Activity activity, String url, String userAgent,
+	                                    String mimetype, WebAddress webAddress, String fileName) {
+		Uri uri = Uri.parse(webAddress.toString());
 
 		try {
 			request = new DownloadManager.Request(uri);
@@ -609,32 +664,17 @@ public class CustomWebView extends WebView {
 			return;
 		}
 
-		// Ensure the fileName is not null or empty.
-		if (fileName == null || fileName.isEmpty()) {
-			fileName = uri.getLastPathSegment();
-			if (fileName == null || fileName.isEmpty()) {
-				fileName = "default_download_file"; // Fallback to a default file name.
-			}
-		}
-
 		request.setTitle(fileName);
 		request.setMimeType(mimetype);
-
-		// Set the destination for the download.
 		request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
-
-		// Let this downloaded file be scanned by MediaScanner.
 		request.allowScanningByMediaScanner();
 		request.setDescription(webAddress.getHost());
 
-		// Add request headers.
 		String cookies = CookieManager.getInstance().getCookie(url);
 		request.addRequestHeader("cookie", cookies);
 		request.addRequestHeader("User-Agent", userAgent);
-		//request.addRequestHeader("Referer", referer);
-
 		request.setNotificationVisibility(
-				DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+			DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
 
 		final String recordFileName = fileName;
 		final String recordUrl = url;
@@ -651,7 +691,7 @@ public class CustomWebView extends WebView {
 					item.downloadId = downloadId;
 					item.time = Tools.getTime();
 					database.AppDatabase.getDb(activity.getApplicationContext())
-							.downloadItemDao().insert(item);
+						.downloadItemDao().insert(item);
 				}
 			}
 		}.start();
@@ -740,11 +780,7 @@ public class CustomWebView extends WebView {
 	}
 
 
-	protected void finalize() throws Throwable {
-		super.finalize();
-
-		Log.d("LL","CustomWebView disposed");
-	}
+	
 
 
 }

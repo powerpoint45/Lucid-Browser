@@ -3,8 +3,11 @@ package com.powerpoint45.lucidbrowser;
 import static views.CustomWebView.onDownloadStartNoStream;
 
 import android.annotation.SuppressLint;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.app.Activity;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -58,115 +61,96 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
 
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, String url) {
-        if (url.startsWith("intent://")) {
-            try {
-                Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+        return handleUrlLoading(view, url);
+    }
 
-                if (intent != null) {
-                    view.stopLoading();
+    // Override for API 24+ — delegates to same logic
+    @Override
+    public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+        return handleUrlLoading(view, request.getUrl().toString());
+    }
 
-                    PackageManager packageManager = activityRef.get().getPackageManager();
-                    ResolveInfo info = packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
-                    if (info != null) {
-                        activityRef.get().startActivity(intent);
-                    } else {
-                        String fallbackUrl = intent.getStringExtra("browser_fallback_url");
-                        if (fallbackUrl != null)
-                            view.loadUrl(fallbackUrl);
-                        else return false;
-                    }
-                    return true;
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-                return false;
-            }
-        } else if (url.startsWith("mailto:")) {
-
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri
-                    .parse(url));
-            intent.putExtra("tabNumber", activityRef.get().getTabNumber());
-            try {
-                activityRef.get().startActivity(intent);
-                return true;
-            } catch (Exception e) {
-                e.printStackTrace();
-                return false;
-            }
-        } else if (url.startsWith("tel:")) {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri
-                    .parse(url));
-            intent.putExtra("tabNumber", activityRef.get().getTabNumber());
-            try {
-                activityRef.get().startActivity(intent);
-                return true;
-            } catch (Exception e) {
-                e.printStackTrace();
-                return false;
-            }
-        } else if (url.startsWith("https://play.google.com/store/")
-                || url.startsWith("market://")) {
-            try {
-                Intent intent = new Intent(Intent.ACTION_VIEW, Uri
-                        .parse(url));
-                intent.putExtra("tabNumber", activityRef.get().getTabNumber());
-                activityRef.get().startActivity(intent);
-                return true;
-            } catch (Exception e) {
-                e.printStackTrace();
-                return false;
-            }
-        } else if (url.startsWith("reader_exit:")) {
-            MainActivity act = activityRef.get();
-            if (act != null) act.runOnUiThread(act::activateReaderMode);
+    private boolean handleUrlLoading(WebView view, String url) {
+        // Play Store / market (must check before generic https)
+        if (url.startsWith("market://") || url.startsWith("https://play.google.com/store/")) {
+            view.stopLoading();
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, "Play Store");
             return true;
-        } else if (url.startsWith("https://maps.google.")
-                || url.startsWith("intent://maps.google.")) {
-
-            // Convert maps intent to normal http link
-            if (url.contains("intent://")) {
-                url = url.replace("intent://", "https://");
-                url = url.substring(0, url.indexOf("#Intent;"));
-
-            }
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri
-                    .parse(url));
-            intent.putExtra("tabNumber", activityRef.get().getTabNumber());
-            try {
-                activityRef.get().startActivity(intent);
-                return true;
-            } catch (Exception e) {
-                e.printStackTrace();
-                return false;
-            }
-        }else if (!url.startsWith("http://") && !url.startsWith("https://")) {
-            Log.d("LB", "SPECIAL " + url);
-            Context context = view.getContext();
-            Intent intent = null;
-            try {
-                intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
-            } catch (URISyntaxException e) {
-                e.printStackTrace();
-            }
-
-            if (intent != null) {
-                view.stopLoading();
-
-                PackageManager packageManager = context.getPackageManager();
-                ResolveInfo info = packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
-                if (info != null) {
-                    context.startActivity(intent);
-                } else {
-                    String fallbackUrl = intent.getStringExtra("browser_fallback_url");
-                    if (fallbackUrl != null)
-                        view.loadUrl(fallbackUrl);
-                    else return false;
-                }
-                return true;
-            }
         }
 
-        return false;
+        // Regular web navigation
+        if (url.startsWith("http://") || url.startsWith("https://")) {
+            return false;
+        }
+
+        view.stopLoading();
+
+        // Maps
+        if (url.startsWith("https://maps.google.") || url.startsWith("intent://maps.google.")) {
+            String mapsUrl = url.replace("intent://", "https://");
+            if (mapsUrl.contains("#Intent;")) mapsUrl = mapsUrl.substring(0, mapsUrl.indexOf("#Intent;"));
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(mapsUrl)), mapsUrl, "Maps");
+            return true;
+        }
+
+        // Email
+        if (url.startsWith("mailto:")) {
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, "email app");
+            return true;
+        }
+
+        // Phone
+        if (url.startsWith("tel:")) {
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, "phone dialer");
+            return true;
+        }
+
+        // intent:// and any other scheme — resolve app name from PackageManager
+        try {
+            Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+            String fallback = intent.getStringExtra("browser_fallback_url");
+            MainActivity act = activityRef.get();
+            String appName = "an external app";
+            if (act != null) {
+                ResolveInfo info = act.getPackageManager().resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
+                if (info != null) {
+                    appName = info.loadLabel(act.getPackageManager()).toString();
+                } else if (fallback != null) {
+                    view.loadUrl(fallback);
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            showIntentDialog(view, url, intent, fallback, appName);
+            return true;
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+     private void showIntentDialog(WebView view, String url, Intent intent, String fallbackUrl, String appDescription) {
+        MainActivity act = activityRef.get();
+        if (act == null) {
+            view.loadUrl(url);
+            return;
+        }
+        act.runOnUiThread(() -> {
+            String title = act.getString(R.string.intent_open_title);
+            String message = String.format(act.getString(R.string.intent_open_message), appDescription);
+             MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(act)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton(act.getString(R.string.btn_open), (d, w) -> view.loadUrl(url))
+                .setNegativeButton(act.getString(R.string.btn_stay_on_page), (d, w) -> {
+                    if (fallbackUrl != null) {
+                        view.loadUrl(fallbackUrl);
+                    }
+                });
+            builder.setCancelable(true);
+            builder.show();
+        });
     }
 
 
@@ -289,8 +273,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
             }
         }
 
-// Apply site-specific settings only when host changes or override state changes
-	String host = Tools.extractHost(url);
+// Apply site-specific settings on every navigation — re-evaluates global defaults too
 	CustomWebView cw = view instanceof CustomWebView ? (CustomWebView) view : null;
 	if (cw != null && (url.startsWith("http://") || url.startsWith("https://"))) {
 		cw.lastValidUrl = url;
@@ -298,21 +281,12 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
 	if (url.startsWith("file://") || url.startsWith("about:")) {
 		if (cw != null && cw.currentHostHasOverrides) {
 			cw.currentHostHasOverrides = false;
+			cw.currentOverrideHost = null;
 			cw.clearSiteSettingsOverrides();
+			if (act != null) act.updateSidebarOverrideVisibility();
 		}
-	} else if (host != null && act != null) {
-		SiteSettingsManager siteMgr = new SiteSettingsManager(act);
-		boolean hasOverrides = siteMgr.hasOverrides(host);
-		if (cw != null && hasOverrides != cw.currentHostHasOverrides) {
-			cw.currentHostHasOverrides = hasOverrides;
-			if (hasOverrides) {
-				SiteSettingsManager.SiteSettings settings = siteMgr.getSettings(host);
-				cw.applySiteSettings(settings);
-			} else {
-				cw.clearSiteSettingsOverrides();
-			}
-		}
-		act.updateSidebarOverrideVisibility();
+	} else if (cw != null && act != null) {
+		cw.recomputeEffectiveSettings();
 	}
     }
 
@@ -387,6 +361,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
 
         if (WV == view) {// check if this webview is being currently shown/used
             // Auto-activate reader mode if site has it overridden & enabled
+            // Use lenient extraction + silent to match manual toggle without nuisance toasts
             if (cwFinished != null && !url.startsWith("data:") && !url.startsWith("file://")) {
                 String host = Tools.extractHost(url);
                 if (host != null) {
@@ -394,7 +369,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                     if (siteMgr.hasOverrides(host)) {
                         SiteSettingsManager.SiteSettings settings = siteMgr.getSettings(host);
                         if (settings.effectiveReaderMode() && !actInner.readerModeActive) {
-                            actInner.activateReaderMode(true);
+                            actInner.activateReaderMode(false, true);
                         }
                     }
                 }
@@ -464,22 +439,25 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                 @SuppressWarnings("unused")
                 public void back() // Must match Javascript interface method of VideoEnabledWebChromeClient
                 {
-                    Log.d("LB", "notify can't go back");
-                    // This code is not executed in the UI thread, so we must force it to happen
-                    new Handler(Looper.getMainLooper()).post(new Runnable()
-                    {
-                        @Override
-                        public void run()
-                        {
-                            if(webView.canGoBack())
-                                webView.goBack();
-                            else if (activityRef.get().drawerLayout.isDrawerOpen(activityRef.get().browserListView)){
-                                activityRef.get().finish();
-                            }else {
-                                activityRef.get().drawerLayout.openDrawer(activityRef.get().browserListView);
+                    Log.d("LB", "JS back() called, opening sidebar");
+                    final MainActivity act = activityRef.get();
+                    if (act != null) {
+                        act.runOnUiThread(() -> {
+                            if (act.drawerLayout != null && act.browserListView != null) {
+                                act.drawerLayout.openDrawer(act.browserListView);
                             }
-                        }
-                    });
+                        });
+                    }
+                }
+
+                @JavascriptInterface
+                @SuppressWarnings("unused")
+                public void exitReaderMode()
+                {
+                    MainActivity act = activityRef.get();
+                    if (act != null) {
+                        new Handler(Looper.getMainLooper()).post(act::activateReaderMode);
+                    }
                 }
             }, "_CustomWebView"); // Must match Javascript interface name of VideoEnabledWebChromeClient
 
@@ -541,6 +519,11 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
     // Is surpressed as the code will only be executed on the correct platform
     private void sslCertificateErrorDialog(WebView view, SslErrorHandler handler, SslError error, int errorCode)
             throws Resources.NotFoundException {
+            MainActivity act = activityRef != null ? activityRef.get() : null;
+            if (act == null) {
+                handler.cancel();
+                return;
+            }
 
             if (!isSSLSnackShowing()) {
                 String title = "SSL Error detected";
@@ -551,7 +534,9 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                     url = error.getUrl();
                 } else {
                     url = error.toString();
-                    url = url.substring(url.lastIndexOf(" on URL: ") + 9);
+                    int idx = url.lastIndexOf(" on URL: ");
+                    if (idx >= 0) url = url.substring(idx + 9);
+                    else url = "";
                 }
 
                 String host = null;
@@ -561,39 +546,39 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                 }
 
 
-                final SharedPreferences sslPreferences = activityRef.get().getSharedPreferences("sslurls", 0);
+                final SharedPreferences sslPreferences = act.getSharedPreferences("sslurls", 0);
 
                 if (host != null && !sslPreferences.contains(host)) {
 
 
-                     String sslWarning = activityRef.get().getResources().getString(
-                             R.string.sslWebsiteWarning);
-                     String proceedQuestion = activityRef.get().getResources().getString(
-                             R.string.sslProceedQuestion);
+                     String sslWarning = act.getResources().getString(
+                              R.string.sslWebsiteWarning);
+                      String proceedQuestion = act.getResources().getString(
+                              R.string.sslProceedQuestion);
 
                      String urlDisplay = url;
                      if (urlDisplay.length()>500)
                          urlDisplay=urlDisplay.substring(0,500)+"...";
 
                      if (errorCode == SslError.SSL_UNTRUSTED) {
-                         msg = String.format(
-                                 activityRef.get().getResources().getString(
-                                         R.string.sslUntrustedMessage), urlDisplay);
+                          msg = String.format(
+                                  act.getResources().getString(
+                                          R.string.sslUntrustedMessage), urlDisplay);
 
-                         title = String
-                                 .format(activityRef.get().getResources().getString(
-                                         R.string.sslUntrustedTitle), urlDisplay);
+                          title = String
+                                  .format(act.getResources().getString(
+                                          R.string.sslUntrustedTitle), urlDisplay);
                      } else if (errorCode == SslError.SSL_IDMISMATCH) {
                          String issuedTo = error.getCertificate().getIssuedTo()
                                  .getCName();
-                         msg = String.format(
-                                 activityRef.get().getResources().getString(
-                                         R.string.sslIdMismatchMessage), urlDisplay,
-                                 issuedTo);
+                          msg = String.format(
+                                  act.getResources().getString(
+                                          R.string.sslIdMismatchMessage), urlDisplay,
+                                  issuedTo);
 
-                         title = String.format(
-                                 activityRef.get().getResources().getString(
-                                         R.string.sslIdMismatchTitle), urlDisplay);
+                          title = String.format(
+                                  act.getResources().getString(
+                                          R.string.sslIdMismatchTitle), urlDisplay);
                      } else if (errorCode == SslError.SSL_DATE_INVALID) {
 
                          Date currentDate = Calendar.getInstance().getTime();
@@ -602,25 +587,25 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
 
                          if (currentDate.after(expiredOn)) {
 
-                             msg = String.format(
-                                     activityRef.get().getResources().getString(
-                                             R.string.sslExpiredMessage), urlDisplay,
-                                     expiredOn.toString());
+                              msg = String.format(
+                                      act.getResources().getString(
+                                              R.string.sslExpiredMessage), urlDisplay,
+                                      expiredOn.toString());
 
-                             title = String.format(
-                                     activityRef.get().getResources().getString(
-                                             R.string.sslExpiredTitle), urlDisplay);
+                              title = String.format(
+                                      act.getResources().getString(
+                                              R.string.sslExpiredTitle), urlDisplay);
                          } else {
                              Date validFrom = error.getCertificate()
                                      .getValidNotBeforeDate();
-                             msg = String.format(
-                                     activityRef.get().getResources().getString(
-                                             R.string.sslNotYetValidMessage), urlDisplay,
-                                     validFrom.toString());
+                              msg = String.format(
+                                      act.getResources().getString(
+                                              R.string.sslNotYetValidMessage), urlDisplay,
+                                      validFrom.toString());
 
-                             title = String.format(
-                                     activityRef.get().getResources().getString(
-                                             R.string.sslNotYetValidTitle), urlDisplay);
+                              title = String.format(
+                                      act.getResources().getString(
+                                              R.string.sslNotYetValidTitle), urlDisplay);
 
                          }
 
@@ -652,16 +637,18 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
             if (headerFileName!=null)
                 fileName = headerFileName;
 
-            onDownloadStartNoStream(activityRef.get(), url, userAgent, contentDisposition, mimetype, fileName, false);
+            onDownloadStartNoStream(activityRef != null ? activityRef.get() : null, url, userAgent, contentDisposition, mimetype, fileName, false);
         }
 
         public boolean isSSLSnackShowing(){
-            return activityRef.get().findViewById(R.id.ssl_snack) !=null;
+            MainActivity a = activityRef != null ? activityRef.get() : null;
+            return a != null && a.findViewById(R.id.ssl_snack) != null;
         }
 
         public void dismissSSLSnack(){
-            if (isSSLSnackShowing()) {
-                ((FrameLayout) activityRef.get().findViewById(R.id.content_frame)).removeView(activityRef.get().findViewById(R.id.ssl_snack));
+            MainActivity a = activityRef != null ? activityRef.get() : null;
+            if (a != null && isSSLSnackShowing()) {
+                ((FrameLayout) a.findViewById(R.id.content_frame)).removeView(a.findViewById(R.id.ssl_snack));
             }
         }
 
@@ -672,8 +659,10 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
      * @param handler SSL handler
      * @param host ssl host source of error
      */
-        public void showSSLSnack(String message, String title, final SslErrorHandler handler, final String host){
-            LinearLayout rl = (LinearLayout) activityRef.get().getLayoutInflater().inflate(R.layout.ssl_snack, null);
+         public void showSSLSnack(String message, String title, final SslErrorHandler handler, final String host){
+            MainActivity a = activityRef != null ? activityRef.get() : null;
+            if (a == null) return;
+            LinearLayout rl = (LinearLayout) a.getLayoutInflater().inflate(R.layout.ssl_snack, null);
             ((TextView)rl.findViewById(R.id.title)).setText(title);
 
             ((TextView)rl.findViewById(R.id.message)).setText(message);
@@ -688,15 +677,18 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
                 @Override
                 public void onClick(View view) {
                     handler.proceed();
-                    SharedPreferences sslPreferences = activityRef.get().getSharedPreferences("sslurls", 0);
-                    sslPreferences.edit().putBoolean(host, true).apply();
+                    MainActivity act2 = activityRef != null ? activityRef.get() : null;
+                    if (act2 != null) {
+                        SharedPreferences sslPreferences = act2.getSharedPreferences("sslurls", 0);
+                        sslPreferences.edit().putBoolean(host, true).apply();
+                    }
                     dismissSSLSnack();
                 }
             });
 
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.gravity = Gravity.BOTTOM;
-            ((FrameLayout)activityRef.get().findViewById(R.id.content_frame)).addView(rl, lp);
+            ((FrameLayout) a.findViewById(R.id.content_frame)).addView(rl, lp);
         }
 
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/security_menu_certificate"
+        android:icon="@drawable/ic_lock"
+        android:title="@string/security_icon_cert" />
+    <item
+        android:id="@+id/security_menu_cookies"
+        android:icon="@drawable/ic_shield"
+        android:title="@string/security_icon_cookies" />
+    <item
+        android:id="@+id/security_menu_settings"
+        android:icon="@drawable/ic_sidebar_site_settings"
+        android:title="@string/security_icon_settings" />
+</menu>

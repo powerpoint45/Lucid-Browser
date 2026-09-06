@@ -190,8 +190,63 @@
     <string name="ua_preset_chrome_android">Chrome op Android</string>
     <string name="ua_preset_firefox_android">Firefox op Android</string>
     <string name="ua_preset_safari_iphone">Safari op iPhone</string>
+    <string name="reader_mode_no_content">Geen leesbare inhoud gevonden</string>
     <string name="error_console">Console</string>
     <string name="error_console_title">Console</string>
     <string name="console_no_output">Geen console-uitvoer voor deze pagina.</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">Externe app openen?</string>
+    <string name="intent_open_message" formatted="false">Deze pagina wil %s openen. Wilt u doorgaan?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">Bestand downloaden</string>
+    <string name="download_dialog_hint">Bestandsnaam</string>
+    <string name="download_dialog_default_name">gedownload_bestand</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">Deze pagina kan als app worden geïnstalleerd.</string>
+    <string name="pwa_install_button">Installeren als app</string>
+    <string name="pwa_add_shortcut">Snelkoppeling toevoegen</string>
+    <string name="shortcut_added_toast">Snelkoppeling toegevoegd aan startscherm</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">Tik om door te gaan</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">JavaScript-console</string>
+    <string name="js_console_hint">JavaScript-expressie…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">Externe app openen</string>
+    <string name="open_external_app_message" formatted="false">Deze pagina wil %s openen.</string>
+    <string name="btn_open">Openen</string>
+    <string name="btn_stay_on_page">Op pagina blijven</string>
+    <string name="btn_load_website">Website laden</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">Deze site gebruikt geen HTTPS. Informatie die u verzendt kan door anderen zichtbaar zijn.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">Kan bestandkiezer niet openen</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">Alle site-instellingen</string>
+    <string name="site_settings_list_empty">Nog geen aangepaste site-instellingen.</string>
+    <string name="site_settings_list_clear_all">Alles wissen</string>
+    <string name="site_settings_list_clear_confirm">Alle aangepaste site-instellingen verwijderen?</string>
+    <string name="site_settings_list_delete">Verwijderen</string>
+    <string name="site_settings_list_delete_confirm">Aangepaste instellingen voor %s verwijderen?</string>
+    <string name="site_settings_override_indicator">(aangepast)</string>
+    <string name="site_settings_view_all">Alle site-instellingen bekijken</string>
+    <string name="site_settings_updated">Site-instellingen bijgewerkt</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">Alle tabbladen sluiten</string>
+    <string name="close_all_tabs_title">Alle tabbladen sluiten?</string>
+    <string name="close_all_tabs_message">Weet u zeker dat u alle geopende tabbladen wilt sluiten?</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

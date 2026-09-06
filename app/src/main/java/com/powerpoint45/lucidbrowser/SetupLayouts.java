@@ -1,12 +1,13 @@
 package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.Intent;
 import android.net.http.SslCertificate;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.PorterDuff.Mode;
 import android.os.Build;
@@ -20,13 +21,16 @@ import android.view.ViewGroup.LayoutParams;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.webkit.CookieManager;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import android.content.res.ColorStateList;
@@ -145,150 +149,28 @@ public class SetupLayouts extends MainActivity {
 		});
 
 
-		// Security icon click — show certificate info
+		// Security icon click — popup menu with Certificate / Cookies / Site Settings
 		View securityIcon = activity.barHolder.findViewById(R.id.browser_security_icon);
 		if (securityIcon != null) {
 			securityIcon.setOnClickListener(v -> {
-				CustomWebView wv = activity.getFocussedWebView();
-				SslCertificate cert = wv != null ? wv.getCertificate() : null;
-				AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-				if (cert != null) {
-					java.security.cert.X509Certificate x509 = getX509Certificate(cert);
-					StringBuilder msg = new StringBuilder();
-					if (x509 != null) {
-						// Version
-						msg.append("Version\n").append("V").append(x509.getVersion()).append("\n\n");
-
-						// Serial number
-						String serial = x509.getSerialNumber().toString(16).toUpperCase();
-						if (serial.length() % 2 != 0) serial = "0" + serial;
-						StringBuilder serialFmt = new StringBuilder();
-						for (int i = 0; i < serial.length(); i++) {
-							if (i > 0 && i % 2 == 0) serialFmt.append(':');
-							serialFmt.append(serial.charAt(i));
-						}
-						msg.append("Serial number\n").append(serialFmt).append("\n\n");
-
-						// Subject
-						msg.append("Subject\n").append(x509.getSubjectDN().getName()).append("\n\n");
-
-						// Subject Alternative Names
-						try {
-							java.util.Collection<java.util.List<?>> sans = x509.getSubjectAlternativeNames();
-							if (sans != null && !sans.isEmpty()) {
-								StringBuilder sanStr = new StringBuilder();
-								for (java.util.List<?> san : sans) {
-									Integer type = (Integer) san.get(0);
-									String val = san.get(1).toString();
-									if (type == 2) sanStr.append("DNS: ").append(val).append("\n");
-									else if (type == 7) sanStr.append("IP: ").append(val).append("\n");
-									else sanStr.append(val).append("\n");
-								}
-								msg.append("Subject Alternative Names\n").append(sanStr).append("\n");
-							}
-						} catch (Exception ignored) {}
-
-						// Issuer
-						msg.append("Issuer\n").append(x509.getIssuerDN().getName()).append("\n\n");
-
-						// Validity
-						msg.append("Valid from\n").append(x509.getNotBefore()).append("\n\n");
-						msg.append("Valid to\n").append(x509.getNotAfter()).append("\n\n");
-
-						// Signature algorithm
-						msg.append("Signature algorithm\n").append(x509.getSigAlgName()).append("\n\n");
-
-						// Public key — full details
-						java.security.PublicKey pk = x509.getPublicKey();
-						msg.append("Public key algorithm\n").append(pk.getAlgorithm()).append("\n\n");
-						if (pk instanceof java.security.interfaces.RSAPublicKey) {
-							java.security.interfaces.RSAPublicKey rsa = (java.security.interfaces.RSAPublicKey) pk;
-							int bits = rsa.getModulus().bitLength();
-							msg.append("Key size\n").append(bits).append("-bit\n\n");
-							msg.append("Public exponent\n").append(rsa.getPublicExponent()).append("\n\n");
-							String mod = rsa.getModulus().toString(16).toUpperCase();
-							if (mod.length() % 2 != 0) mod = "0" + mod;
-							StringBuilder modFmt = new StringBuilder();
-							for (int i = 0; i < mod.length(); i++) {
-								if (i > 0 && i % 2 == 0) modFmt.append(i % 32 == 0 ? '\n' : ':');
-								modFmt.append(mod.charAt(i));
-							}
-							msg.append("Modulus\n").append(modFmt).append("\n\n");
-						} else if (pk instanceof java.security.interfaces.ECPublicKey) {
-							java.security.interfaces.ECPublicKey ec = (java.security.interfaces.ECPublicKey) pk;
-							int bits = ec.getParams().getCurve().getField().getFieldSize();
-							msg.append("Key size\n").append(bits).append("-bit\n\n");
-							java.security.spec.ECPoint w = ec.getW();
-							msg.append("Public point X\n").append(w.getAffineX().toString(16).toUpperCase()).append("\n\n");
-							msg.append("Public point Y\n").append(w.getAffineY().toString(16).toUpperCase()).append("\n\n");
-						} else {
-							// Generic: show base64-encoded SubjectPublicKeyInfo
-							String b64 = android.util.Base64.encodeToString(pk.getEncoded(), android.util.Base64.DEFAULT);
-							msg.append("Public key (Base64)\n").append(b64).append("\n");
-						}
-
-						// Key usage
-						boolean[] ku = x509.getKeyUsage();
-						if (ku != null) {
-							String[] kuNames = {"Digital Signature","Non Repudiation","Key Encipherment",
-									"Data Encipherment","Key Agreement","Key Cert Sign","CRL Sign",
-									"Encipher Only","Decipher Only"};
-							StringBuilder kuStr = new StringBuilder();
-							for (int i = 0; i < ku.length && i < kuNames.length; i++)
-								if (ku[i]) { if (kuStr.length() > 0) kuStr.append(", "); kuStr.append(kuNames[i]); }
-							if (kuStr.length() > 0)
-								msg.append("Key usage\n").append(kuStr).append("\n\n");
-						}
-
-						// Extended key usage
-						try {
-							java.util.List<String> ekus = x509.getExtendedKeyUsage();
-							if (ekus != null && !ekus.isEmpty()) {
-								java.util.Map<String,String> oidNames = new java.util.HashMap<>();
-								oidNames.put("1.3.6.1.5.5.7.3.1","TLS Web Server Authentication");
-								oidNames.put("1.3.6.1.5.5.7.3.2","TLS Web Client Authentication");
-								oidNames.put("1.3.6.1.5.5.7.3.3","Code Signing");
-								oidNames.put("1.3.6.1.5.5.7.3.4","Email Protection");
-								StringBuilder ekuStr = new StringBuilder();
-								for (String oid : ekus) {
-									if (ekuStr.length() > 0) ekuStr.append("\n");
-									ekuStr.append(oidNames.containsKey(oid) ? oidNames.get(oid) : oid);
-								}
-								msg.append("Extended key usage\n").append(ekuStr).append("\n\n");
-							}
-						} catch (Exception ignored) {}
-
-						// Basic constraints
-						int bc = x509.getBasicConstraints();
-						msg.append("CA certificate\n").append(bc >= 0 ? "Yes" : "No").append("\n\n");
-
-						// Fingerprints
-						try {
-							byte[] der = x509.getEncoded();
-							java.security.MessageDigest sha1 = java.security.MessageDigest.getInstance("SHA-1");
-							java.security.MessageDigest sha256 = java.security.MessageDigest.getInstance("SHA-256");
-							msg.append("SHA-1 fingerprint\n").append(hexColons(sha1.digest(der))).append("\n\n");
-							msg.append("SHA-256 fingerprint\n").append(hexColons(sha256.digest(der)));
-						} catch (Exception ignored) {}
-					} else {
-						// Fallback to basic SslCertificate fields
-						SslCertificate.DName issuedTo = cert.getIssuedTo();
-						SslCertificate.DName issuedBy = cert.getIssuedBy();
-						msg.append("Subject\nCN=").append(issuedTo.getCName());
-						if (!issuedTo.getOName().isEmpty()) msg.append(", O=").append(issuedTo.getOName());
-						msg.append("\n\nIssuer\nCN=").append(issuedBy.getCName());
-						if (!issuedBy.getOName().isEmpty()) msg.append(", O=").append(issuedBy.getOName());
-						msg.append("\n\nValid from\n").append(cert.getValidNotBefore());
-						msg.append("\n\nValid to\n").append(cert.getValidNotAfter());
+				android.widget.PopupMenu popup = new android.widget.PopupMenu(activity, v);
+				popup.inflate(R.menu.security_icon_menu);
+				popup.setOnMenuItemClickListener(item -> {
+					CustomWebView wv = activity.getFocussedWebView();
+					int itemId = item.getItemId();
+					if (itemId == R.id.security_menu_certificate) {
+						showCertificateDialog(activity, wv);
+						return true;
+					} else if (itemId == R.id.security_menu_cookies) {
+						showCookiesDialog(activity, wv);
+						return true;
+					} else if (itemId == R.id.security_menu_settings) {
+						activity.showSiteSettingsDialog();
+						return true;
 					}
-					builder.setTitle(activity.getString(R.string.security_secure));
-					builder.setMessage(msg.toString());
-				} else {
-					builder.setTitle(activity.getString(R.string.security_insecure));
-					builder.setMessage("This site does not use HTTPS. Information you send could be visible to others.");
-				}
-				builder.setPositiveButton(android.R.string.ok, null);
-				builder.show();
+					return false;
+				});
+				popup.show();
 			});
 		}
 
@@ -697,6 +579,25 @@ public class SetupLayouts extends MainActivity {
 			listBtn.setOnClickListener(v -> { /* already in list mode – no-op */ });
 			gridBtn.setOnClickListener(v -> activity.showTabOverview());
 		}
+		ImageView closeAllBtn = sidebarHeader.findViewById(R.id.header_close_all_btn);
+		if (closeAllBtn != null) {
+			androidx.core.widget.ImageViewCompat.setImageTintList(closeAllBtn, ColorStateList.valueOf(textColor));
+			closeAllBtn.setAlpha(0.6f);
+			closeAllBtn.setOnClickListener(v -> {
+				MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+				builder.setTitle(R.string.close_all_tabs_title);
+				builder.setMessage(R.string.close_all_tabs_message);
+				builder.setPositiveButton(activity.getString(android.R.string.yes), (dialog, which) -> {
+					activity.closeAllTabs();
+					if (activity.drawerLayout != null && activity.browserListView != null) {
+						activity.drawerLayout.closeDrawer(activity.browserListView);
+					}
+				});
+				builder.setNegativeButton(activity.getString(android.R.string.cancel), null);
+				builder.setCancelable(true);
+				builder.show();
+			});
+		}
 		activity.browserListView.addHeaderView(sidebarHeader, null, false);
 
 		activity.browserListView.addFooterView(LL); // Add the newly styled layout as footer
@@ -975,25 +876,26 @@ public class SetupLayouts extends MainActivity {
 	// --- Ad-block shield state helpers ---
 
 	static void applyAdblockShieldState(boolean anyBlocking) {
-		if (LL == null) return;
-		ImageView circleIcon = LL.findViewById(R.id.status_toggle_adblock_icon);
-		ImageView shieldIcon = LL.findViewById(R.id.adblock_icon_overlay_shield_icon);
-		if (circleIcon == null || shieldIcon == null) return;
-		circleIcon.setImageResource(anyBlocking ? R.drawable.circle_green : R.drawable.circle_red);
-		shieldIcon.setAlpha(anyBlocking ? 1.0f : 0.3f);
-		if (anyBlocking) shieldIcon.clearColorFilter();
-		else shieldIcon.setColorFilter(android.graphics.Color.GRAY, android.graphics.PorterDuff.Mode.MULTIPLY);
-	}
+ 		if (LL == null) return;
+ 		ImageView circleIcon = LL.findViewById(R.id.status_toggle_adblock_icon);
+ 		ImageView shieldIcon = LL.findViewById(R.id.adblock_icon_overlay_shield_icon);
+ 		if (circleIcon == null || shieldIcon == null) return;
+ 		circleIcon.setImageResource(anyBlocking ? R.drawable.circle_green : R.drawable.circle_red);
+ 		shieldIcon.setVisibility(anyBlocking ? View.VISIBLE : View.GONE);
+ 		shieldIcon.setAlpha(1.0f);
+ 		shieldIcon.clearColorFilter();
+ 	}
 
 	static void applyAdblockShieldLoading() {
-		if (LL == null) return;
-		ImageView circleIcon = LL.findViewById(R.id.status_toggle_adblock_icon);
-		ImageView shieldIcon = LL.findViewById(R.id.adblock_icon_overlay_shield_icon);
-		if (circleIcon == null || shieldIcon == null) return;
-		circleIcon.setImageResource(R.drawable.circle_orange);
-		shieldIcon.setAlpha(0.3f);
-		shieldIcon.setColorFilter(android.graphics.Color.GRAY, android.graphics.PorterDuff.Mode.MULTIPLY);
-	}
+ 		if (LL == null) return;
+ 		ImageView circleIcon = LL.findViewById(R.id.status_toggle_adblock_icon);
+ 		ImageView shieldIcon = LL.findViewById(R.id.adblock_icon_overlay_shield_icon);
+ 		if (circleIcon == null || shieldIcon == null) return;
+ 		circleIcon.setImageResource(R.drawable.circle_orange);
+ 		shieldIcon.setVisibility(View.GONE);
+ 		shieldIcon.setAlpha(1.0f);
+ 		shieldIcon.clearColorFilter();
+ 	}
 
 	static void updateBlockCounters(MainActivity activity) {
 		if (LL == null) return;
@@ -1062,5 +964,332 @@ public class SetupLayouts extends MainActivity {
 		dlgView.findViewById(R.id.dlg_btn_cancel).setOnClickListener(v -> dialog.dismiss());
 
 		dialog.show();
+	}
+
+	/** Show the full SSL certificate info dialog. */
+	static void showCertificateDialog(MainActivity activity, CustomWebView wv) {
+		SslCertificate cert = wv != null ? wv.getCertificate() : null;
+		MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+		if (cert != null) {
+			java.security.cert.X509Certificate x509 = getX509Certificate(cert);
+			StringBuilder msg = new StringBuilder();
+			if (x509 != null) {
+				msg.append("Version\n").append("V").append(x509.getVersion()).append("\n\n");
+				String serial = x509.getSerialNumber().toString(16).toUpperCase();
+				if (serial.length() % 2 != 0) serial = "0" + serial;
+				StringBuilder serialFmt = new StringBuilder();
+				for (int i = 0; i < serial.length(); i++) {
+					if (i > 0 && i % 2 == 0) serialFmt.append(':');
+					serialFmt.append(serial.charAt(i));
+				}
+				msg.append("Serial number\n").append(serialFmt).append("\n\n");
+				msg.append("Subject\n").append(x509.getSubjectDN().getName()).append("\n\n");
+				try {
+					java.util.Collection<java.util.List<?>> sans = x509.getSubjectAlternativeNames();
+					if (sans != null && !sans.isEmpty()) {
+						StringBuilder sanStr = new StringBuilder();
+						for (java.util.List<?> san : sans) {
+							Integer type = (Integer) san.get(0);
+							String val = san.get(1).toString();
+							if (type == 2) sanStr.append("DNS: ").append(val).append("\n");
+							else if (type == 7) sanStr.append("IP: ").append(val).append("\n");
+							else sanStr.append(val).append("\n");
+						}
+						msg.append("Subject Alternative Names\n").append(sanStr).append("\n");
+					}
+				} catch (Exception ignored) {}
+				msg.append("Issuer\n").append(x509.getIssuerDN().getName()).append("\n\n");
+				msg.append("Valid from\n").append(x509.getNotBefore()).append("\n\n");
+				msg.append("Valid to\n").append(x509.getNotAfter()).append("\n\n");
+				msg.append("Signature algorithm\n").append(x509.getSigAlgName()).append("\n\n");
+				java.security.PublicKey pk = x509.getPublicKey();
+				msg.append("Public key algorithm\n").append(pk.getAlgorithm()).append("\n\n");
+				if (pk instanceof java.security.interfaces.RSAPublicKey) {
+					java.security.interfaces.RSAPublicKey rsa = (java.security.interfaces.RSAPublicKey) pk;
+					msg.append("Key size\n").append(rsa.getModulus().bitLength()).append("-bit\n\n");
+					msg.append("Public exponent\n").append(rsa.getPublicExponent()).append("\n\n");
+					String mod = rsa.getModulus().toString(16).toUpperCase();
+					if (mod.length() % 2 != 0) mod = "0" + mod;
+					StringBuilder modFmt = new StringBuilder();
+					for (int i = 0; i < mod.length(); i++) {
+						if (i > 0 && i % 2 == 0) modFmt.append(i % 32 == 0 ? '\n' : ':');
+						modFmt.append(mod.charAt(i));
+					}
+					msg.append("Modulus\n").append(modFmt).append("\n\n");
+				} else if (pk instanceof java.security.interfaces.ECPublicKey) {
+					java.security.interfaces.ECPublicKey ec = (java.security.interfaces.ECPublicKey) pk;
+					msg.append("Key size\n").append(ec.getParams().getCurve().getField().getFieldSize()).append("-bit\n\n");
+					java.security.spec.ECPoint w = ec.getW();
+					msg.append("Public point X\n").append(w.getAffineX().toString(16).toUpperCase()).append("\n\n");
+					msg.append("Public point Y\n").append(w.getAffineY().toString(16).toUpperCase()).append("\n\n");
+				} else {
+					String b64 = android.util.Base64.encodeToString(pk.getEncoded(), android.util.Base64.DEFAULT);
+					msg.append("Public key (Base64)\n").append(b64).append("\n");
+				}
+				boolean[] ku = x509.getKeyUsage();
+				if (ku != null) {
+					String[] kuNames = {"Digital Signature","Non Repudiation","Key Encipherment",
+							"Data Encipherment","Key Agreement","Key Cert Sign","CRL Sign",
+							"Encipher Only","Decipher Only"};
+					StringBuilder kuStr = new StringBuilder();
+					for (int i = 0; i < ku.length && i < kuNames.length; i++)
+						if (ku[i]) { if (kuStr.length() > 0) kuStr.append(", "); kuStr.append(kuNames[i]); }
+					if (kuStr.length() > 0)
+						msg.append("Key usage\n").append(kuStr).append("\n\n");
+				}
+				try {
+					java.util.List<String> ekus = x509.getExtendedKeyUsage();
+					if (ekus != null && !ekus.isEmpty()) {
+						java.util.Map<String,String> oidNames = new java.util.HashMap<>();
+						oidNames.put("1.3.6.1.5.5.7.3.1","TLS Web Server Authentication");
+						oidNames.put("1.3.6.1.5.5.7.3.2","TLS Web Client Authentication");
+						oidNames.put("1.3.6.1.5.5.7.3.3","Code Signing");
+						oidNames.put("1.3.6.1.5.5.7.3.4","Email Protection");
+						StringBuilder ekuStr = new StringBuilder();
+						for (String oid : ekus) {
+							if (ekuStr.length() > 0) ekuStr.append("\n");
+							ekuStr.append(oidNames.containsKey(oid) ? oidNames.get(oid) : oid);
+						}
+						msg.append("Extended key usage\n").append(ekuStr).append("\n\n");
+					}
+				} catch (Exception ignored) {}
+				int bc = x509.getBasicConstraints();
+				msg.append("CA certificate\n").append(bc >= 0 ? "Yes" : "No").append("\n\n");
+				try {
+					byte[] der = x509.getEncoded();
+					java.security.MessageDigest sha1 = java.security.MessageDigest.getInstance("SHA-1");
+					java.security.MessageDigest sha256 = java.security.MessageDigest.getInstance("SHA-256");
+					msg.append("SHA-1 fingerprint\n").append(hexColons(sha1.digest(der))).append("\n\n");
+					msg.append("SHA-256 fingerprint\n").append(hexColons(sha256.digest(der)));
+				} catch (Exception ignored) {}
+			} else {
+				SslCertificate.DName issuedTo = cert.getIssuedTo();
+				SslCertificate.DName issuedBy = cert.getIssuedBy();
+				msg.append("Subject\nCN=").append(issuedTo.getCName());
+				if (!issuedTo.getOName().isEmpty()) msg.append(", O=").append(issuedTo.getOName());
+				msg.append("\n\nIssuer\nCN=").append(issuedBy.getCName());
+				if (!issuedBy.getOName().isEmpty()) msg.append(", O=").append(issuedBy.getOName());
+				msg.append("\n\nValid from\n").append(cert.getValidNotBefore());
+				msg.append("\n\nValid to\n").append(cert.getValidNotAfter());
+			}
+			builder.setTitle(activity.getString(R.string.security_secure));
+			builder.setMessage(msg.toString());
+		} else {
+			builder.setTitle(activity.getString(R.string.security_insecure));
+			builder.setMessage(activity.getString(R.string.security_insecure_message));
+		}
+		builder.setPositiveButton(android.R.string.ok, null);
+		builder.show();
+	}
+
+	/** Show a clean cookie list with per-item and bulk clear. */
+	@SuppressWarnings("deprecation")
+	static void showCookiesDialog(MainActivity activity, CustomWebView wv) {
+		String url = wv != null ? wv.getUrl() : null;
+		if (url == null || url.isEmpty()) url = wv != null ? wv.lastValidUrl : null;
+		if (url == null || url.isEmpty()) {
+			MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+			builder.setTitle("Cookies");
+			builder.setMessage("No page loaded.");
+			builder.setPositiveButton(android.R.string.ok, null);
+			builder.show();
+			return;
+		}
+
+		final String cookieUrl = url;
+		final String host = Tools.extractHost(url);
+		final CookieManager cm = CookieManager.getInstance();
+		MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+		builder.setTitle("Cookies");
+
+		LinearLayout container = new LinearLayout(activity);
+		container.setOrientation(LinearLayout.VERTICAL);
+		container.setPadding(32, 16, 32, 16);
+
+		// Show loading state
+		TextView loadingTv = new TextView(activity);
+		loadingTv.setText("Loading cookies\u2026");
+		loadingTv.setPadding(0, 24, 0, 24);
+		loadingTv.setGravity(android.view.Gravity.CENTER);
+		container.addView(loadingTv);
+
+		builder.setView(container);
+		builder.setPositiveButton(android.R.string.ok, null);
+		AlertDialog dialog = builder.show();
+
+		// Collect cookies via multiple strategies
+		final java.util.LinkedHashMap<String, String> cookieMap = new java.util.LinkedHashMap<>();
+
+		// Strategy 1: Try getCookie with many URL variations synchronously
+		for (String tryUrl : new String[]{url, "https://" + host, "http://" + host}) {
+			if (tryUrl != null) {
+				String cookies = cm.getCookie(tryUrl);
+				if (cookies != null && !cookies.isEmpty()) {
+					parseCookies(cookies, cookieMap);
+				}
+			}
+		}
+
+		// Also try listing all cookies via JS evaluation in the WebView
+		if (wv != null) {
+			wv.evaluateJavascript("(function(){var c=document.cookie;if(!c)return null;var p=c.split(';');var r=[];for(var i=0;i<p.length;i++){var kv=p[i].trim().split('=');r.push({n:kv[0],v:kv.slice(1).join('=')});}return JSON.stringify(r);})()", value -> {
+				String json = value != null ? value.replace("\"", "") : null;
+				if (json != null && !json.equals("null") && !json.isEmpty()) {
+					try {
+						org.json.JSONArray arr = new org.json.JSONArray(json);
+						for (int i = 0; i < arr.length(); i++) {
+							org.json.JSONObject obj = arr.getJSONObject(i);
+							String n = obj.optString("n", "");
+							String v = obj.optString("v", "");
+							cookieMap.putIfAbsent(n, v);
+						}
+					} catch (Exception ignored) {}
+				}
+
+				// Build UI on main thread
+				activity.runOnUiThread(() -> {
+					container.removeView(loadingTv);
+					buildCookieList(activity, cookieUrl, host, cm, cookieMap, dialog, wv, container);
+				});
+			});
+		} else {
+			activity.runOnUiThread(() -> {
+				container.removeView(loadingTv);
+				buildCookieList(activity, cookieUrl, host, cm, cookieMap, dialog, wv, container);
+			});
+		}
+	}
+
+	/** Build the cookie list UI with checkboxes, clear buttons. */
+	static void buildCookieList(MainActivity activity, String cookieUrl, String host, CookieManager cm,
+	                             java.util.LinkedHashMap<String, String> cookieMap,
+	                             AlertDialog dialog, CustomWebView wv, LinearLayout container) {
+
+		if (!cookieMap.isEmpty()) {
+			TextView hostHeader = new TextView(activity);
+			hostHeader.setText("Cookies for " + host);
+			hostHeader.setTypeface(null, Typeface.BOLD);
+			hostHeader.setTextSize(16f);
+			hostHeader.setTextColor(Color.BLACK);
+			hostHeader.setPadding(0, 8, 0, 8);
+			container.addView(hostHeader);
+
+			ScrollView scroll = new ScrollView(activity);
+			LinearLayout list = new LinearLayout(activity);
+			list.setOrientation(LinearLayout.VERTICAL);
+
+			for (java.util.Map.Entry<String, String> entry : cookieMap.entrySet()) {
+				LinearLayout row = new LinearLayout(activity);
+				row.setOrientation(LinearLayout.HORIZONTAL);
+				row.setPadding(8, 8, 8, 8);
+
+				CheckBox cb = new CheckBox(activity);
+
+				LinearLayout info = new LinearLayout(activity);
+				info.setOrientation(LinearLayout.VERTICAL);
+				info.setLayoutParams(new LinearLayout.LayoutParams(
+						LinearLayout.LayoutParams.MATCH_PARENT,
+						LinearLayout.LayoutParams.WRAP_CONTENT));
+				info.setPadding(8, 0, 0, 0);
+
+				TextView nameTv = new TextView(activity);
+				nameTv.setText(entry.getKey());
+				nameTv.setTypeface(null, Typeface.BOLD);
+				nameTv.setTextColor(Color.BLACK);
+
+				String value = entry.getValue() != null ? entry.getValue() : "";
+				TextView valueTv = new TextView(activity);
+				if (value.length() > 80) value = value.substring(0, 77) + "...";
+				valueTv.setText("Value: " + value);
+				valueTv.setTextColor(Color.GRAY);
+				valueTv.setTextSize(12f);
+
+				info.addView(nameTv);
+				info.addView(valueTv);
+				row.addView(cb);
+				row.addView(info);
+				row.setTag(entry.getKey());
+
+				row.setOnClickListener(rowView -> {
+					ViewGroup vg = (ViewGroup) rowView;
+					for (int i = 0; i < vg.getChildCount(); i++) {
+						if (vg.getChildAt(i) instanceof CheckBox) {
+							((CheckBox) vg.getChildAt(i)).setChecked(!((CheckBox) vg.getChildAt(i)).isChecked());
+							break;
+						}
+					}
+				});
+				list.addView(row, new LinearLayout.LayoutParams(
+						LinearLayout.LayoutParams.MATCH_PARENT,
+						LinearLayout.LayoutParams.WRAP_CONTENT));
+			}
+			scroll.addView(list);
+			container.addView(scroll, new LinearLayout.LayoutParams(
+					LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+
+			LinearLayout btnRow = new LinearLayout(activity);
+			btnRow.setOrientation(LinearLayout.HORIZONTAL);
+			btnRow.setGravity(android.view.Gravity.END);
+			btnRow.setPadding(0, 16, 0, 0);
+
+			android.widget.Button clearSelected = new android.widget.Button(activity);
+			clearSelected.setText("Clear Selected");
+			clearSelected.setMinWidth(0);
+			clearSelected.setOnClickListener(v -> {
+				for (int i = 0; i < list.getChildCount(); i++) {
+					LinearLayout r = (LinearLayout) list.getChildAt(i);
+					String cname = (String) r.getTag();
+					boolean checked = false;
+					for (int j = 0; j < r.getChildCount(); j++) {
+						if (r.getChildAt(j) instanceof CheckBox) {
+							checked = ((CheckBox) r.getChildAt(j)).isChecked();
+							break;
+						}
+					}
+					if (checked) {
+						cm.setCookie(cookieUrl, cname + "=; Max-Age=0; domain=" + host);
+					}
+				}
+				cm.flush();
+				dialog.dismiss();
+				if (wv != null) wv.reload();
+			});
+			btnRow.addView(clearSelected, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+			android.widget.Button clearAll = new android.widget.Button(activity);
+			clearAll.setText("Clear All");
+			clearAll.setMinWidth(0);
+			clearAll.setPadding(16, 0, 0, 0);
+			clearAll.setOnClickListener(v -> {
+				if (host != null) {
+					cm.setCookie("https://" + host, "");
+					cm.setCookie("http://" + host, "");
+				}
+				cm.flush();
+				dialog.dismiss();
+				if (wv != null) wv.reload();
+			});
+			btnRow.addView(clearAll, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+			container.addView(btnRow);
+		} else {
+			TextView empty = new TextView(activity);
+			empty.setText("No cookies for this site.");
+			empty.setPadding(0, 24, 0, 24);
+			empty.setGravity(android.view.Gravity.CENTER);
+			container.addView(empty);
+		}
+	}
+
+	static void parseCookies(String cookies, java.util.LinkedHashMap<String, String> map) {
+		if (cookies == null) return;
+		for (String pair : cookies.split(";")) {
+			int idx = pair.indexOf('=');
+			if (idx > 0) {
+				String name = pair.substring(0, idx).trim();
+				String value = pair.substring(idx + 1).trim();
+				map.putIfAbsent(name, value);
+			}
+		}
 	}
 }

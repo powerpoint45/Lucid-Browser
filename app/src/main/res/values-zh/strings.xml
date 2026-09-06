@@ -190,8 +190,62 @@
     <string name="ua_preset_chrome_android">Android版Chrome</string>
     <string name="ua_preset_firefox_android">Android版Firefox</string>
     <string name="ua_preset_safari_iphone">iPhone版Safari</string>
+    <string name="reader_mode_no_content">未找到可读内容</string>
     <string name="error_console">控制台</string>
     <string name="error_console_title">控制台</string>
     <string name="console_no_output">此页面没有控制台输出。</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">打开外部应用？</string>
+    <string name="intent_open_message" formatted="false">此页面想要打开 %s。您确定要继续吗？</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">下载文件</string>
+    <string name="download_dialog_hint">文件名</string>
+    <string name="download_dialog_default_name">下载文件</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">此页面支持作为应用安装。</string>
+    <string name="pwa_install_button">作为应用安装</string>
+    <string name="pwa_add_shortcut">添加快捷方式</string>
+    <string name="shortcut_added_toast">快捷方式已添加到主屏幕</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">点击继续</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">JavaScript 控制台</string>
+    <string name="js_console_hint">JavaScript 表达式…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">打开外部应用</string>
+    <string name="open_external_app_message" formatted="false">此页面想要打开 %s。</string>
+    <string name="btn_open">打开</string>
+    <string name="btn_stay_on_page">留在当前页面</string>
+    <string name="btn_load_website">加载网站</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">此网站不使用 HTTPS。您发送的信息可能会被他人看到。</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">无法打开文件选择器</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">所有站点设置</string>
+    <string name="site_settings_list_empty">暂无自定义站点设置。</string>
+    <string name="site_settings_list_clear_all">全部清除</string>
+    <string name="site_settings_list_clear_confirm">删除所有自定义站点设置？</string>
+    <string name="site_settings_list_delete">删除</string>
+    <string name="site_settings_list_delete_confirm">删除 %s 的自定义设置？</string>
+    <string name="site_settings_override_indicator">（自定义）</string>
+    <string name="site_settings_view_all">查看所有站点设置</string>
+    <string name="site_settings_updated">站点设置已更新</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">关闭所有标签页</string>
+    <string name="close_all_tabs_title">关闭所有标签页？</string>
+    <string name="close_all_tabs_message">确定要关闭所有打开的标签页吗？</string>
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

@@ -4,7 +4,17 @@
             "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeReleaseResources-44:/values-v24/values-v24.xml",
             "map": [
                 {
-                    "source": "/home/michael/.gradle/caches/8.13/transforms/375bd453e1a715ef45c568d4b0b46521/transformed/material-1.12.0/res/values-v24/values-v24.xml",
+                    "source": "/home/michael/.gradle/caches/9.5.0/transforms/66b01308033dd4c0b10df410884e7ef5/transformed/appcompat-1.7.1/res/values-v24/values-v24.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,212",
+                        "endColumns": "156,134",
+                        "endOffsets": "207,342"
+                    }
+                },
+                {
+                    "source": "/home/michael/.gradle/caches/9.5.0/transforms/842efd956fcca966f4954d7a13464a3e/transformed/material-1.12.0/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,9,12,15",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -23,17 +33,7 @@
                     }
                 },
                 {
-                    "source": "/home/michael/.gradle/caches/8.13/transforms/5fb030aafe02535a0827aa16b3bbe1b1/transformed/appcompat-1.7.1/res/values-v24/values-v24.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,212",
-                        "endColumns": "156,134",
-                        "endOffsets": "207,342"
-                    }
-                },
-                {
-                    "source": "/home/michael/.gradle/caches/8.13/transforms/8a4bcf2015b0f0721f5c73ffb7bee621/transformed/media-1.0.0/res/values-v24/values-v24.xml",
+                    "source": "/home/michael/.gradle/caches/9.5.0/transforms/752c35e77ae825494f640b9b8960afcc/transformed/media-1.0.0/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

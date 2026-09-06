@@ -1,8 +1,10 @@
 package com.powerpoint45.lucidbrowser;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PorterDuff.Mode;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
@@ -45,16 +47,29 @@ class BookmarkMoveDialog extends Dialog {
 
 		// Set Theme
 		if (Properties.appProp.darkTheme) {
+			int textColor = getThemeAttrColor(context, android.R.attr.textColorPrimary);
+			int secondaryColor = getThemeAttrColor(context, android.R.attr.textColorSecondary);
+			int surfaceColor = getThemeAttrColor(context, com.google.android.material.R.attr.colorSurface);
 			((TextView) (dialogLayout.findViewById(R.id.bookmark_title)))
-					.setTextColor(Color.WHITE);
+					.setTextColor(textColor);
 			dialogLayout.findViewById(R.id.current_location)
-					.setBackgroundColor(Color.DKGRAY);
+					.setBackgroundColor(surfaceColor);
 			((TextView) (dialogLayout.findViewById(R.id.current_location)))
-					.setTextColor(Color.GRAY);
+					.setTextColor(secondaryColor);
 			((ImageView) (dialogLayout.findViewById(R.id.bookmark_icon)))
-					.setColorFilter(Color.WHITE, Mode.SRC_ATOP);
+					.setColorFilter(textColor, Mode.SRC_ATOP);
 		} else {
-			// uses light theme
+			int textColor = getThemeAttrColor(context, android.R.attr.textColorPrimary);
+			int secondaryColor = getThemeAttrColor(context, android.R.attr.textColorSecondary);
+			int surfaceColor = getThemeAttrColor(context, com.google.android.material.R.attr.colorSurface);
+			((TextView) (dialogLayout.findViewById(R.id.bookmark_title)))
+					.setTextColor(textColor);
+			dialogLayout.findViewById(R.id.current_location)
+					.setBackgroundColor(surfaceColor);
+			((TextView) (dialogLayout.findViewById(R.id.current_location)))
+					.setTextColor(secondaryColor);
+			((ImageView) (dialogLayout.findViewById(R.id.bookmark_icon)))
+					.setColorFilter(textColor, Mode.SRC_ATOP);
 		}
 
 		setContentView(dialogLayout);
@@ -130,5 +145,11 @@ class BookmarkMoveDialog extends Dialog {
 						}
 					}
 				});
+	}
+
+	private static int getThemeAttrColor(Context context, int attr) {
+		TypedValue value = new TypedValue();
+		context.getTheme().resolveAttribute(attr, value, true);
+		return value.data;
 	}
 }

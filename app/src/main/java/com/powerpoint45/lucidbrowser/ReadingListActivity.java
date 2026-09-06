@@ -1,6 +1,7 @@
 package com.powerpoint45.lucidbrowser;
 
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -103,7 +104,7 @@ public class ReadingListActivity extends AppCompatActivity {
         }
 
         private void deleteItem(ReadingListItem item, int position) {
-            new AlertDialog.Builder(ReadingListActivity.this)
+             new MaterialAlertDialogBuilder(ReadingListActivity.this)
                 .setMessage(R.string.reading_list_remove_confirm)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     new Thread(() ->

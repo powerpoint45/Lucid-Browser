@@ -1,1 +1,1 @@
-{"options":{"minApiLevel":"21","isDebugModeEnabled":false},"version":"8.13.19"}
+{"dexFiles":[{"checksum":"98ead9f7d469278de330786bbfa8824e4b91a436f2e7235199792b2a5247806c","sizeInBytes":9073840,"startup":false},{"checksum":"ca4d52b60e1868a5dc94b57a71687256683fdcb4a45818fb8166ea1a82fadad9","sizeInBytes":1417168,"startup":false}],"options":{"minApiLevel":"21","isDebugModeEnabled":false},"version":"9.3.16"}

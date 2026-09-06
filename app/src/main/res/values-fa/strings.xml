@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>  
+	<string name="sslIdMismatchMessage" formatted="false">صفحه وب در\n\n%1s\n\nدارای گواهی SSL است که تنها برای %2s معتبر است.</string>
+	<string name="sslExpiredMessage" formatted="false">صفحه وب در\n\n%1s\n\nدارای گواهی SSL منقضی‌شده است. این گواهی پس از %2s منقضی شد.</string>
+	<string name="sslNotYetValidMessage" formatted="false">صفحه وب در\n\n%1s\n\nدارای گواهی SSL است که هنوز معتبر نیست. از تاریخ %2s معتبر خواهد بود.</string>
+	<string name="sslUntrustedMessage" formatted="false">صفحه وب در\n\n%s\n\nدارای گواهی SSL خودامضا است.</string>
+
+	<string name="sidebar_dark">تیره</string>
+	<string name="sidebar_light">روشن</string>
+	<string name="menu_settings">تنظیمات</string>
+	<string name="wallpaper_instructions">انتخاب عملیات</string>
+	<string name="search">جستجو</string>
+	<string name="bookmarks">نشان‌ها</string>
+	<string name="home">خانه</string>
+	<string name="set_home">تنظیم به‌عنوان صفحه اصلی</string>
+	<string name="share">اشتراک‌گذاری</string>
+	<string name="saveimage">ذخیره تصویر</string>
+	<string name="openinnewtab">باز کردن در زبانه جدید</string>
+	<string name="mainsettingstitle">تنظیمات اصلی</string>
+	<string name="sidebarsettingstitle">تنظیمات نوار کناری</string>
+	<string name="advancedsettingstitle">تنظیمات پیشرفته</string>
+	<string name="websettingstitle">تنظیمات مرورگر</string>
+
+	<string name="fullscreentitle">تمام‌صفحه</string>
+	<string name="fullscreensummary">نمایش یا پنهان‌سازی نوار وضعیت</string>
+	<string name="transparentnavtitle">نوار پیمایش شفاف</string>
+	<string name="transparentnavsummary">فعال یا غیرفعال کردن نوار پیمایش شفاف</string>
+	<string name="transparentstatustitle">نوار وضعیت شفاف</string>
+	<string name="transparentstatussummary">فعال یا غیرفعال کردن نوار وضعیت شفاف</string>
+	<string name="sidebarthemetitle">پوسته نوار کناری</string>
+	<string name="sidebarthemesummary">تنظیم پوسته نوار کناری</string>
+	<string name="resettitle">بازگرداندن تنظیمات به حالت پیش‌فرض</string>
+	<string name="resetsummary">بازنشانی همه تنظیمات به مقادیر پیش‌فرض آن‌ها</string>
+	<string name="showbackgroundonurlbartitle">نمایش پس‌زمینه در نوار نشانی</string>
+	<string name="showbackgroundonurlbarsummary">افزودن پس‌زمینه به نوار نشانی</string>
+	<string name="clearhistorytitle">پاک‌سازی تاریخچه</string>
+	<string name="clearcachetitle">پاک‌سازی حافظه پنهان</string>
+	<string name="clearcookiestitle">پاک‌سازی کوکی‌ها</string>
+	<string name="complete">عملیات تکمیل شد</string>
+	<string name="failed">عملیات ناموفق بود</string>
+	<string name="savedimage">تصویر ذخیره شد در</string>
+	<string name="cat_title_appearance">ظاهر</string>
+	<string name="cat_title_tools">ابزارها</string>
+	<string name="cat_title_setup">راه‌اندازی</string>
+	<string name="urlbarcolortitle">رنگ نوار نشانی</string>
+	<string name="urlbarcolorsummary">تنظیم رنگ پس‌زمینه نوار نشانی</string>
+	<string name="clearonexittitle">پاک‌سازی ردپای مرورگر هنگام خروج</string>
+	<string name="clearonexitsummary">خروج از مرورگر تاریخچه، حافظه پنهان و کوکی‌ها را پاک می‌کند</string>
+	<string name="sidebar_custom">سفارشی</string>
+	<string name="sidebarcolortitle">رنگ نوار کناری</string>
+	<string name="sidebarcolorsummary">تنظیم رنگ نوار کناری</string>
+	<string name="sidebartextcolortitle">رنگ متن نوار کناری</string>
+	<string name="sidebartextcolorsummary">تنظیم رنگ متن نوار کناری</string>
+	<string name="desktopviewtitle">فعال‌سازی نمای دسکتاپ</string>
+	<string name="desktopviewsummary">نمایش صفحات وب مانند مرورگر دسکتاپ</string>
+	<string name="cat_title_content">محتوا</string>
+	<string name="enablecookies">اجازه کوکی‌ها</string>
+	<string name="enableimages">بارگذاری تصاویر</string>
+	<string name="urlbardefault">جستجو یا نشانی را وارد کنید</string>
+	<string name="font_size_title">اندازه قلم</string>
+	<string name="font_size_summary">تنظیم اندازه قلم متن</string>
+	<string name="sidebar_switched_title">جابجایی محل نوار کناری</string>
+	<string name="sidebar_switched_summary">نوارهای کناری در صفحه جابه‌جا می‌شوند</string>
+	<string name="exit">خروج</string>
+	<string name="copyurl">کپی پیوند</string>
+	<string name="remove">حذف</string>
+	<string name="sslUntrustedTitle">گواهی SSL مورد اعتماد نیست</string>
+	<string name="sslIdMismatchTitle">گواهی SSL برای این صفحه وب معتبر نیست</string>
+	
+	<string name="sslExpiredTitle">گواهی SSL منقضی شده است</string>
+
+	<string name="sslNotYetValidTitle">گواهی SSL هنوز معتبر نیست</string>
+	
+	<string name="sslWebsiteWarning">این صفحه وب ممکن است ناامن باشد زیرا گواهی قابل تأیید نیست. لطفاً با احتیاط ادامه دهید.</string>
+	<string name="sslProceedQuestion">آیا می‌خواهید این گواهی را بپذیرید؟</string>
+	<string name="close_tabs_on_exit_title">بستن زبانه‌ها هنگام خروج</string>
+	<string name="close_tabs_on_exit_summary">خروج از مرورگر تمام زبانه‌ها را می‌بندد</string>
+	<string name="edit">ویرایش</string>
+	<string name="edit_bookmark">ویرایش نشان</string>
+	<string name="toggle_desktop_mode">تغییر حالت دسکتاپ</string>
+	<string name="find_in_page">یافتن در صفحه</string>
+    <string name="add_to_home_screen">افزودن به صفحه اصلی</string>
+    <string name="print_page">چاپ</string>
+    <string name="reader_mode">حالت خواندن</string>
+    <string name="reader_mode_no_content">محتوای قابل‌خواندن یافت نشد</string>
+    <string name="private_mode">حالت خصوصی</string>
+    <string name="reading_list">لیست مطالعه</string>
+    <string name="save_to_reading_list">ذخیره در لیست مطالعه</string>
+    <string name="reading_list_empty">لیست مطالعه خالی است</string>
+    <string name="reading_list_saved">در لیست مطالعه ذخیره شد</string>
+    <string name="reading_list_already_saved">قبلاً در لیست مطالعه است</string>
+    <string name="reading_list_remove_confirm">از لیست مطالعه حذف شود؟</string>
+    <string name="tracker_blocking">مسدودسازی ردیاب‌ها</string>
+    <string name="toggle_tracking_protection">محافظت در برابر ردیابی</string>
+	<string name="confirm_exit_text">آیا مطمئن هستید که می‌خواهید خارج شوید؟</string>
+	<string name="exit_confirmation_title">تأیید خروج</string>
+	<string name="exit_confirmation_summary">برای فعال‌سازی تأیید خروج تیک بزنید</string>
+	<string name="holoDarkTitle">استفاده از پوسته تیره</string>
+	<string name="holoDarkSummary">برای استفاده از پوسته تیره در تنظیمات و نشان‌ها تیک بزنید (تنظیمات برای اعمال پوسته مجدداً راه‌اندازی می‌شود)</string>
+	<string name="remove_browsing_traces">حذف ردپای مرورگر…</string>
+	<string name="disable_suggestions_title">غیرفعال کردن پیشنهادات جستجو</string>
+	<string name="add_bookmark_folder">افزودن پوشه جدید</string>
+	<string name="add_bookmark_folder_hint">نام پوشه جدید را وارد کنید…</string>
+	<string name="edit_bookmark_folder">ویرایش پوشه نشان‌ها</string>
+	<string name="remove_bookmark_folder_confirm">آیا واقعاً می‌خواهید این پوشه را حذف کنید؟ محتوای آن نیز حذف خواهد شد.</string>
+	<string name="bookmark_move">انتقال</string>
+	<string name="move_here">انتقال به اینجا</string>
+	<string name="step_browser_sidebar_title">نوار کناری مرورگر</string>
+	<string name="step_browser_sidebar_summary">با کشیدن از لبه صفحه به نوار کناری مرورگر دسترسی پیدا کنید</string>
+
+	<string name="search_engine">موتور جستجو</string>
+	<string name="download_started">دانلود آغاز شد</string>
+    <string name="downloads">دانلودها</string>
+    <string name="no_downloads_yet">هنوز دانلودی وجود ندارد</string>
+    <string name="file_not_found">فایل یافت نشد — ممکن است جابه‌جا یا حذف شده باشد</string>
+    <string name="no_app_to_open">برنامه‌ای برای باز کردن این نوع فایل موجود نیست</string>
+    <string name="clear_all_downloads_confirm">تمام تاریخچه دانلودها حذف شود؟</string>
+    <string name="clear_all">پاک‌سازی همه</string>
+    <string name="clear_downloads_title">پاک‌سازی تاریخچه دانلودها</string>
+	<string name="choose_upload">انتخاب فایل برای بارگذاری</string>
+	<string name="backup_title">عنوان نسخه پشتیبان را وارد کنید</string>
+	<string name="history">تاریخچه</string>
+
+	<!--Added 11-22-16-->
+	<string name="no_bookmarks">نشانی یافت نشد</string>
+	<string name="export_bookmarks">خروجی نشان‌ها</string>
+	<string name="import_bookmarks">ورودی نشان‌ها</string>
+	<string name="import_bookmarks_external">ورودی نشان‌ها از مرورگرهای دیگر</string>
+	<string name="bookmark_settings">تنظیمات نشان‌ها</string>
+	<string name="delete_bookmarks">حذف همه نشان‌ها</string>
+
+	<!--Added 1-21-17-->
+	<string name="export_bookmarks_summary">خروجی نشان‌ها به فایل</string>
+	<string name="import_bookmarks_summary">ورودی نشان‌ها از فایل</string>
+
+	<!-- 8-13-18 Any mention of ActionBar has been changed to Search Bar -->
+	<string name="actionbarcolortitle">رنگ نوار جستجو</string>
+	<string name="actionbarcolorsummary">تنظیم رنگ نوار جستجو</string>
+	<string name="actionbar_item_color_title">رنگ آیتم‌های نوار جستجو</string>
+	<string name="actionbar_item_color_summary">تنظیم رنگ آیتم‌ها در نوار جستجو</string>
+
+	<!--Added 8-13-18-->
+	<string name="searchbar_settings">تنظیمات نوار جستجو</string>
+	<string name="pause_history">توقف تاریخچه</string>
+	<string name="resume_history">ادامه تاریخچه</string>
+	<string name="history_paused">تاریخچه متوقف شده</string>
+	<string name="history_active">تاریخچه فعال است</string>
+
+	<string name="ok">تأیید</string>
+	<string name="enablejavascript">فعال‌سازی جاوااسکریپت</string>
+
+	<!--Added 2-25-24-->
+	<string name="adblock_hosts_file_loaded">فایل میزبان‌های مسدودکننده تبلیغات بروزرسانی شد!</string>
+	<string name="adblock_hosts_file_failed_to_load">خطا در بارگذاری میزبان‌های مسدودکننده تبلیغات</string>
+	<string name="toggle_adblock">تغییر وضعیت مسدودسازی تبلیغات</string>
+	<string name="adblock_settings">تنظیمات مسدودسازی تبلیغات</string>
+	<string name="update_hosts">بروزرسانی میزبان‌های مسدودکننده تبلیغات</string>
+	<string name="update_hosts_summary">دریافت آخرین فایل میزبان‌های مسدودکننده تبلیغات</string>
+	<string name="auto_update_hosts">بروزرسانی خودکار فایل میزبان‌های مسدودکننده تبلیغات</string>
+	<string name="enable_ad_blocking">فعال‌سازی مسدودسازی تبلیغات</string>
+	<string name="auto_update_hosts_summary">بروزرسانی فایل میزبان‌ها هر ۲۴ ساعت</string>
+	<string name="hosts_attribution">فایل میزبان‌های مسدودکننده تبلیغات تأمین‌شده توسط AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">جابجایی سریع بین زبانه‌ها از پایین صفحه</string>
+	<string name="use_quick_tabs">استفاده از زبانه‌های سریع</string>
+
+	<!-- Modern new tab page -->
+	<string name="new_tab_title">زبانه جدید</string>
+	<string name="new_tab_welcome">مرحله بعد کجاست؟</string>
+	<string name="quick_links">پیوندهای سریع</string>
+	<string name="new_tab_empty_hint">یک زبانه باز کنید یا نشانی‌ای در بالا تایپ کنید</string>
+	<string name="tab_count_label">%1$d زبانه</string>
+	<string name="private_browsing">خصوصی</string>
+	<string name="security_secure">امن</string>
+	<string name="security_insecure">ناامن</string>
+	<string name="new_window">زبانه جدید</string>
+
+    <string name="settings_section_app_desc">تمام‌صفحه، زبانه‌ها، حالت تیره، خروج</string>
+    <string name="settings_section_browser_desc">تصاویر، کوکی‌ها، اندازه قلم، موتور جستجو</string>
+    <string name="settings_section_urlbar_desc">رنگ‌ها، پس‌زمینه، تکمیل خودکار</string>
+    <string name="settings_section_sidebar_desc">پوسته، چیدمان، کشوی زبانه‌ها</string>
+    <string name="settings_section_adblock_desc">مسدود کردن تبلیغات، بروزرسانی فیلتر میزبان‌ها</string>
+    <string name="settings_section_bookmarks_desc">ورودی، خروجی، مدیریت نشان‌ها</string>
+    <string name="settings_section_advanced_desc">بازنشانی همه تنظیمات به حالت پیش‌فرض</string>
+    <string name="settings_section_colortheme_desc">پیش‌تنظیم رنگ‌ها و نسخه پشتیبان پوسته</string>
+    <string name="settings_subtitle">مرورگر Lucid</string>
+
+    <!-- User Agent Settings -->
+    <string name="user_agent_title">کاربرعامل</string>
+    <string name="user_agent_summary">انتخاب نحوه شناسایی مرورگر</string>
+    <string name="user_agent_mode_auto">پیش‌فرض (خودکار)</string>
+    <string name="user_agent_mode_desktop">دسکتاپ</string>
+    <string name="user_agent_mode_preset">پیش‌تنظیم</string>
+    <string name="user_agent_mode_custom">سفارشی</string>
+    <string name="user_agent_mode_private">خصوصی</string>
+    <string name="user_agent_preset_title">پیش‌تنظیم کاربرعامل</string>
+    <string name="user_agent_preset_summary">انتخاب یک کاربرعامل از پیش تعریف‌شده</string>
+    <string name="user_agent_custom_title">کاربرعامل سفارشی</string>
+    <string name="user_agent_custom_summary">وارد کردن رشته کاربرعامل دلخواه</string>
+    <string name="ua_preset_chrome_windows">کروم در ویندوز</string>
+    <string name="ua_preset_firefox_windows">فایرفاکس در ویندوز</string>
+    <string name="ua_preset_safari_macos">سفاری در مک</string>
+    <string name="ua_preset_chrome_macos">کروم در مک</string>
+    <string name="ua_preset_firefox_macos">فایرفاکس در مک</string>
+    <string name="ua_preset_chrome_ios">کروم در iOS</string>
+    <string name="ua_preset_safari_ios">سفاری در iOS</string>
+    <string name="ua_preset_chrome_linux">کروم در لینوکس</string>
+    <string name="ua_preset_firefox_linux">فایرفاکس در لینوکس</string>
+    <string name="ua_preset_chrome_android">کروم در اندروید</string>
+    <string name="ua_preset_firefox_android">فایرفاکس در اندروید</string>
+    <string name="ua_preset_safari_iphone">سفاری در آیفون</string>
+    <string name="user_agent_sidebar_title">کاربرعامل / دسکتاپ</string>
+
+    <!-- Error console -->
+    <string name="error_console">کنسول</string>
+    <string name="error_console_title">کنسول</string>
+    <string name="console_no_output">خروجی کنسولی برای این صفحه وجود ندارد.</string>
+
+    <!-- Color theme preset picker -->
+    <string name="colortheme_settings_title">پوسته رنگی</string>
+    <string name="colortheme_settings_summary">پیش‌تنظیم ترکیب‌رنگی برای مرورگر</string>
+    <string name="pref_color_theme_title">انتخاب پوسته</string>
+    <string name="pref_color_theme_summary">اعمال یک ترکیب‌رنگی پیش‌تنظیم‌شده</string>
+    <string name="pref_backup_theme_title">نسخه پشتیبان از پوسته فعلی</string>
+    <string name="pref_backup_theme_summary">ذخیره رنگ‌های فعلی به‌عنوان «پوسته من»</string>
+    <string name="pref_backup_theme_done">پوسته فعلی به‌عنوان پوسته من ذخیره شد</string>
+    <string name="theme_picker_title">انتخاب پوسته</string>
+
+    <!-- Theme names -->
+    <string name="theme_aurora">شفق</string>
+    <string name="theme_midnight">نیمه‌شب</string>
+    <string name="theme_ocean">اقیانوس</string>
+    <string name="theme_sunset">غروب</string>
+    <string name="theme_forest">جنگل</string>
+    <string name="theme_rose">گل‌سرخ</string>
+    <string name="theme_titanium">تیتانیوم</string>
+    <string name="theme_glacier">یخچال</string>
+    <string name="theme_sand">شن</string>
+    <string name="theme_nebula">سحابی</string>
+    <string name="theme_cherry">گیلاس</string>
+    <string name="theme_carbon">کربن</string>
+    <string name="theme_slate">سنگ‌گلی</string>
+    <string name="theme_mint">نعناع</string>
+    <string name="theme_lavender">اسطوخودوس</string>
+    <string name="theme_crimson">زرشکی</string>
+    <string name="theme_void">خلأ</string>
+    <string name="theme_brass">مس</string>
+    <string name="theme_my_theme">پوسته من</string>
+
+    <!-- Tab overview / sidebar header -->
+    <string name="tab_overview_toggle_private_desc">تغییر وضعیت زبانه‌های خصوصی</string>
+    <string name="tab_overview_private_tabs">زبانه‌های خصوصی</string>
+    <string name="tab_overview_normal_tabs">همه زبانه‌ها</string>
+    <string name="tab_overview_close_desc">بستن نمای کلی</string>
+    <string name="tab_overview_new_tab_desc">زبانه جدید</string>
+    <string name="tab_overview_close_tab_desc">بستن زبانه</string>
+    <string name="sidebar_list_view_desc">نمای فهرستی</string>
+    <string name="sidebar_grid_view_desc">نمای کلی زبانه‌ها</string>
+    <string name="close_all_tabs">بستن همه زبانه‌ها</string>
+    <string name="close_all_tabs_title">بستن همه زبانه‌ها؟</string>
+    <string name="close_all_tabs_message">آیا مطمئن هستید که می‌خواهید همه زبانه‌های باز را ببندید؟</string>
+    <string name="dark_webpage_mode">حالت تیره صفحه وب</string>
+    <string name="tab_count_one">۱ زبانه</string>
+    <plurals name="tab_count_plural">
+        <item quantity="one">1 زبانه</item>
+        <item quantity="other">%d زبانه</item>
+    </plurals>
+    <string name="tab_overview_all_tabs">همه زبانه‌ها</string>
+
+    <!-- Sidebar blocking row -->
+    <string name="ad_tracker_blocking_label">مسدودسازی تبلیغات و ردیاب‌ها</string>
+    <string name="ads_blocked_zero">۰ تبلیغ مسدودشده</string>
+    <string name="trackers_blocked_zero">۰ ردیاب مسدودشده</string>
+    <string name="ads_blocked_format">%,d تبلیغ مسدودشده</string>
+    <string name="trackers_blocked_format">%,d ردیاب مسدودشده</string>
+    <string name="update_ad_block_hosts">بروزرسانی میزبان‌های مسدودکننده تبلیغات</string>
+    <string name="update_tracker_hosts_btn">بروزرسانی میزبان‌های ردیاب</string>
+    <string name="update_both_lists">بروزرسانی هر دو</string>
+
+    <!-- Ad &amp; tracker blocking info dialog -->
+    <string name="adblock_info_title">مسدودسازی تبلیغات و ردیاب‌ها</string>
+    <string name="adblock_info_last_updated">آخرین بروزرسانی %s</string>
+    <string name="adblock_info_never_downloaded">لیست‌ها هرگز دانلود نشده‌اند.</string>
+    <string name="adblock_info_hosts">میزبان‌های مسدودکننده تبلیغات: %s</string>
+    <string name="adblock_info_trackers">میزبان‌های ردیاب: %s</string>
+    <string name="adblock_info_entries">%,d ورودی</string>
+    <string name="adblock_info_not_loaded">بارگذاری‌نشده</string>
+
+    <!-- Site settings -->
+    <string name="site_settings">تنظیمات سایت</string>
+    <string name="site_settings_title">تنظیمات سایت</string>
+    <string name="site_settings_host">تنظیمات برای %s</string>
+    <string name="site_block_cookies">مسدودسازی کوکی‌ها</string>
+    <string name="site_load_images">بارگذاری تصاویر</string>
+    <string name="site_block_javascript">مسدودسازی جاوااسکریپت</string>
+    <string name="site_desktop_mode">حالت دسکتاپ</string>
+    <string name="site_reader_mode">حالت خواندن</string>
+    <string name="site_ad_blocking">مسدودسازی تبلیغات</string>
+    <string name="site_tracker_blocking">مسدودسازی ردیاب‌ها</string>
+    <string name="site_uses_global">(از تنظیمات کلی استفاده می‌کند)</string>
+    <string name="site_use_global_values">استفاده از مقادیر کلی</string>
+    <string name="site_section_content">محتوا</string>
+    <string name="site_section_security">امنیت</string>
+    <string name="site_section_display">نمایش</string>
+    <string name="site_dark_mode">حالت تیره</string>
+    <string name="site_reset">بازنشانی به پیش‌فرض</string>
+    <string name="site_settings_applied">تنظیمات اعمال شد</string>
+    <string name="site_settings_updated">تنظیمات سایت بروزرسانی شد</string>
+    <string name="sidebar_load_images">بارگذاری تصاویر</string>
+
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">باز کردن برنامه خارجی؟</string>
+    <string name="intent_open_message" formatted="false">این صفحه می‌خواهد %s را باز کند. آیا می‌خواهید ادامه دهید؟</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">دانلود فایل</string>
+    <string name="download_dialog_hint">نام فایل</string>
+    <string name="download_dialog_default_name">فایل_دانلود</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">این صفحه قابلیت نصب به‌عنوان برنامه را دارد.</string>
+    <string name="pwa_install_button">نصب به‌عنوان برنامه</string>
+    <string name="pwa_add_shortcut">افزودن میانبر</string>
+    <string name="shortcut_added_toast">میانبر به صفحه اصلی اضافه شد</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">برای ادامه لمس کنید</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">کنسول جاوااسکریپت</string>
+    <string name="js_console_hint">عبارت جاوااسکریپت\u2026</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">باز کردن برنامه خارجی</string>
+    <string name="open_external_app_message" formatted="false">این صفحه می‌خواهد %s را باز کند.</string>
+    <string name="btn_open">باز کردن</string>
+    <string name="btn_stay_on_page">ماندن در صفحه</string>
+    <string name="btn_load_website">بارگذاری وب‌سایت</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">این سایت از HTTPS استفاده نمی‌کند. اطلاعاتی که ارسال می‌کنید ممکن است برای دیگران قابل مشاهده باشد.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">نمی‌توان انتخاب‌گر فایل را باز کرد</string>
+
+    <!-- Site settings list -->
+    <string name="site_settings_list_title">تمام تنظیمات سایت‌ها</string>
+    <string name="site_settings_list_empty">هنوز تنظیمات سفارشی سایتی وجود ندارد.</string>
+    <string name="site_settings_list_clear_all">پاک‌سازی همه</string>
+    <string name="site_settings_list_clear_confirm">تمام تنظیمات سفارشی سایت‌ها حذف شود؟</string>
+    <string name="site_settings_list_delete">حذف</string>
+    <string name="site_settings_list_delete_confirm">تنظیمات سفارشی برای %s حذف شود؟</string>
+    <string name="site_settings_override_indicator">(سفارشی)</string>
+    <string name="site_settings_view_all">مشاهده تمام تنظیمات سایت‌ها</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
+</resources>

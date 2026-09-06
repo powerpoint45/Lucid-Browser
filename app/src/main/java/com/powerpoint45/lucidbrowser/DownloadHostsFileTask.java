@@ -4,7 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
-import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -18,61 +19,63 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
+public class DownloadHostsFileTask {
+    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+
     private Context context;
     private DownloadFinishListener downloadFinishListener;
-    boolean updateWasDownloaded = false;
+    private boolean updateWasDownloaded = false;
+    private boolean forceDownload;
 
-    interface DownloadFinishListener {
+    public interface DownloadFinishListener {
         void onDownloadFinish();
     }
-
 
     public void setDownloadFinishListener(DownloadFinishListener downloadFinishListener) {
         this.downloadFinishListener = downloadFinishListener;
     }
 
-
-
-    boolean forceDownload;
-
     public DownloadHostsFileTask(Context context, boolean force) {
-        this.context = context.getApplicationContext(); // Use application context to avoid memory leaks
+        this.context = context.getApplicationContext();
         forceDownload = force;
     }
 
-    @Override
-    protected Set<String> doInBackground(Void... voids) {
+    /**
+     * Check if blocker files have been downloaded at all.
+     * Used to detect first launch and force download.
+     */
+    public static boolean hasBeenDownloaded(Context ctx) {
+        SharedPreferences prefs = ctx.getSharedPreferences("ad_block_prefs", Context.MODE_PRIVATE);
+        return prefs.getLong("last_download_time", 0) != 0;
+    }
 
-        // Attempt to load the blocked domains from file first
+    public void execute() {
+        executor.execute(() -> {
+            Set<String> result = doInBackground();
+            onPostExecute(result);
+        });
+    }
+
+    private Set<String> doInBackground() {
         Set<String> blockedDomains = null;
         SharedPreferences prefs = context.getSharedPreferences("ad_block_prefs", Context.MODE_PRIVATE);
         long lastDownloadTime = prefs.getLong("last_download_time", 0);
         long currentTime = System.currentTimeMillis();
 
-        // Check if it's been more than 24 hours
         if (!forceDownload && currentTime - lastDownloadTime < 24 * 60 * 60 * 1000) {
-            // It's been less than 24 hours since the last download, try loading from file
             blockedDomains = loadBlockedDomainsFromFile();
-
             if (!blockedDomains.isEmpty()) {
-                return blockedDomains; // Return the loaded list if it's not empty
+                return blockedDomains;
             }
         }
 
         prefs.edit().putLong("last_download_time", System.currentTimeMillis()).apply();
 
-        if (forceDownload || blockedDomains == null || prefs.getBoolean("hosts_auto_update",true)) {
-            // If more than 24 hours have passed, or file is empty, proceed with downloading
-            // (The rest of your existing download logic goes here)
-
-
-            // If the list is empty, check network availability for download
-            if (!isNetworkAvailable()) {
-                return new HashSet<>(); // Return an empty set if no network is available
-            }
-
+        if (forceDownload || blockedDomains == null || prefs.getBoolean("hosts_auto_update", true)) {
+            // Try network download — skip network check to be more resilient
             HttpURLConnection connection = null;
             try {
                 URL url = new URL("https://raw.githubusercontent.com/AdAway/adaway.github.io/master/hosts.txt");
@@ -98,7 +101,6 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
                 return null;
             }
             updateWasDownloaded = true;
-
             saveBlockedDomainsToFile(blockedDomains, context);
 
             Set<String> trackerDomains = new HashSet<>();
@@ -132,15 +134,16 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
         return blockedDomains;
     }
 
+    private void onPostExecute(Set<String> result) {
+        final Handler mainHandler = new Handler(Looper.getMainLooper());
 
-    @Override
-    protected void onPostExecute(Set<String> result) {
-        if (downloadFinishListener!=null) {
-            downloadFinishListener.onDownloadFinish();
+        if (downloadFinishListener != null) {
+            mainHandler.post(() -> downloadFinishListener.onDownloadFinish());
         }
 
         if (result == null) {
-            Toast.makeText(context, R.string.adblock_hosts_file_failed_to_load, Toast.LENGTH_SHORT).show();
+            mainHandler.post(() ->
+                Toast.makeText(context, R.string.adblock_hosts_file_failed_to_load, Toast.LENGTH_SHORT).show());
         } else if (!result.isEmpty()) {
             Properties.setAdBlockHosts(result);
             Set<String> trackerDomains = loadTrackerDomainsFromFile();
@@ -149,7 +152,18 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
             }
 
             if (updateWasDownloaded) {
-                Toast.makeText(context, R.string.adblock_hosts_file_loaded, Toast.LENGTH_SHORT).show();
+                mainHandler.post(() ->
+                    Toast.makeText(context, R.string.adblock_hosts_file_loaded, Toast.LENGTH_SHORT).show());
+            }
+        } else {
+            // Download returned empty — try loading from local file as fallback
+            Set<String> localBlockedDomains = loadBlockedDomainsFromFile();
+            if (!localBlockedDomains.isEmpty()) {
+                Properties.setAdBlockHosts(localBlockedDomains);
+                Set<String> trackerDomains = loadTrackerDomainsFromFile();
+                if (!trackerDomains.isEmpty()) {
+                    Properties.setTrackerHosts(trackerDomains);
+                }
             }
         }
     }
@@ -159,8 +173,6 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
         NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
     }
-
-    // Other methods remain unchanged...
 
     private Set<String> loadBlockedDomainsFromFile() {
         Set<String> blockedDomains = new HashSet<>();
@@ -172,7 +184,6 @@ public class DownloadHostsFileTask extends AsyncTask<Void, Void, Set<String>> {
                 blockedDomains.add(line.trim());
             }
         } catch (IOException e) {
-            // Log error or inform the user if necessary
             e.printStackTrace();
         } finally {
             if (reader != null) {

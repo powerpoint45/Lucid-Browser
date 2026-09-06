@@ -1,7 +1,8 @@
 package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -402,7 +403,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             }
         };
 
-        new AlertDialog.Builder(requireContext())
+        new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.theme_picker_title)
                 .setAdapter(adapter, (dialog, which) -> {
                     ColorTheme selected = themes.get(which);
@@ -447,7 +448,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         DateFormat df = new SimpleDateFormat("ddMMyyyyhhmm");
         inputText.setHint(getString(R.string.bookmarks) + df.format(new Date()) + "LB.txt");
 
-        new AlertDialog.Builder(requireContext())
+        new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.backup_title)
                 .setView(inputText)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
@@ -545,12 +546,21 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 } else {
                     if (line.contains("<DT>") && line.contains("<H3")) {
                         String part = line.substring(line.indexOf("<H3"));
-                        String part2 = part.substring(part.indexOf(">") + 1);
-                        currentFolder = part2.substring(0, part2.indexOf("</H3"));
+                        int gtIdx = part.indexOf(">");
+                        int endIdx = part.indexOf("</H3");
+                        if (gtIdx >= 0 && endIdx > gtIdx) currentFolder = part.substring(gtIdx + 1, endIdx);
                     } else if (line.contains("<DT>") && line.contains("<A HREF=")) {
-                        String part1 = line.substring(line.indexOf("<A HREF=\"") + 9);
-                        String url = part1.substring(0, part1.indexOf('"'));
-                        String title = part1.substring(part1.indexOf(">") + 1, part1.indexOf("<"));
+                        String url = "";
+                        String title = "";
+                        int hrefStart = line.indexOf("<A HREF=\"") + 9;
+                        if (hrefStart >= 9) {
+                            String part1 = line.substring(hrefStart);
+                            int quoteIdx = part1.indexOf('"');
+                            int gtIdx = part1.indexOf('>');
+                            int ltIdx = part1.indexOf('<', gtIdx > 0 ? gtIdx : 0);
+                            if (quoteIdx >= 0) url = part1.substring(0, quoteIdx);
+                            if (gtIdx >= 0 && ltIdx > gtIdx) title = part1.substring(gtIdx + 1, ltIdx);
+                        }
                         Bookmark b = new Bookmark();
                         b.setDisplayName(title);
                         b.setUrl(url);
@@ -574,7 +584,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         BookmarkFolder target = null;
         if (folderName != null && !folderName.isEmpty()) {
             for (BookmarkFolder f : mgr.root.getContainedFolders()) {
-                if (f.getDisplayName().equals(folderName)) { target = f; break; }
+                if (f.getDisplayName() != null && f.getDisplayName().equals(folderName)) { target = f; break; }
             }
             if (target == null) {
                 target = new BookmarkFolder(folderName);
@@ -585,7 +595,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 ? target.getAllBookMarks()
                 : mgr.root.getAllBookMarks();
         for (Bookmark b : existing) {
-            if (b.getUrl().equals(bookmark.getUrl())) return;
+            if (b.getUrl() != null && bookmark.getUrl() != null && b.getUrl().equals(bookmark.getUrl())) return;
         }
         if (target != null) target.addBookmark(bookmark);
         else mgr.root.addBookmark(bookmark);

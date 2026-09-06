@@ -190,8 +190,62 @@
     <string name="ua_preset_chrome_android">안드로이드용 Chrome</string>
     <string name="ua_preset_firefox_android">안드로이드용 Firefox</string>
     <string name="ua_preset_safari_iphone">iPhone용 Safari</string>
+    <string name="reader_mode_no_content">읽을 수 있는 콘텐츠를 찾을 수 없습니다</string>
     <string name="error_console">콘솔</string>
     <string name="error_console_title">콘솔</string>
     <string name="console_no_output">이 페이지의 콘솔 출력이 없습니다.</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">외부 앱 열기?</string>
+    <string name="intent_open_message" formatted="false">이 페이지에서 %s(을)를 열려고 합니다. 계속하시겠습니까?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">파일 다운로드</string>
+    <string name="download_dialog_hint">파일 이름</string>
+    <string name="download_dialog_default_name">다운로드 파일</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">이 페이지는 앱으로 설치할 수 있습니다.</string>
+    <string name="pwa_install_button">앱으로 설치</string>
+    <string name="pwa_add_shortcut">바로가기 추가</string>
+    <string name="shortcut_added_toast">홈 화면에 바로가기 추가됨</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">계속하려면 탭하세요</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">JavaScript 콘솔</string>
+    <string name="js_console_hint">JavaScript 표현식…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">외부 앱 열기</string>
+    <string name="open_external_app_message" formatted="false">이 페이지에서 %s(을)를 열려고 합니다.</string>
+    <string name="btn_open">열기</string>
+    <string name="btn_stay_on_page">페이지 유지</string>
+    <string name="btn_load_website">웹사이트 로드</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">이 사이트는 HTTPS를 사용하지 않습니다. 보낸 정보가 다른 사람에게 노출될 수 있습니다.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">파일 선택기를 열 수 없습니다</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">전체 사이트 설정</string>
+    <string name="site_settings_list_empty">사용자 정의 사이트 설정이 아직 없습니다.</string>
+    <string name="site_settings_list_clear_all">모두 지우기</string>
+    <string name="site_settings_list_clear_confirm">모든 사용자 정의 사이트 설정을 삭제하시겠습니까?</string>
+    <string name="site_settings_list_delete">삭제</string>
+    <string name="site_settings_list_delete_confirm">%s에 대한 사용자 설정을 삭제하시겠습니까?</string>
+    <string name="site_settings_override_indicator">(사용자 지정)</string>
+    <string name="site_settings_view_all">전체 사이트 설정 보기</string>
+    <string name="site_settings_updated">사이트 설정이 업데이트되었습니다</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">모든 탭 닫기</string>
+    <string name="close_all_tabs_title">모든 탭을 닫으시겠습니까?</string>
+    <string name="close_all_tabs_message">열려 있는 모든 탭을 닫으시겠습니까?</string>
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

@@ -8,7 +8,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
-import android.os.AsyncTask;
+
 import android.os.Build;
 import android.util.Log;
 import android.view.View;
@@ -30,6 +30,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.StringTokenizer;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import views.CustomWebView;
 
@@ -81,6 +83,7 @@ public abstract class Tools {
 
 
 	public static String fixURL(String q){
+		if (q == null) return Properties.webpageProp.assetHomePage;
 		while (q.endsWith(" "))
 			q= q.substring(0, q.length()-1);
 		if (q.contains(".") && !q.contains(" ")){
@@ -139,27 +142,34 @@ public abstract class Tools {
         return fileName;
 	}
 	
-	public static class DownloadAsyncTask extends AsyncTask<String, String, Boolean> {
-		 
+public static class DownloadAsyncTask {
+	    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+
 	    private String urlToDownload;
 	    private String fileName;
 	    String header;
 	    String mimetype;
 	    String userAgent;
-		MainActivity activity;
-	 
+		final MainActivity activity;
+
 	    public DownloadAsyncTask(String url, MainActivity activity) {
 			this.activity = activity;
 	    	urlToDownload = url;
 	    	userAgent = activity.webWindows.get(activity.getTabNumber()).getSettings().getUserAgentString();
 	    }
 
-		@Override
-		protected Boolean doInBackground(String... params) {
+		public void execute(String... params) {
+			executor.execute(() -> {
+				boolean result = doInBackground();
+				onPostExecute(result);
+			});
+		}
+
+		private boolean doInBackground() {
 			mimetype = Tools.getMimeType(urlToDownload);
 			Log.d("browser", "mime:"+mimetype);
 			URL actualURL = null;
-			
+
 			try {
 				Log.d("browser", "url:"+urlToDownload);
 				actualURL = new URL(urlToDownload);
@@ -170,7 +180,7 @@ public abstract class Tools {
 				fileName = Tools.getFileName(actualURL);
 			Log.d("browser", "fileName:"+fileName);
 	        if (actualURL!=null){
-	        	
+
 				HttpURLConnection con;
 				try {
 					con = (HttpURLConnection) actualURL.openConnection();
@@ -181,10 +191,9 @@ public abstract class Tools {
 					Log.d("browser", "contype"+mimetype);
 					Log.d("browser", "head:"+header);
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				
+
 				if (fileName == null || fileName.equals("")){
 					if (header!=null && header.contains("filename=")){
 						fileName = header.split("=")[1];
@@ -192,17 +201,22 @@ public abstract class Tools {
 						Log.d("browser", "base:"+fileName);
 					}else{
 						if (mimetype!=null){
-							String extention = mimetype.substring(mimetype.indexOf("/")+1);
-							fileName = "untitled."+extention;
-							Log.d("browser", "newfname:"+fileName);
+							int slashPos = mimetype.indexOf("/");
+							if (slashPos >= 0 && slashPos < mimetype.length() - 1) {
+								String extention = mimetype.substring(slashPos + 1);
+								fileName = "untitled."+extention;
+								Log.d("browser", "newfname:"+fileName);
+							} else {
+								fileName = "untitled.png";
+							}
+						} else {
+							fileName = "untitled.png";
 						}
-						fileName = "untitled.png";
 					}
-					
 				}
-				
+
 				if (mimetype == null){
-					if(fileName.lastIndexOf(".") != -1) { 
+					if(fileName.lastIndexOf(".") != -1) {
 					    String ext = fileName.substring(fileName.lastIndexOf(".")+1);
 					    MimeTypeMap mime = MimeTypeMap.getSingleton();
 					    mimetype = mime.getMimeTypeFromExtension(ext);
@@ -210,18 +224,16 @@ public abstract class Tools {
 				}
 				Log.d("browser", "mime:"+mimetype);
 				return true;
-		        	
+
 	        }
 			return false;
 		}
-		
-		@Override 
-	    protected void onPostExecute(Boolean download) {
+
+		private void onPostExecute(boolean download) {
 			if (download)
 				CustomWebView.onDownloadStartNoStream(activity, urlToDownload, userAgent, header, mimetype, fileName, false);
-	    } 
-
-	} 
+		}
+	}
 	
 	public static String getFileName(URL extUrl) {
 		//URL: "http://photosaaaaa.net/photos-ak-snc1/v315/224/13/659629384/s659629384_752969_4472.jpg" 

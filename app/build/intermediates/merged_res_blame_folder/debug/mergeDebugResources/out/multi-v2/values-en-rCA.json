@@ -4,7 +4,7 @@
             "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeDebugResources-44:/values-en-rCA/values-en-rCA.xml",
             "map": [
                 {
-                    "source": "/home/michael/.gradle/caches/8.13/transforms/0a442df3b823586b7b45366d3f7198cf/transformed/core-1.13.0/res/values-en-rCA/values-en-rCA.xml",
+                    "source": "/home/michael/.gradle/caches/9.5.0/transforms/e1ad8a2a59b46a977df5d4f33fe9c973/transformed/core-1.13.0/res/values-en-rCA/values-en-rCA.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -21,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "/home/michael/.gradle/caches/8.13/transforms/5fb030aafe02535a0827aa16b3bbe1b1/transformed/appcompat-1.7.1/res/values-en-rCA/values-en-rCA.xml",
+                    "source": "/home/michael/.gradle/caches/9.5.0/transforms/66b01308033dd4c0b10df410884e7ef5/transformed/appcompat-1.7.1/res/values-en-rCA/values-en-rCA.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "/home/michael/.gradle/caches/8.13/transforms/4f9894b8f67b0039112ed00262fb2685/transformed/preference-1.2.1/res/values-en-rCA/values-en-rCA.xml",
+                    "source": "/home/michael/.gradle/caches/9.5.0/transforms/19c7ddb456bbe2e433e661c1cfa9b593/transformed/preference-1.2.1/res/values-en-rCA/values-en-rCA.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8",
                         "startColumns": "4,4,4,4,4,4,4",

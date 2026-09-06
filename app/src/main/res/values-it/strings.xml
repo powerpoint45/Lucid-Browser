@@ -190,8 +190,63 @@
     <string name="ua_preset_chrome_android">Chrome su Android</string>
     <string name="ua_preset_firefox_android">Firefox su Android</string>
     <string name="ua_preset_safari_iphone">Safari su iPhone</string>
+    <string name="reader_mode_no_content">Nessun contenuto leggibile trovato</string>
     <string name="error_console">Console</string>
     <string name="error_console_title">Console</string>
     <string name="console_no_output">Nessun output della console per questa pagina.</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">Aprire app esterna?</string>
+    <string name="intent_open_message" formatted="false">Questa pagina vuole aprire %s. Vuoi continuare?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">Scarica file</string>
+    <string name="download_dialog_hint">Nome file</string>
+    <string name="download_dialog_default_name">fileScaricato</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">Questa pagina può essere installata come app.</string>
+    <string name="pwa_install_button">Installa come App</string>
+    <string name="pwa_add_shortcut">Aggiungi Scorciatoia</string>
+    <string name="shortcut_added_toast">Scorciatoia aggiunta alla schermata home</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">Tocca per continuare</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">Console JavaScript</string>
+    <string name="js_console_hint">Espressione JavaScript…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">Apri app esterna</string>
+    <string name="open_external_app_message" formatted="false">Questa pagina vuole aprire %s.</string>
+    <string name="btn_open">Apri</string>
+    <string name="btn_stay_on_page">Rimani sulla pagina</string>
+    <string name="btn_load_website">Carica sito web</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">Questo sito non usa HTTPS. Le informazioni che invii potrebbero essere visibili ad altri.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">Impossibile aprire il selettore file</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">Tutte le impostazioni del sito</string>
+    <string name="site_settings_list_empty">Nessuna impostazione personalizzata del sito per ora.</string>
+    <string name="site_settings_list_clear_all">Cancella tutto</string>
+    <string name="site_settings_list_clear_confirm">Rimuovere tutte le impostazioni personalizzate del sito?</string>
+    <string name="site_settings_list_delete">Elimina</string>
+    <string name="site_settings_list_delete_confirm">Rimuovere le impostazioni personalizzate per %s?</string>
+    <string name="site_settings_override_indicator">(personalizzato)</string>
+    <string name="site_settings_view_all">Visualizza tutte le impostazioni del sito</string>
+    <string name="site_settings_updated">Impostazioni del sito aggiornate</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">Chiudi tutte le schede</string>
+    <string name="close_all_tabs_title">Chiudere tutte le schede?</string>
+    <string name="close_all_tabs_message">Sei sicuro di voler chiudere tutte le schede aperte?</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

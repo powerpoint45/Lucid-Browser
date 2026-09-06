@@ -26,7 +26,7 @@
         <item>@string/sidebar_custom</item>
     </string-array>
 
-   <string-array name="searchengines">
+    <string-array name="searchengines">
         <item>@string/engine_duckduckgo</item>
         <item>@string/engine_google</item>
         <item>@string/engine_yahoo</item>
@@ -39,6 +39,11 @@
         <item>@string/engine_baidu</item>
         <item>@string/engine_naver</item>
         <item>@string/engine_brave</item>
+        <item>@string/engine_startpage</item>
+        <item>@string/engine_wolfram</item>
+        <item>@string/engine_sogou</item>
+        <item>@string/engine_amazon</item>
+        <item>@string/engine_ebay</item>
     </string-array>
 
     <string-array name="useragent_modes">

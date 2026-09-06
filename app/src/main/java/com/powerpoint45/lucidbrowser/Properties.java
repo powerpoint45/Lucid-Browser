@@ -180,6 +180,26 @@ public class Properties {
 				webpageProp.assetHomePage = "file:///android_asset/home.html";
 				webpageProp.engine = "https://search.brave.com/search?q=";
 				break;
+			case "sp":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://www.startpage.com/do/dsearch?query=";
+				break;
+			case "wf":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://www.wolframalpha.com/input/?i=";
+				break;
+			case "sg":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://www.sogou.com/web?query=";
+				break;
+			case "az":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://www.amazon.com/s?k=";
+				break;
+			case "eb":
+				webpageProp.assetHomePage = "file:///android_asset/home.html";
+				webpageProp.engine = "https://www.ebay.com/sch/i.html?_nkw=";
+				break;
 		}
 
 		// Updating app properties
@@ -239,28 +259,28 @@ public class Properties {
 	/**
 	 * Returns the preset user agent string for the given preset key.
 	 */
-	public static String getPresetUserAgent(String preset) {
+	public static String getPresetUserAgent(String preset, String chromeVersion) {
 		switch (preset) {
 			case "chrome_windows":
-				return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+				return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " + chromeVersion + " Safari/537.36";
 			case "firefox_windows":
 				return "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0";
 			case "safari_macos":
 				return "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15";
 			case "chrome_macos":
-				return "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+				return "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3_1) AppleWebKit/537.36 (KHTML, like Gecko) " + chromeVersion + " Safari/537.36";
 			case "firefox_macos":
 				return "Mozilla/5.0 (Macintosh; Intel Mac OS X x.y; rv:134.0) Gecko/20100101 Firefox/134.0";
 			case "chrome_ios":
-				return "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.80 Mobile/15E148 Safari/604.1";
+				return "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/" + chromeVersion.substring(7) + ".80 Mobile/15E148 Safari/604.1";
 			case "safari_ios":
 				return "Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Mobile/15E148 Safari/604.1";
 			case "chrome_linux":
-				return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+				return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) " + chromeVersion + " Safari/537.36";
 			case "firefox_linux":
 				return "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0";
 			case "chrome_android":
-				return "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+				return "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) " + chromeVersion + " Mobile Safari/537.36";
 			case "firefox_android":
 				return "Mozilla/5.0 (Android 14; Mobile; rv:134.0) Gecko/134.0 Firefox/134.0";
 			case "safari_iphone":
@@ -268,6 +288,22 @@ public class Properties {
 			default:
 				return "";
 		}
+	}
+
+	/**
+	 * Extracts the Chrome version from the installed WebView's user agent.
+	 * Returns "Chrome/131.0.0.0" as fallback.
+	 */
+	public static String extractChromeVersion(String webViewUserAgent) {
+		if (webViewUserAgent == null) return "Chrome/131.0.0.0";
+		try {
+			int start = webViewUserAgent.indexOf("Chrome/");
+			int end = webViewUserAgent.indexOf(" ", start);
+			if (start != -1 && end != -1) {
+				return webViewUserAgent.substring(start, end);
+			}
+		} catch (Exception e) { /* fallback */ }
+		return "Chrome/131.0.0.0";
 	}
 
 	/**

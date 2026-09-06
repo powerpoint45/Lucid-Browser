@@ -384,7 +384,7 @@ public class VideoEnabledWebChromeClient extends WebChromeClient implements OnPr
             activityRef.get().startActivityForResult(intent, FILECHOOSER_RESULTCODE);
         } catch (ActivityNotFoundException e) {
             mUploadMessageLol = null;
-            Toast.makeText(activityRef.get(), "Cannot open file chooser", Toast.LENGTH_LONG).show();
+            Toast.makeText(activityRef.get(), R.string.cannot_open_file_chooser, Toast.LENGTH_LONG).show();
             return false;
         }
 

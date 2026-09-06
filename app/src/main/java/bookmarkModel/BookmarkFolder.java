@@ -40,7 +40,7 @@ public class BookmarkFolder implements Serializable{
 		Bookmark foundBookmark = null;
 		
 		for (Bookmark bm : containedBookmarks) {
-			if (bm.getInternalName().equals(internalName)) {
+			if (bm.getInternalName() != null && bm.getInternalName().equals(internalName)) {
 				foundBookmark = bm;
 				break;
 			}
@@ -59,7 +59,7 @@ public class BookmarkFolder implements Serializable{
 	
 	public BookmarkFolder getFolder(String folderName) {
 		for (BookmarkFolder each : getContainedFolders()) {
-			if (each.getInternalName().equals(folderName)) {
+			if (each.getInternalName() != null && each.getInternalName().equals(folderName)) {
 				return each;
 			}
 		}
@@ -129,7 +129,7 @@ public class BookmarkFolder implements Serializable{
 	 */
 	public boolean removeBookmark(String internalName) {
 		for (Bookmark each:this.containedBookmarks){
-			if (each.getInternalName().equals(internalName)){
+			if (internalName != null && each.getInternalName() != null && each.getInternalName().equals(internalName)){
 				return this.containedBookmarks.remove(each);								
 			}
 		}
@@ -167,14 +167,14 @@ public class BookmarkFolder implements Serializable{
 
 		// Is it in the executing folder?
 		for (Bookmark bm : containedBookmarks) {
-			if (bm.getUrl().equals(url)) {
+			if (url != null && bm.getUrl() != null && bm.getUrl().equals(url)) {
 				return bm.getInternalName();
 			}
 		}
-		
+
 		for (BookmarkFolder each : containedFolders) {
 			for (Bookmark bm : each.containedBookmarks) {
-				if (bm.getUrl().equals(url)) {
+				if (url != null && bm.getUrl() != null && bm.getUrl().equals(url)) {
 					return bm.getInternalName();
 				}
 			}
@@ -207,7 +207,7 @@ public class BookmarkFolder implements Serializable{
 	// Folder Operations (Add, remove, Search, ...)
 	// -------------------------------------------------------
 	public BookmarkFolder getFolderDeep(String folderName) {
-		if (this.getInternalName().equals(folderName)) {
+		if (folderName != null && this.getInternalName() != null && this.getInternalName().equals(folderName)) {
 			return this;
 		}
 
@@ -240,7 +240,7 @@ public class BookmarkFolder implements Serializable{
 	 */
 	public boolean removeFolder(String internalName) {
 		for (BookmarkFolder each:this.containedFolders){
-			if (each.getInternalName().equals(internalName)){
+			if (internalName != null && each.getInternalName() != null && each.getInternalName().equals(internalName)){
 				return this.containedFolders.remove(each);								
 			}
 		}

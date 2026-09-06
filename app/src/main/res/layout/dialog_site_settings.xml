@@ -233,5 +233,21 @@
             android:layout_height="wrap_content"/>
     </LinearLayout>
 
+    <!-- View all site settings link -->
+    <TextView
+        android:id="@+id/site_settings_view_all"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/site_settings_view_all"
+        android:textSize="13sp"
+        android:textColor="@color/accent_primary"
+        android:paddingTop="16dp"
+        android:paddingBottom="4dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"/>
+
 </LinearLayout>
 </ScrollView>

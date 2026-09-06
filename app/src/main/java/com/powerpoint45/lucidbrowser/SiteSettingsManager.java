@@ -3,6 +3,12 @@ package com.powerpoint45.lucidbrowser;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 public class SiteSettingsManager {
 
     private static final String PREF_NAME = "site_settings_v2";
@@ -18,6 +24,13 @@ public class SiteSettingsManager {
     private static final String KEY_TRACKER_BLOCK  = "tb_";
     private static final String KEY_READER_MODE    = "rm_";
     private static final String KEY_DARK_MODE      = "dk_";
+    private static final String KEY_HOSTS_LIST     = "__hosts__";
+
+    private static final String[] ALL_PREFIXES = {
+        KEY_BLOCK_COOKIES, KEY_BLOCK_IMAGES, KEY_BLOCK_JS,
+        KEY_DESKTOP_MODE, KEY_AD_BLOCK, KEY_TRACKER_BLOCK,
+        KEY_READER_MODE, KEY_DARK_MODE
+    };
 
     private final SharedPreferences prefs;
 
@@ -57,6 +70,10 @@ public class SiteSettingsManager {
             .putInt(KEY_READER_MODE     + key, settings.readerMode)
             .putInt(KEY_DARK_MODE       + key, settings.darkModeOverride)
             .apply();
+
+        Set<String> hosts = getHostsSet();
+        hosts.add(settings.host);
+        prefs.edit().putStringSet(KEY_HOSTS_LIST, hosts).apply();
     }
 
     public void resetSettings(String host) {
@@ -71,18 +88,41 @@ public class SiteSettingsManager {
             .remove(KEY_READER_MODE     + key)
             .remove(KEY_DARK_MODE       + key)
             .apply();
+
+        Set<String> hosts = getHostsSet();
+        hosts.remove(host);
+        prefs.edit().putStringSet(KEY_HOSTS_LIST, hosts).apply();
+    }
+
+    private Set<String> getHostsSet() {
+        Set<String> existing = prefs.getStringSet(KEY_HOSTS_LIST, null);
+        if (existing == null) {
+            return new HashSet<>();
+        }
+        return new HashSet<>(existing);
+    }
+
+    public List<String> getAllHostsWithOverrides() {
+        Set<String> hostsSet = prefs.getStringSet(KEY_HOSTS_LIST, null);
+        if (hostsSet == null || hostsSet.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<String> hosts = new ArrayList<>();
+        for (String host : hostsSet) {
+            if (hasOverrides(host)) {
+                hosts.add(host);
+            }
+        }
+        Collections.sort(hosts, String.CASE_INSENSITIVE_ORDER);
+        return hosts;
     }
 
     public boolean hasOverrides(String host) {
         String key = sanitizeHost(host);
-        return prefs.getInt(KEY_BLOCK_COOKIES   + key, USE_GLOBAL) != USE_GLOBAL ||
-               prefs.getInt(KEY_BLOCK_IMAGES    + key, USE_GLOBAL) != USE_GLOBAL ||
-               prefs.getInt(KEY_BLOCK_JS        + key, USE_GLOBAL) != USE_GLOBAL ||
-               prefs.getInt(KEY_DESKTOP_MODE    + key, USE_GLOBAL) != USE_GLOBAL ||
-               prefs.getInt(KEY_AD_BLOCK        + key, USE_GLOBAL) != USE_GLOBAL ||
-               prefs.getInt(KEY_TRACKER_BLOCK   + key, USE_GLOBAL) != USE_GLOBAL ||
-               prefs.getInt(KEY_READER_MODE     + key, USE_GLOBAL) != USE_GLOBAL ||
-               prefs.getInt(KEY_DARK_MODE       + key, USE_GLOBAL) != USE_GLOBAL;
+        for (String prefix : ALL_PREFIXES) {
+            if (prefs.getInt(prefix + key, USE_GLOBAL) != USE_GLOBAL) return true;
+        }
+        return false;
     }
 
     public static class SiteSettings {
@@ -104,7 +144,7 @@ public class SiteSettingsManager {
 
         public boolean effectiveBlockCookies()     { return effective(blockCookies, false); }
         public boolean effectiveBlockImages()      { return effective(blockImages, !Properties.webpageProp.enableimages); }
-        public boolean effectiveLoadImages()      { return !effectiveBlockImages(); }
+        public boolean effectiveLoadImages()       { return !effectiveBlockImages(); }
         public boolean effectiveBlockJavaScript()  { return effective(blockJavaScript, false); }
         public boolean effectiveDesktopMode()      { return effective(desktopMode, Properties.isDesktopMode()); }
         public boolean effectiveAdBlock()          { return effective(adBlockOverride, Properties.adBlocking); }

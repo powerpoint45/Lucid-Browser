@@ -1,26 +1,26 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 35
+    compileSdkVersion 37
 
     defaultConfig {
         applicationId "com.powerpoint45.lucidbrowserpro"
         minSdkVersion 21
-        targetSdkVersion 35
+        targetSdkVersion 37
     }
 
     buildTypes {
         release {
-            minifyEnabled false
-            shrinkResources false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+            optimization {
+                enable = true
+            }
         }
     }
 
-    lintOptions {
+    namespace 'com.powerpoint45.lucidbrowserpro'
+    lint {
         disable 'MissingTranslation'
     }
-    namespace 'com.powerpoint45.lucidbrowserpro'
 }
 
 dependencies {

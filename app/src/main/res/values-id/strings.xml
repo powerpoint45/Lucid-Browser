@@ -190,8 +190,63 @@
     <string name="ua_preset_chrome_android">Chrome di Android</string>
     <string name="ua_preset_firefox_android">Firefox di Android</string>
     <string name="ua_preset_safari_iphone">Safari di iPhone</string>
+    <string name="reader_mode_no_content">Tidak ada konten yang dapat dibaca ditemukan</string>
     <string name="error_console">Konsol</string>
     <string name="error_console_title">Konsol</string>
     <string name="console_no_output">Tidak ada output konsol untuk halaman ini.</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">Buka aplikasi eksternal?</string>
+    <string name="intent_open_message" formatted="false">Halaman ini ingin membuka %s. Apakah Anda ingin melanjutkan?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">Unduh file</string>
+    <string name="download_dialog_hint">Nama file</string>
+    <string name="download_dialog_default_name">file_unduh</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">Halaman ini mendukung pemasangan sebagai aplikasi.</string>
+    <string name="pwa_install_button">Pasang sebagai Aplikasi</string>
+    <string name="pwa_add_shortcut">Tambahkan Jalan Pintas</string>
+    <string name="shortcut_added_toast">Jalan pintas ditambahkan ke layar beranda</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">Ketuk untuk melanjutkan</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">Konsol JavaScript</string>
+    <string name="js_console_hint">Ekspresi JavaScript…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">Buka aplikasi eksternal</string>
+    <string name="open_external_app_message" formatted="false">Halaman ini ingin membuka %s.</string>
+    <string name="btn_open">Buka</string>
+    <string name="btn_stay_on_page">Tetap di halaman</string>
+    <string name="btn_load_website">Muat situs web</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">Situs ini tidak menggunakan HTTPS. Informasi yang Anda kirim bisa terlihat oleh orang lain.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">Tidak dapat membuka pemilih file</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">Semua Pengaturan Situs</string>
+    <string name="site_settings_list_empty">Belum ada pengaturan situs kustom.</string>
+    <string name="site_settings_list_clear_all">Hapus Semua</string>
+    <string name="site_settings_list_clear_confirm">Hapus semua pengaturan situs kustom?</string>
+    <string name="site_settings_list_delete">Hapus</string>
+    <string name="site_settings_list_delete_confirm">Hapus pengaturan kustom untuk %s?</string>
+    <string name="site_settings_override_indicator">(kustom)</string>
+    <string name="site_settings_view_all">Lihat semua pengaturan situs</string>
+    <string name="site_settings_updated">Pengaturan situs diperbarui</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">Tutup semua tab</string>
+    <string name="close_all_tabs_title">Tutup semua tab?</string>
+    <string name="close_all_tabs_message">Apakah Anda yakin ingin menutup semua tab yang terbuka?</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

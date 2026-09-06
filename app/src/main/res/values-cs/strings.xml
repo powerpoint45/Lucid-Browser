@@ -190,8 +190,63 @@
     <string name="ua_preset_chrome_android">Chrome na Androidu</string>
     <string name="ua_preset_firefox_android">Firefox na Androidu</string>
     <string name="ua_preset_safari_iphone">Safari na iPhonu</string>
+    <string name="reader_mode_no_content">Žádný čitelný obsah nebyl nalezen</string>
     <string name="error_console">Konzola</string>
     <string name="error_console_title">Konzola</string>
     <string name="console_no_output">Žádný výstup konzoly pro tuto stránku.</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">Otevřít externí aplikaci?</string>
+    <string name="intent_open_message" formatted="false">Tato stránka chce otevřít %s. Chcete pokračovat?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">Stáhnout soubor</string>
+    <string name="download_dialog_hint">Název souboru</string>
+    <string name="download_dialog_default_name">stažený_soubor</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">Tuto stránku lze nainstalovat jako aplikaci.</string>
+    <string name="pwa_install_button">Nainstalovat jako aplikaci</string>
+    <string name="pwa_add_shortcut">Přidat zkratku</string>
+    <string name="shortcut_added_toast">Zkratka přidána na domovskou obrazovku</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">Klepnutím pokračujte</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">JavaScript konzole</string>
+    <string name="js_console_hint">JavaScript výraz…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">Otevřít externí aplikaci</string>
+    <string name="open_external_app_message" formatted="false">Tato stránka chce otevřít %s.</string>
+    <string name="btn_open">Otevřít</string>
+    <string name="btn_stay_on_page">Zůstat na stránce</string>
+    <string name="btn_load_website">Načíst web</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">Tento web nepoužívá HTTPS. Informace, které odešlete, mohou být viditelné pro ostatní.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">Nelze otevřít výběr souborů</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">Všechna nastavení webů</string>
+    <string name="site_settings_list_empty">Zatím žádné vlastní nastavení webů.</string>
+    <string name="site_settings_list_clear_all">Vymazat vše</string>
+    <string name="site_settings_list_clear_confirm">Odstranit všechna vlastní nastavení webů?</string>
+    <string name="site_settings_list_delete">Odstranit</string>
+    <string name="site_settings_list_delete_confirm">Odstranit vlastní nastavení pro %s?</string>
+    <string name="site_settings_override_indicator">(vlastní)</string>
+    <string name="site_settings_view_all">Zobrazit všechna nastavení webů</string>
+    <string name="site_settings_updated">Nastavení webu aktualizována</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">Zavřít všechny karty</string>
+    <string name="close_all_tabs_title">Zavřít všechny karty?</string>
+    <string name="close_all_tabs_message">Opravdu chcete zavřít všechny otevřené karty?</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

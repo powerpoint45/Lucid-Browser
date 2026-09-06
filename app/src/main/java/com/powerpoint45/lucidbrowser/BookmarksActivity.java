@@ -1,8 +1,9 @@
 package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.app.Dialog;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.DialogInterface;
 import android.content.DialogInterface.OnClickListener;
 import android.content.Intent;
@@ -158,7 +159,7 @@ public class BookmarksActivity extends AppCompatActivity{
 			public boolean onItemLongClick(AdapterView<?> arg0, View v,
 										   final int pos, long arg3) {
 
-				AlertDialog.Builder builder = new AlertDialog.Builder(BookmarksActivity.this);
+				MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(BookmarksActivity.this);
 
 				builder.setTitle(bookmarksMgr.displayedFolder.getBookmark(pos).getDisplayName());
 
@@ -197,7 +198,7 @@ public class BookmarksActivity extends AppCompatActivity{
 								else
 									((EditText) editLayout.findViewById(R.id.edit_bookmark_url)).setText(clickedBookmark.getUrl());
 
-								AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+								MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
 								builder.setTitle(R.string.edit_bookmark)
 										.setView(editLayout)
 										.setPositiveButton(android.R.string.ok, null)
@@ -288,7 +289,7 @@ public class BookmarksActivity extends AppCompatActivity{
 										   final int pos, long arg3) {
 
 				final BookmarkFolder clickedFolder = bookmarksMgr.displayedFolder.getFolder(pos);
-				AlertDialog.Builder builder = new AlertDialog.Builder(BookmarksActivity.this);
+				MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(BookmarksActivity.this);
 				builder.setTitle(clickedFolder.getDisplayName());
 
 				ListView modeList = new ListView(BookmarksActivity.this);
@@ -312,7 +313,7 @@ public class BookmarksActivity extends AppCompatActivity{
 								final LinearLayout editLayout = (LinearLayout) inflater.inflate(R.layout.bookmark_new_folder_dialog, null);
 								((EditText)(editLayout.findViewById(R.id.new_folder_name))).setText(clickedFolder.getDisplayName());
 
-								AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+								MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
 								builder.setTitle(R.string.edit_bookmark_folder)
 										.setView(editLayout)
 										.setPositiveButton(android.R.string.ok, null)
@@ -352,7 +353,7 @@ public class BookmarksActivity extends AppCompatActivity{
 								break;
 							case 1:   //remove
 								// Confirmation dialog
-								builder = new AlertDialog.Builder(activity);
+								builder = new MaterialAlertDialogBuilder(activity);
 								builder.setMessage(R.string.remove_bookmark_folder_confirm)
 										.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
 											public void onClick(DialogInterface dialog, int id) {
@@ -510,13 +511,13 @@ public class BookmarksActivity extends AppCompatActivity{
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
 		// Handle presses on the action bar items
-		switch (item.getItemId()) {
-			case R.id.addbookmarkfolder: // Add folder button pressed
+		int itemId = item.getItemId();
+		if (itemId == R.id.addbookmarkfolder) { // Add folder button pressed
 				LayoutInflater inflater = activity.getLayoutInflater();
 				final LinearLayout editLayout = (LinearLayout) inflater.inflate(R.layout.bookmark_new_folder_dialog, null);
 
 				// Name for new Folder
-				AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+				MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
 				builder.setTitle(R.string.add_bookmark_folder)
 						.setView(editLayout)
 						.setPositiveButton(android.R.string.ok,null)
@@ -551,8 +552,8 @@ public class BookmarksActivity extends AppCompatActivity{
 
 				editDialog.show();
 				return true;
-			default:
-				return super.onOptionsItemSelected(item);
+		} else {
+			return super.onOptionsItemSelected(item);
 		}
 	}
 

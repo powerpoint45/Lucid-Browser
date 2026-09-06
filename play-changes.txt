@@ -1,3 +1,11 @@
+2026-08-14 (v20.1)
+- Added per-site settings: override ad blocking, images, cookies, JS, dark mode, reader mode per domain
+- Added PWA install and home screen shortcuts
+- Added new search engines: Startpage, Wolfram|Alpha, Sogou, Amazon, eBay
+- Fixed multiple crashes with tabs, URL bar, and sidebar buttons
+- Fixed back press exiting app from tab overview instead of closing it
+- Version bump to 20.1 / build 93
+
 2026-07-01 (v18)
 - Modern ad & tracker blocking dialog with icons, stats, and update buttons
 - Gear icon on blocking row opens the dialog directly

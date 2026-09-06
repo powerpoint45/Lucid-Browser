@@ -255,6 +255,9 @@
     <string name="tab_overview_close_tab_desc">Close tab</string>
     <string name="sidebar_list_view_desc">List view</string>
     <string name="sidebar_grid_view_desc">Tab overview</string>
+    <string name="close_all_tabs">Close all tabs</string>
+    <string name="close_all_tabs_title">Close all tabs?</string>
+    <string name="close_all_tabs_message">Are you sure you want to close all open tabs?</string>
     <string name="dark_webpage_mode">Dark Webpage Mode</string>
     <string name="tab_count_one">1 Tab</string>
     <plurals name="tab_count_plural">
@@ -301,6 +304,59 @@
     <string name="site_dark_mode">Dark Mode</string>
     <string name="site_reset">Reset to Default</string>
     <string name="site_settings_applied">Settings applied</string>
+    <string name="site_settings_updated">Updated site settings</string>
     <string name="sidebar_load_images">Load Images</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">Open external application?</string>
+    <string name="intent_open_message" formatted="false">This page wants to open %s. Do you want to proceed?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">Download file</string>
+    <string name="download_dialog_hint">File name</string>
+    <string name="download_dialog_default_name">download_file</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">This page supports installation as an app.</string>
+    <string name="pwa_install_button">Install as App</string>
+    <string name="pwa_add_shortcut">Add Shortcut</string>
+    <string name="shortcut_added_toast">Shortcut added to home screen</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">Tap to continue</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">JavaScript Console</string>
+    <string name="js_console_hint">JavaScript expression\u2026</string>
+    <string name="js_console_copy_all">Copy All</string>
+    <string name="js_console_copied_all">Copied %d console entries to clipboard</string>
+    <string name="js_console_copied">Copied to clipboard</string>
+    <string name="js_console_copy">Copy</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">Open external app</string>
+    <string name="open_external_app_message" formatted="false">This page wants to open %s.</string>
+    <string name="btn_open">Open</string>
+    <string name="btn_stay_on_page">Stay on page</string>
+    <string name="btn_load_website">Load website</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">This site does not use HTTPS. Information you send could be visible to others.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">Cannot open file chooser</string>
+
+    <!-- Site settings list -->
+    <string name="site_settings_list_title">All Site Settings</string>
+    <string name="site_settings_list_empty">No custom site settings yet.</string>
+    <string name="site_settings_list_clear_all">Clear All</string>
+    <string name="site_settings_list_clear_confirm">Remove all custom site settings?</string>
+    <string name="site_settings_list_delete">Delete</string>
+    <string name="site_settings_list_delete_confirm">Remove custom settings for %s?</string>
+    <string name="site_settings_override_indicator">(custom)</string>
+    <string name="site_settings_view_all">View all site settings</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

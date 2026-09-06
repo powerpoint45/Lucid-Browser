@@ -190,8 +190,63 @@
     <string name="ua_preset_chrome_android">Android\'de Chrome</string>
     <string name="ua_preset_firefox_android">Android\'de Firefox</string>
     <string name="ua_preset_safari_iphone">iPhone\'da Safari</string>
+    <string name="reader_mode_no_content">Okunabilir içerik bulunamadı</string>
     <string name="error_console">Konsol</string>
     <string name="error_console_title">Konsol</string>
     <string name="console_no_output">Bu sayfa için konsol çıktısı yok.</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">Harici uygulama açılsın mı?</string>
+    <string name="intent_open_message" formatted="false">Bu sayfa %s uygulamasını açmak istiyor. Devam etmek istiyor musunuz?</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">Dosyayı indir</string>
+    <string name="download_dialog_hint">Dosya adı</string>
+    <string name="download_dialog_default_name">indirilen_dosya</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">Bu sayfa bir uygulama olarak kurulabilir.</string>
+    <string name="pwa_install_button">Uygulama Olarak Kur</string>
+    <string name="pwa_add_shortcut">Kısayol Ekle</string>
+    <string name="shortcut_added_toast">Ana ekrana kısayol eklendi</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">Devam etmek için dokunun</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">JavaScript Konsolu</string>
+    <string name="js_console_hint">JavaScript ifadesi…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">Harici uygulama aç</string>
+    <string name="open_external_app_message" formatted="false">Bu sayfa %s açmak istiyor.</string>
+    <string name="btn_open">Aç</string>
+    <string name="btn_stay_on_page">Sayfa kal</string>
+    <string name="btn_load_website">Web sitesini yükle</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">Bu site HTTPS kullanmıyor. Gönderdiğiniz bilgiler başkaları tarafından görülebilir.</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">Dosya seçici açılamıyor</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">Tüm Site Ayarları</string>
+    <string name="site_settings_list_empty">Henüz özel site ayarı yok.</string>
+    <string name="site_settings_list_clear_all">Tümünü Temizle</string>
+    <string name="site_settings_list_clear_confirm">Tüm özel site ayarları kaldırılsın mı?</string>
+    <string name="site_settings_list_delete">Sil</string>
+    <string name="site_settings_list_delete_confirm">%s için özel ayarlar kaldırılsın mı?</string>
+    <string name="site_settings_override_indicator">(özel)</string>
+    <string name="site_settings_view_all">Tüm site ayarlarını görüntüle</string>
+    <string name="site_settings_updated">Site ayarları güncellendi</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">Tüm sekmeleri kapat</string>
+    <string name="close_all_tabs_title">Tüm sekmeler kapatılsın mı?</string>
+    <string name="close_all_tabs_message">Tüm açık sekmeleri kapatmak istediğinizden emin misiniz?</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

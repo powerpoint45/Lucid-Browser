@@ -1,8 +1,9 @@
 package com.powerpoint45.lucidbrowser;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.app.Dialog;
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -113,30 +114,30 @@ public class HistoryActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
 
-        switch (item.getItemId()) {
-            case R.id.pause_history:
-                saveHistoryState(true);
-                setActionBarTitle();
-                invalidateOptionsMenu();
-                return true;
-            case R.id.resume_history:
-                saveHistoryState(false);
-                setActionBarTitle();
-                invalidateOptionsMenu();
-                return true;
-            case R.id.clearhistory:
-                new Thread(new Runnable() {
-                    @Override
-                    public void run() {
-                        AppDatabase.getDb(getApplicationContext()).historyItemDao().deleteAll();
-                    }
-                }).start();
+        int itemId = item.getItemId();
+        if (itemId == R.id.pause_history) {
+            saveHistoryState(true);
+            setActionBarTitle();
+            invalidateOptionsMenu();
+            return true;
+        } else if (itemId == R.id.resume_history) {
+            saveHistoryState(false);
+            setActionBarTitle();
+            invalidateOptionsMenu();
+            return true;
+        } else if (itemId == R.id.clearhistory) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    AppDatabase.getDb(getApplicationContext()).historyItemDao().deleteAll();
+                }
+            }).start();
 
-                historyList.clear();
-                recyclerView.getAdapter().notifyDataSetChanged();
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
+            historyList.clear();
+            recyclerView.getAdapter().notifyDataSetChanged();
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
     }
 
@@ -288,7 +289,7 @@ public class HistoryActivity extends AppCompatActivity {
             @Override
             public boolean onLongClick(View v) {
                 HistoryItem item = (HistoryItem) v.getTag();
-                AlertDialog.Builder builder = new AlertDialog.Builder(HistoryActivity.this);
+                 MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(HistoryActivity.this);
 
                 builder.setTitle(item.title);
 

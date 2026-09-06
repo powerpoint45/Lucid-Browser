@@ -26,6 +26,8 @@
         <item name="rippleColor">@color/accent_soft</item>
         <!-- Modern chip style -->
         <item name="chipStyle">@style/AuroraChipStyle</item>
+        <!-- Material dialog theme -->
+        <item name="materialAlertDialogTheme">@style/MaterialAlertDialog</item>
     </style>
 
     <!-- Secondary activities (Settings, Import…) -->
@@ -193,6 +195,30 @@
     <style name="dialog_color_pciker_view_portrait">
         <item name="android:layout_width">240dp</item>
         <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <!-- ── Material AlertDialog ── -->
+    <style name="MaterialAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="android:background">@color/surface_elevated</item>
+        <item name="android:colorAccent">@color/accent_primary</item>
+        <item name="colorPrimary">@color/accent_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="buttonBarNegativeButtonStyle">@style/MaterialButtonBarNegativeButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/MaterialButtonBarNeutralButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/MaterialButtonBarPositiveButton</item>
+    </style>
+
+    <style name="MaterialButtonBarNegativeButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/accent_primary</item>
+    </style>
+
+    <style name="MaterialButtonBarNeutralButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/accent_primary</item>
+    </style>
+
+    <style name="MaterialButtonBarPositiveButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/accent_primary</item>
     </style>
 
     <!-- ── ShowcaseView ── -->

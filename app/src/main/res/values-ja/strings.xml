@@ -190,8 +190,63 @@
     <string name="ua_preset_chrome_android">Android版Chrome</string>
     <string name="ua_preset_firefox_android">Android版Firefox</string>
     <string name="ua_preset_safari_iphone">iPhone版Safari</string>
+    <string name="reader_mode_no_content">読取可能なコンテンツが見つかりません</string>
     <string name="error_console">コンソール</string>
     <string name="error_console_title">コンソール</string>
     <string name="console_no_output">このページのコンソール出力はありません。</string>
 
+    <!-- Intent confirmation dialog -->
+    <string name="intent_open_title">外部アプリを開きますか？</string>
+    <string name="intent_open_message" formatted="false">このページは %s を開こうとしています。続行しますか？</string>
+
+    <!-- Download filename dialog -->
+    <string name="download_dialog_title">ファイルをダウンロード</string>
+    <string name="download_dialog_hint">ファイル名</string>
+    <string name="download_dialog_default_name">ダウンロードファイル</string>
+
+    <!-- PWA / Install -->
+    <string name="pwa_install_message">このページはアプリとしてインストールできます。</string>
+    <string name="pwa_install_button">アプリとしてインストール</string>
+    <string name="pwa_add_shortcut">ショートカットを追加</string>
+    <string name="shortcut_added_toast">ホーム画面にショートカットを追加しました</string>
+
+    <!-- Splash screen -->
+    <string name="splash_tap_to_continue">タップして続行</string>
+
+    <!-- JavaScript Console -->
+    <string name="js_console_title">JavaScript コンソール</string>
+    <string name="js_console_hint">JavaScript 式…</string>
+
+    <!-- External app dialog (PWA) -->
+    <string name="open_external_app_title">外部アプリを開く</string>
+    <string name="open_external_app_message" formatted="false">このページは %s を開こうとしています。</string>
+    <string name="btn_open">開く</string>
+    <string name="btn_stay_on_page">ページに留まる</string>
+    <string name="btn_load_website">Webサイトをロード</string>
+
+    <!-- Security warning -->
+    <string name="security_insecure_message">このサイトはHTTPSを使用していません。送信した情報は他の人に見える可能性があります。</string>
+
+    <!-- File chooser -->
+    <string name="cannot_open_file_chooser">ファイル選択画面を開けません</string>
+
+  <!-- Site settings list -->
+    <string name="site_settings_list_title">すべてのサイト設定</string>
+    <string name="site_settings_list_empty">カスタムサイト設定はまだありません。</string>
+    <string name="site_settings_list_clear_all">すべてクリア</string>
+    <string name="site_settings_list_clear_confirm">すべてのカスタムサイト設定を削除しますか？</string>
+    <string name="site_settings_list_delete">削除</string>
+    <string name="site_settings_list_delete_confirm">%sのカスタム設定を削除しますか？</string>
+    <string name="site_settings_override_indicator">(カスタム)</string>
+    <string name="site_settings_view_all">すべてのサイト設定を表示</string>
+    <string name="site_settings_updated">サイト設定を更新しました</string>
+
+    <!-- Close all tabs -->
+    <string name="close_all_tabs">すべてのタブを閉じる</string>
+    <string name="close_all_tabs_title">すべてのタブを閉じますか？</string>
+    <string name="close_all_tabs_message">開いているすべてのタブを閉じますか？</string>
+
+    <string name="security_icon_cert">Certificate</string>
+    <string name="security_icon_cookies">Cookies</string>
+    <string name="security_icon_settings">Site Settings</string>
 </resources>

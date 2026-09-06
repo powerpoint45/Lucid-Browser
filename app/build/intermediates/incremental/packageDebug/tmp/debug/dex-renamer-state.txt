@@ -1,9 +1,11 @@
-#Thu Jul 09 01:35:00 CDT 2026
+#Thu Sep 03 03:12:50 CDT 2026
 path.4=4/classes.dex
 path.3=13/classes.dex
 path.2=11/classes.dex
 path.1=0/classes.dex
-path.7=classes2.dex
+renamed.8=classes9.dex
+path.8=classes2.dex
+path.7=classes.dex
 path.6=8/classes.dex
 path.5=6/classes.dex
 path.0=classes.dex
@@ -17,8 +19,9 @@ renamed.2=classes3.dex
 renamed.1=classes2.dex
 renamed.0=classes.dex
 renamed.7=classes8.dex
+base.8=/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
 renamed.6=classes7.dex
-base.7=/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
+base.7=/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/global_synthetics_dex/debug/generateDebugGlobalSynthetics/classes.dex
 renamed.5=classes6.dex
 base.6=/home/michael/StudioProjects/LucidBrowserDonate/app/build/intermediates/dex/debug/mergeProjectDexDebug/8/classes.dex
 renamed.4=classes5.dex
