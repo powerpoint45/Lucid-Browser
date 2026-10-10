@@ -659,7 +659,6 @@ public class MainActivity extends AppCompatActivity {
 		} else if (viewId == R.id.browser_search_engine) {
 			showSearchEngineDialog();
 		} else if (viewId == R.id.browser_color_theme) {
-			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.COLOR_THEMES)) return;
 			showThemePickerFromSidebar();
 		} else if (viewId == R.id.browser_toggle_dark_mode) {
 			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.DARK_WEBPAGE_MODE)) return;
@@ -3139,9 +3138,16 @@ public class MainActivity extends AppCompatActivity {
 	}
 
 	private void showThemePickerFromSidebar() {
-		java.util.List<ColorTheme> themes = new java.util.ArrayList<>(ColorThemes.PRESET_THEMES);
+		java.util.List<ColorTheme> allThemes = ColorThemes.PRESET_THEMES;
+		java.util.List<ColorTheme> themes = new java.util.ArrayList<>();
+		boolean premium = PremiumManager.isPremium(this);
+		for (ColorTheme t : allThemes) {
+			if (premium || !t.isPremium) {
+				themes.add(t);
+			}
+		}
 		ColorTheme myTheme = ColorThemes.getMyTheme(globalPrefs, this);
-		if (myTheme != null) themes.add(myTheme);
+		if (myTheme != null && premium) themes.add(myTheme);
 		String activeKey = ColorThemes.getActiveThemeKey(globalPrefs, this);
 
 		ArrayAdapter<ColorTheme> adapter = new ArrayAdapter<ColorTheme>(

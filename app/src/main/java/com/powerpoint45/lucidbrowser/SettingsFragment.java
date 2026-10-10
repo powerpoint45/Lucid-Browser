@@ -324,8 +324,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         // Gate ad blocking section
         gatePremiumPreference("adblock_settings");
 
-        // Gate color themes section
-        gatePremiumPreference("colortheme_settings");
+        // Gate backup theme for premium users only
+        gatePremiumPreference("colortheme_backup");
 
         // Gate user agent preset and custom
         ListPreference presetPref = pref("useragentpreset");
@@ -422,9 +422,16 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     // ── Color theme picker ────────────────────────────────────────────────────
 
     private void showThemePicker() {
-        java.util.List<ColorTheme> themes = new java.util.ArrayList<>(ColorThemes.PRESET_THEMES);
+        java.util.List<ColorTheme> allThemes = ColorThemes.PRESET_THEMES;
+        java.util.List<ColorTheme> themes = new java.util.ArrayList<>();
+        boolean premium = isPremium();
+        for (ColorTheme t : allThemes) {
+            if (premium || !t.isPremium) {
+                themes.add(t);
+            }
+        }
         ColorTheme myTheme = ColorThemes.getMyTheme(globalPref, requireContext());
-        if (myTheme != null) themes.add(myTheme);
+        if (myTheme != null && premium) themes.add(myTheme);
 
         String activeKey = ColorThemes.getActiveThemeKey(globalPref, requireContext());
 
