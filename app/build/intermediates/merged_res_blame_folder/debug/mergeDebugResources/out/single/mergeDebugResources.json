@@ -1,11 +1,11 @@
 [
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_bookmarks_move_dialog.xml.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/bookmarks_move_dialog.xml"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xhdpi_ic_link.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xhdpi/ic_link.png"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_bookmarks_move_dialog.xml.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/bookmarks_move_dialog.xml"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/anim_rotate_anim.xml.flat",
@@ -20,12 +20,12 @@
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xxhdpi/ic_play.png"
     },
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-mdpi_btn_toolbar_reload_normal.png.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-mdpi/btn_toolbar_reload_normal.png"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-hdpi_ic_play.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-hdpi/ic_play.png"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-mdpi_btn_toolbar_reload_normal.png.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-mdpi/btn_toolbar_reload_normal.png"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-mdpi_ic_search_settings.png.flat",
@@ -40,12 +40,12 @@
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable/ic_search_yahoo.png"
     },
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-nodpi_pro.png.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-nodpi/pro.png"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_bookmark_new_folder_dialog.xml.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/bookmark_new_folder_dialog.xml"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-nodpi_pro.png.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-nodpi/pro.png"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-ldpi_btn_omnibox_bookmark_normal.png.flat",
@@ -80,24 +80,24 @@
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable/ic_lock.xml"
     },
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xhdpi_ic_action_new_folder.png.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xhdpi/ic_action_new_folder.png"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable_new_tab_bg.xml.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable/new_tab_bg.xml"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xhdpi_ic_action_new_folder.png.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xhdpi/ic_action_new_folder.png"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-hdpi_ic_collections_view_as_list.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-hdpi/ic_collections_view_as_list.png"
     },
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_ssl_snack.xml.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/ssl_snack.xml"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xxxhdpi_ic_action_new_folder.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xxxhdpi/ic_action_new_folder.png"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_ssl_snack.xml.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/ssl_snack.xml"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/anim_popup_exit.xml.flat",
@@ -136,12 +136,12 @@
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable/ic_search_bing.png"
     },
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_activity_downloads.xml.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/activity_downloads.xml"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xhdpi_ic_content_save.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xhdpi/ic_content_save.png"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_activity_downloads.xml.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/activity_downloads.xml"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xxhdpi_ic_bookmark.png.flat",
@@ -188,12 +188,12 @@
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-nodpi/ic_search_yahoo.png"
     },
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xhdpi_back.png.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xhdpi/back.png"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable_circle_orange.xml.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable/circle_orange.xml"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xhdpi_back.png.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xhdpi/back.png"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xxhdpi_ic_settings_applications.png.flat",
@@ -212,12 +212,12 @@
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xxhdpi/back.png"
     },
     {
-        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_activity_site_settings_list.xml.flat",
-        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/activity_site_settings_list.xml"
-    },
-    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xxxhdpi_ic_menu.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xxxhdpi/ic_menu.png"
+    },
+    {
+        "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/layout_activity_site_settings_list.xml.flat",
+        "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/layout/activity_site_settings_list.xml"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-hdpi_ic_settings.png.flat",
@@ -402,6 +402,10 @@
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-nodpi_ic_search_baidu.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-nodpi/ic_search_baidu.png"
+    },
+    {
+        "merged": "com.powerpoint45.lucidbrowser.app-debug-46:/layout_browser_bar_suggestion_item.xml.flat",
+        "source": "com.powerpoint45.lucidbrowser.app-main-48:/layout/browser_bar_suggestion_item.xml"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable_ic_search_baidu.png.flat",
@@ -734,10 +738,6 @@
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-nodpi_ic_search_bing.png.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-nodpi/ic_search_bing.png"
-    },
-    {
-        "merged": "com.powerpoint45.lucidbrowser.app-debug-46:/layout_main.xml.flat",
-        "source": "com.powerpoint45.lucidbrowser.app-main-48:/layout/main.xml"
     },
     {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable-xhdpi_ic_new_window_holo_dark.png.flat",

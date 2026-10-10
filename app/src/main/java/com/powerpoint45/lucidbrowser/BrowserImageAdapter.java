@@ -1,6 +1,9 @@
 package com.powerpoint45.lucidbrowser;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.PorterDuff.Mode;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -12,6 +15,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.powerpoint45.lucidbrowser.R;
+
+import java.net.URL;
 
 import views.CustomWebView;
 
@@ -135,17 +140,30 @@ public class BrowserImageAdapter extends BaseAdapter{
 			viewHolder.tabIcon.setBackground(null);
 			viewHolder.tabIcon.setPadding(0, 0, 0, 0);
 			viewHolder.tabIcon.clearColorFilter();
+			CustomWebView WV = activity.webWindows.get(pos);
 			if (activity.isPrivateMode) {
 				viewHolder.tabIcon.setVisibility(View.VISIBLE);
 				viewHolder.tabIcon.setImageResource(R.drawable.ic_private_tab);
 				viewHolder.tabIcon.setColorFilter(android.graphics.Color.argb(255, 150, 100, 210), Mode.SRC_IN);
 			} else {
-				viewHolder.tabIcon.setVisibility(View.GONE);
+				// Show favicon for normal sidebar tabs
+				Bitmap favicon = WV.getFavicon();
+				String url = WV.getUrl();
+				if (favicon == null && url != null) {
+					try {
+						favicon = BitmapFactory.decodeFile(activity.getApplicationInfo().dataDir + "/icons/" + new URL(url).getHost());
+					} catch (Exception ignored) {}
+				}
+				if (favicon != null && !favicon.isRecycled()) {
+					viewHolder.tabIcon.setImageBitmap(favicon);
+					viewHolder.tabIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+				} else {
+					viewHolder.tabIcon.setImageResource(R.drawable.ic_browser);
+					viewHolder.tabIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+				}
+				viewHolder.tabIcon.setVisibility(View.VISIBLE);
 			}
 			viewHolder.closeButton.setVisibility(View.VISIBLE);
-
-
-			CustomWebView WV = activity.webWindows.get(pos);
 
 			if (WV.getUrl()!=null && WV.getUrl().startsWith("file:///android_asset/"))
 				viewHolder.tabStatus.setText(activity.getResources().getString(R.string.home));

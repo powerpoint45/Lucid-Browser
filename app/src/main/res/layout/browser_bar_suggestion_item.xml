@@ -7,10 +7,12 @@
 
     <ImageView
         android:id="@+id/webImage"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:adjustViewBounds="true"
-        android:padding="10dp" />
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="4dp"
+        android:scaleType="fitCenter" />
 
     <TextView xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/webTitle"
