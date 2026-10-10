@@ -514,7 +514,29 @@ public class SetupLayouts extends MainActivity {
 		ImageView adblockGearIv = LL.findViewById(R.id.adblock_settings_gear);
 		if (adblockGearIv != null) {
 			androidx.core.widget.ImageViewCompat.setImageTintList(adblockGearIv, iconTint);
-			adblockGearIv.setOnClickListener(v -> showAdblockUpdateInfo(activity));
+			adblockGearIv.setOnClickListener(v -> {
+				if (!PremiumManager.isPremium(activity)) {
+					PremiumManager.showUpgradeDialog(activity);
+				} else {
+					showAdblockUpdateInfo(activity);
+				}
+			});
+			if (!PremiumManager.isPremium(activity)) {
+				adblockGearIv.setAlpha(0.25f);
+			}
+		}
+
+		// Grey out site settings for free users (still clickable to show upgrade)
+		View siteSettingsRow = LL.findViewById(R.id.browser_site_settings);
+		if (siteSettingsRow != null && !PremiumManager.isPremium(activity)) {
+			siteSettingsRow.setAlpha(0.35f);
+		}
+
+		// Grey out user agent for free users
+		View userAgentRow = LL.findViewById(R.id.browser_user_agent);
+		if (userAgentRow != null && !PremiumManager.isPremium(activity)) {
+			userAgentRow.setAlpha(0.35f);
+			userAgentRow.setOnClickListener(v -> PremiumManager.showUpgradeDialog(activity));
 		}
 
 		// Set background color for the sidebar based on the theme
@@ -535,6 +557,9 @@ public class SetupLayouts extends MainActivity {
 				showAdblockUpdateInfo(activity);
 				return true;
 			});
+			if (!PremiumManager.isPremium(activity)) {
+				adblockRow.setAlpha(0.35f);
+			}
 		}
 
 		TextView uaModeLabel = LL.findViewById(R.id.ua_current_mode_label);

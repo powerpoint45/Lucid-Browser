@@ -38,7 +38,7 @@
                             android:scrollbars="none"
                             android:overScrollMode="never"
                             android:background="@drawable/tab_strip_bg"
-                            android:elevation="6dp">
+                            >
 
                             <com.google.android.material.chip.ChipGroup
                                 android:id="@+id/tabs_cg"

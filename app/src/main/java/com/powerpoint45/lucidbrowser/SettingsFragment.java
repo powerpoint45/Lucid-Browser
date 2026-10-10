@@ -329,7 +329,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
         // Gate user agent preset and custom
         ListPreference presetPref = pref("useragentpreset");
-        ListPreference customPref = pref("useragentcustom");
+        Preference customPref = pref("useragentcustom");
         if (presetPref != null && !isPremium()) {
             presetPref.setOnPreferenceChangeListener((p, newValue) -> {
                 PremiumManager.checkFeature(requireActivity(), PremiumManager.Feature.USER_AGENT_PRESET);

@@ -1064,6 +1064,10 @@
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable-xxxhdpi/ic_public.png"
     },
     {
+        "merged": "com.powerpoint45.lucidbrowser.app-debug-46:/layout_main_swapped.xml.flat",
+        "source": "com.powerpoint45.lucidbrowser.app-main-48:/layout/main_swapped.xml"
+    },
+    {
         "merged": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-debug-46:/drawable_ic_search_ebay.xml.flat",
         "source": "/home/michael/.gradle/daemon/9.5.0/com.powerpoint45.lucidbrowser.app-main-48:/drawable/ic_search_ebay.xml"
     },

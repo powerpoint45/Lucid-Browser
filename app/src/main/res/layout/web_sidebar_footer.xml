@@ -126,23 +126,6 @@
         android:textColor="@color/text_primary"/>
 
     <TextView
-        android:id="@+id/browser_add_to_home"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="?selectableItemBackground"
-        android:clickable="true"
-        android:onClick="browserActionClicked"
-        android:fontFamily="sans-serif"
-        android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:drawableStart="@drawable/ic_sidebar_add_home"
-        android:drawablePadding="14dp"
-        android:text="@string/add_to_home_screen"
-        android:textSize="14sp"
-        android:textColor="@color/text_primary"/>
-
-    <TextView
         android:id="@+id/browser_print"
         android:layout_width="match_parent"
         android:layout_height="48dp"

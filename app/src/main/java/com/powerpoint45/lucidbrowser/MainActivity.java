@@ -413,9 +413,8 @@ public class MainActivity extends AppCompatActivity {
  			id == R.id.browser_open_history ||
  			id == R.id.browser_open_downloads ||
  			id == R.id.browser_home ||
- 			id == R.id.browser_share ||
- 			id == R.id.browser_add_to_home ||
- 			id == R.id.browser_print ||
+  			id == R.id.browser_share ||
+  			id == R.id.browser_print ||
  			id == R.id.browser_find_on_page ||
  			id == R.id.browser_set_home ||
  			id == R.id.browser_open_reading_list ||
@@ -531,10 +530,8 @@ public class MainActivity extends AppCompatActivity {
 		} else if (viewId == R.id.browser_open_downloads) {
 			startActivity(new Intent(MainActivity.this, DownloadsActivity.class));
 		} else if (viewId == R.id.browser_open_reading_list) {
-			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.READING_LIST)) return;
 			startActivity(new Intent(MainActivity.this, ReadingListActivity.class));
 		} else if (viewId == R.id.browser_save_to_reading_list) {
-			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.READING_LIST)) return;
 			saveToReadingList();
 		} else if (viewId == R.id.browser_open_bookmarks) {
 			Intent i = new Intent(activity, BookmarksActivity.class);
@@ -651,6 +648,7 @@ public class MainActivity extends AppCompatActivity {
 			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.SITE_SETTINGS)) return;
 			showSiteSettingsDialog();
 		} else if (viewId == R.id.browser_user_agent) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.USER_AGENT_PRESET)) return;
 			showUserAgentDialog();
 		} else if (viewId == R.id.browser_error_console) {
 			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.CONSOLE)) return;
@@ -731,13 +729,9 @@ public class MainActivity extends AppCompatActivity {
 			SetupLayouts.dismissFindBar(activity);
 		} else if (viewId == R.id.browser_private_mode) {
 			togglePrivateMode();
-		} else if (viewId == R.id.browser_add_to_home) {
-			addToHomeScreen();
 		} else if (viewId == R.id.browser_print) {
-			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.PRINT)) return;
 			printCurrentPage();
 		} else if (viewId == R.id.browser_reader_mode) {
-			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.READER_MODE)) return;
 			CustomWebView rmWV = webLayout != null ? webLayout.findViewById(R.id.browser_page) : null;
 			String rmUrl = rmWV != null ? rmWV.getUrl() : null;
 			if ((rmUrl == null || rmUrl.isEmpty() || rmUrl.equals("about:blank")) && rmWV != null) {

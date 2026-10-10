@@ -3442,7 +3442,6 @@ id bookmarks_sv
 id bookmarksfolder_list
 id bottom
 id bounce
-id browser_add_to_home
 id browser_back
 id browser_bookmark
 id browser_color_theme
