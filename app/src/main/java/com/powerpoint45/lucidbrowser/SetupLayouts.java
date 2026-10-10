@@ -165,6 +165,7 @@ public class SetupLayouts extends MainActivity {
 						showCookiesDialog(activity, wv);
 						return true;
 					} else if (itemId == R.id.security_menu_settings) {
+						if (!PremiumManager.checkFeature(activity, PremiumManager.Feature.SITE_SETTINGS)) return false;
 						activity.showSiteSettingsDialog();
 						return true;
 					}
