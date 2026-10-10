@@ -1,4 +1,4 @@
-com.powerpoint45.lucidbrowserpro
+com.powerpoint45.lucidbrowser
 anim abc_fade_in
 anim abc_fade_out
 anim abc_grow_fade_in_from_bottom
@@ -4799,6 +4799,11 @@ string update_both_lists
 string update_hosts
 string update_hosts_summary
 string update_tracker_hosts_btn
+string upgrade_dismiss
+string upgrade_feature_message
+string upgrade_message
+string upgrade_support
+string upgrade_title
 string urlbarcolorsummary
 string urlbarcolortitle
 string urlbardefault

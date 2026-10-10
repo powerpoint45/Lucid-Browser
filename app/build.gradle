@@ -4,7 +4,7 @@ android {
     compileSdkVersion 37
 
     defaultConfig {
-        applicationId "com.powerpoint45.lucidbrowserpro"
+        applicationId "com.powerpoint45.lucidbrowser"
         minSdkVersion 21
         targetSdkVersion 37
     }
@@ -17,7 +17,7 @@ android {
         }
     }
 
-    namespace 'com.powerpoint45.lucidbrowserpro'
+    namespace 'com.powerpoint45.lucidbrowser'
     lint {
         disable 'MissingTranslation'
     }

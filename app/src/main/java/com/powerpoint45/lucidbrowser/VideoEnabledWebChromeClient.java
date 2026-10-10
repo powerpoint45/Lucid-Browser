@@ -22,7 +22,7 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import java.lang.ref.WeakReference;
 

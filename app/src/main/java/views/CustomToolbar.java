@@ -14,7 +14,7 @@ import android.widget.TextView;
 import androidx.appcompat.widget.Toolbar;
 
 import com.powerpoint45.lucidbrowser.Properties;
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 
 public class CustomToolbar extends Toolbar{

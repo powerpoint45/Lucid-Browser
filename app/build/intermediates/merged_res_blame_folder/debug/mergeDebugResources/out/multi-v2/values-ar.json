@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeDebugResources-44:/values-ar/values-ar.xml",
+            "outputFile": "com.powerpoint45.lucidbrowser.app-mergeDebugResources-44:/values-ar/values-ar.xml",
             "map": [
                 {
                     "source": "/home/michael/.gradle/caches/9.5.0/transforms/d121aac1438d493c01e5c3b1f709a6fb/transformed/jetified-library-1.3.4/res/values-ar/values-ar.xml",

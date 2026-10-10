@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeDebugResources-44:/values-en-rXC/values-en-rXC.xml",
+            "outputFile": "com.powerpoint45.lucidbrowser.app-mergeDebugResources-44:/values-en-rXC/values-en-rXC.xml",
             "map": [
                 {
                     "source": "/home/michael/.gradle/caches/9.5.0/transforms/19c7ddb456bbe2e433e661c1cfa9b593/transformed/preference-1.2.1/res/values-en-rXC/values-en-rXC.xml",

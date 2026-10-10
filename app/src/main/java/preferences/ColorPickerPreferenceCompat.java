@@ -7,7 +7,7 @@ import android.util.AttributeSet;
 import androidx.preference.DialogPreference;
 import androidx.preference.PreferenceViewHolder;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import views.ColorPanelView;
 

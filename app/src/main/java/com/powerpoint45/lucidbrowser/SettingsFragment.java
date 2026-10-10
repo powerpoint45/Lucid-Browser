@@ -29,7 +29,7 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 import androidx.preference.SwitchPreferenceCompat;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import org.json.JSONObject;
 
@@ -68,6 +68,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         updateUserAgentVisibility();
         applySdkRestrictions();
         setupSidebarColorVisibility();
+        applyPremiumRestrictions();
     }
 
     @Override
@@ -306,6 +307,65 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         if (importBookmarks != null) {
             importBookmarks.setOnPreferenceClickListener(p -> {
                 bookmarkImport();
+                return true;
+            });
+        }
+    }
+
+    // ── Premium restrictions ──────────────────────────────────────────────────
+
+    private boolean isPremium() {
+        return PremiumManager.isPremium(requireContext());
+    }
+
+    private void applyPremiumRestrictions() {
+        if (isPremium()) return;
+
+        // Gate ad blocking section
+        gatePremiumPreference("adblock_settings");
+
+        // Gate color themes section
+        gatePremiumPreference("colortheme_settings");
+
+        // Gate user agent preset and custom
+        ListPreference presetPref = pref("useragentpreset");
+        ListPreference customPref = pref("useragentcustom");
+        if (presetPref != null && !isPremium()) {
+            presetPref.setOnPreferenceChangeListener((p, newValue) -> {
+                PremiumManager.checkFeature(requireActivity(), PremiumManager.Feature.USER_AGENT_PRESET);
+                return false;
+            });
+        }
+        if (customPref != null && !isPremium()) {
+            customPref.setOnPreferenceClickListener(p -> {
+                PremiumManager.checkFeature(requireActivity(), PremiumManager.Feature.USER_AGENT_CUSTOM);
+                return true;
+            });
+        }
+
+        // Gate bookmark import/export
+        Preference exportBookmarks = pref("bookmark_export");
+        if (exportBookmarks != null && !isPremium()) {
+            Preference original = exportBookmarks;
+            exportBookmarks.setOnPreferenceClickListener(p -> {
+                PremiumManager.checkFeature(requireActivity(), PremiumManager.Feature.BOOKMARK_IMPORT_EXPORT);
+                return true;
+            });
+        }
+        Preference importBookmarks = pref("bookmark_import");
+        if (importBookmarks != null && !isPremium()) {
+            importBookmarks.setOnPreferenceClickListener(p -> {
+                PremiumManager.checkFeature(requireActivity(), PremiumManager.Feature.BOOKMARK_IMPORT_EXPORT);
+                return true;
+            });
+        }
+    }
+
+    private void gatePremiumPreference(String key) {
+        Preference pref = findPreference(key);
+        if (pref != null) {
+            pref.setOnPreferenceClickListener(p -> {
+                PremiumManager.showUpgradeDialog(requireActivity());
                 return true;
             });
         }

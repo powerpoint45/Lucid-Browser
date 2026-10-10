@@ -22,7 +22,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 public class PwaActivity extends AppCompatActivity {
 

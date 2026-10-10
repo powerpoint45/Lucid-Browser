@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.powerpoint45.lucidbrowserpro.app-mergeDebugResources-44:/values-h720dp-v13/values-h720dp-v13.xml",
+            "outputFile": "com.powerpoint45.lucidbrowser.app-mergeDebugResources-44:/values-h720dp-v13/values-h720dp-v13.xml",
             "map": [
                 {
                     "source": "/home/michael/.gradle/caches/9.5.0/transforms/66b01308033dd4c0b10df410884e7ef5/transformed/appcompat-1.7.1/res/values-h720dp-v13/values-h720dp-v13.xml",

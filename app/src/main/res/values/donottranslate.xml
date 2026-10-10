@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="label" translatable="false">Lucid Browser 2 Pro</string>
+    <string name="label" translatable="false">Lucid Browser</string>
 
     <string name="engine_google" translatable="false">Google</string>
     <string name="engine_ecosia" translatable="false">Ecosia</string>

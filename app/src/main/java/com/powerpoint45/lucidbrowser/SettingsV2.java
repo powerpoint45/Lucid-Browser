@@ -28,7 +28,7 @@ import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import org.json.JSONObject;
 

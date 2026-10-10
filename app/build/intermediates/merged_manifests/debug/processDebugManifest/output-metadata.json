@@ -4,15 +4,15 @@
     "type": "MERGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.powerpoint45.lucidbrowserpro",
+  "applicationId": "com.powerpoint45.lucidbrowser",
   "variantName": "debug",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 95,
-      "versionName": "20.3",
+      "versionCode": 96,
+      "versionName": "20.4",
       "outputFile": "AndroidManifest.xml"
     }
   ],

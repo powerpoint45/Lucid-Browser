@@ -14,6 +14,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.widget.ArrayAdapter;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
@@ -69,7 +70,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -530,8 +531,10 @@ public class MainActivity extends AppCompatActivity {
 		} else if (viewId == R.id.browser_open_downloads) {
 			startActivity(new Intent(MainActivity.this, DownloadsActivity.class));
 		} else if (viewId == R.id.browser_open_reading_list) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.READING_LIST)) return;
 			startActivity(new Intent(MainActivity.this, ReadingListActivity.class));
 		} else if (viewId == R.id.browser_save_to_reading_list) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.READING_LIST)) return;
 			saveToReadingList();
 		} else if (viewId == R.id.browser_open_bookmarks) {
 			Intent i = new Intent(activity, BookmarksActivity.class);
@@ -566,6 +569,7 @@ public class MainActivity extends AppCompatActivity {
 			if (dialog != null)
 				((EditText) dialog.findViewById(R.id.homepage_url)).setText("");
         } else if (viewId == R.id.browser_toggle_adblock) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.AD_BLOCKING)) return;
 			CustomWebView adWV = webLayout != null ? webLayout.findViewById(R.id.browser_page) : null;
 			String adUrl = adWV != null ? adWV.getUrl() : null;
 			if ((adUrl == null || adUrl.isEmpty() || adUrl.equals("about:blank")) && adWV != null) {
@@ -644,10 +648,12 @@ public class MainActivity extends AppCompatActivity {
 				Tools.toastString(R.string.site_settings_updated, this);
 			}
 		} else if (viewId == R.id.browser_site_settings) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.SITE_SETTINGS)) return;
 			showSiteSettingsDialog();
 		} else if (viewId == R.id.browser_user_agent) {
 			showUserAgentDialog();
 		} else if (viewId == R.id.browser_error_console) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.CONSOLE)) return;
 			showErrorConsole();
 		} else if (viewId == R.id.browser_settings) {
 			Intent settingsIntent = new Intent(activity, SettingsActivity.class);
@@ -655,8 +661,10 @@ public class MainActivity extends AppCompatActivity {
 		} else if (viewId == R.id.browser_search_engine) {
 			showSearchEngineDialog();
 		} else if (viewId == R.id.browser_color_theme) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.COLOR_THEMES)) return;
 			showThemePickerFromSidebar();
 		} else if (viewId == R.id.browser_toggle_dark_mode) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.DARK_WEBPAGE_MODE)) return;
 			if (readerModeActive && readerModeOriginalUrl != null) {
 				String rmHost = !readerModeOriginalUrl.startsWith("file://") && !readerModeOriginalUrl.startsWith("about:")
 					? Tools.extractHost(readerModeOriginalUrl) : null;
@@ -726,8 +734,10 @@ public class MainActivity extends AppCompatActivity {
 		} else if (viewId == R.id.browser_add_to_home) {
 			addToHomeScreen();
 		} else if (viewId == R.id.browser_print) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.PRINT)) return;
 			printCurrentPage();
 		} else if (viewId == R.id.browser_reader_mode) {
+			if (!PremiumManager.checkFeature(this, PremiumManager.Feature.READER_MODE)) return;
 			CustomWebView rmWV = webLayout != null ? webLayout.findViewById(R.id.browser_page) : null;
 			String rmUrl = rmWV != null ? rmWV.getUrl() : null;
 			if ((rmUrl == null || rmUrl.isEmpty() || rmUrl.equals("about:blank")) && rmWV != null) {
@@ -855,6 +865,13 @@ public class MainActivity extends AppCompatActivity {
 	}
 
 	/**
+	 * Called when the upgrade dialog is dismissed.
+	 * (No-op for now, reserved for future analytics)
+	 */
+	public void supportDismissed() {
+	}
+
+	/**
 	 * displays an exit confirmation before calling exitBrowser
 	 */
 	private void exitBrowserWithConfirmation() {
@@ -880,15 +897,19 @@ public class MainActivity extends AppCompatActivity {
 	 */
 	public void closeTab(View v) {
 		int pos = (Integer) v.getTag();
+		if (webLayout == null || browserBar == null || pos < 0 || pos >= webWindows.size()) return;
 		ProgressBar PB = webLayout.findViewById(R.id.webpgbar);
 		ImageButton BookmarkButton = browserBar.findViewById(R.id.browser_bookmark);
 		ImageButton refreshButton = browserBar.findViewById(R.id.browser_refresh);
-		webWindows.get(pos).loadUrl("about:blank");
-		webWindows.get(pos).client.dismissSSLSnack();
-		unregisterForContextMenu(webWindows.get(pos));
-		webWindows.get(pos).destroy();
+		CustomWebView closingWv = webWindows.get(pos);
+		if (closingWv == null) return;
+		closingWv.loadUrl("about:blank");
+		closingWv.client.dismissSSLSnack();
+		unregisterForContextMenu(closingWv);
+		closingWv.destroy();
 
-		browserBar.findViewById(R.id.browser_searchbar).clearFocus();
+		View searchBar = browserBar.findViewById(R.id.browser_searchbar);
+		if (searchBar != null) searchBar.clearFocus();
 
 		Log.d("lucid", "closing child count" + pos + "," + getTabNumber() );
 		if (pos == getTabNumber()) {
@@ -939,11 +960,11 @@ public class MainActivity extends AppCompatActivity {
 				}
 			}
 		}
-		CustomWebView closedWv = webWindows.get(pos);
-		webWindows.set(pos,null);
+		webWindows.set(pos, null);
 		webWindows.remove(pos);
-		removeTabThumbnail(closedWv);
+		removeTabThumbnail(closingWv);
 		notifyTabsChanged();
+		refreshTabs();
 	}
 
     /**
@@ -2445,6 +2466,20 @@ public class MainActivity extends AppCompatActivity {
 			chip.setChipBackgroundColor(ColorStateList.valueOf(tabChipBg));
 			chip.setTextColor(Properties.appProp.primaryIntColor);
 			chip.setCloseIconTint(ColorStateList.valueOf(Properties.appProp.primaryIntColor));
+			// Show favicon for normal tabs
+			Bitmap favicon = wv.getFavicon();
+			if (favicon == null && url != null) {
+				try {
+					favicon = BitmapFactory.decodeFile(getApplicationInfo().dataDir + "/icons/" + new URL(url).getHost());
+				} catch (Exception ignored) {}
+			}
+			if (favicon != null && !favicon.isRecycled()) {
+				chip.setChipIcon(new BitmapDrawable(getResources(), favicon));
+			} else {
+				chip.setChipIconResource(R.drawable.ic_browser);
+			}
+			chip.setChipIconVisible(true);
+			chip.setChipIconSize(Properties.numToDp(14, this));
 		}
 
 		chip.setOnClickListener(new OnClickListener() {
@@ -3286,11 +3321,12 @@ public class MainActivity extends AppCompatActivity {
 			((View) sw.getParent()).setAlpha(startGlobal ? 0.35f : 1.0f);
 		}
 
- 		// "View all site settings" link
- 		TextView viewAllLink = dialogView.findViewById(R.id.site_settings_view_all);
- 		viewAllLink.setOnClickListener(v -> {
- 			startActivityForResult(new Intent(MainActivity.this, SiteSettingsListActivity.class), ActivityIds.REQUEST_SITE_SETTINGS);
- 		});
+  		// "View all site settings" link
+  		TextView viewAllLink = dialogView.findViewById(R.id.site_settings_view_all);
+  		viewAllLink.setOnClickListener(v -> {
+  			if (!PremiumManager.checkFeature(MainActivity.this, PremiumManager.Feature.SITE_SETTINGS_LIST)) return;
+  			startActivityForResult(new Intent(MainActivity.this, SiteSettingsListActivity.class), ActivityIds.REQUEST_SITE_SETTINGS);
+  		});
 
 		MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
 		builder.setTitle(R.string.site_settings_title);

@@ -17,6 +17,9 @@
         android:label="@string/label"
         android:usesCleartextTraffic="true"
          >
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-5849487494074701~1856109472"/>
 
         <activity
             android:label="@string/label"

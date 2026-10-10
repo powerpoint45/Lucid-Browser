@@ -40,7 +40,7 @@ import com.powerpoint45.lucidbrowser.SiteSettingsManager;
 import com.powerpoint45.lucidbrowser.Tools;
 import com.powerpoint45.lucidbrowser.VideoEnabledWebChromeClient;
 import com.powerpoint45.lucidbrowser.WebAddress;
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;

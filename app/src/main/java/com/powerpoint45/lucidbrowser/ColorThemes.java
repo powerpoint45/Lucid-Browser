@@ -3,7 +3,7 @@ package com.powerpoint45.lucidbrowser;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import java.util.Arrays;
 import java.util.Collections;

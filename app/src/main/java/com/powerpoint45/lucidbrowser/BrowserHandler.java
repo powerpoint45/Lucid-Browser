@@ -5,7 +5,7 @@ import android.content.Context;
 import android.os.Environment;
 import android.provider.MediaStore;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import java.io.File;
 import java.io.FileOutputStream;

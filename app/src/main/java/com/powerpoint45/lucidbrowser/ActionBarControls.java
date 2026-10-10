@@ -8,7 +8,7 @@ import android.view.View;
 
 import androidx.appcompat.app.ActionBar;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 public class ActionBarControls {
 	ActionBar actionBar;

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.powerpoint45.lucidbrowserpro"
-    android:versionCode="95"
-    android:versionName="20.3" >
+    package="com.powerpoint45.lucidbrowser"
+    android:versionCode="96"
+    android:versionName="20.4" >
 
     <uses-sdk
         android:minSdkVersion="21"
@@ -14,10 +14,10 @@
     <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
 
     <permission
-        android:name="com.powerpoint45.lucidbrowserpro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.powerpoint45.lucidbrowser.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.powerpoint45.lucidbrowserpro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="com.powerpoint45.lucidbrowser.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
         android:allowBackup="true"
@@ -28,6 +28,10 @@
         android:icon="@drawable/ic_launcher"
         android:label="@string/label"
         android:usesCleartextTraffic="true" >
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-5849487494074701~1856109472" />
+
         <activity
             android:name="com.powerpoint45.lucidbrowser.MainActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
@@ -168,7 +172,7 @@
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.powerpoint45.lucidbrowserpro.androidx-startup"
+            android:authorities="com.powerpoint45.lucidbrowser.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"

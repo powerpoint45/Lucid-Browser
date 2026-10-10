@@ -6,7 +6,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.util.TypedValue;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;

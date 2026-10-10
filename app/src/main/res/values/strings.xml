@@ -359,4 +359,11 @@
     <string name="security_icon_cert">Certificate</string>
     <string name="security_icon_cookies">Cookies</string>
     <string name="security_icon_settings">Site Settings</string>
+
+    <!-- Upgrade dialog -->
+    <string name="upgrade_title">Upgrade to Lucid Browser Pro</string>
+    <string name="upgrade_message">Thank you for using Lucid Browser! This feature is available in Lucid Browser Pro. Upgrade to unlock all features.</string>
+    <string name="upgrade_feature_message">%s is available in Lucid Browser Pro. Upgrade to unlock this and other premium features.</string>
+    <string name="upgrade_support">Upgrade</string>
+    <string name="upgrade_dismiss">Maybe Later</string>
 </resources>

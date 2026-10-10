@@ -43,7 +43,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.drawerlayout.widget.DrawerLayout.DrawerListener;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import views.CustomWebView;
 

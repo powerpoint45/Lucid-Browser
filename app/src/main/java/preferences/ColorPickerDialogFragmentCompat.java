@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import androidx.preference.PreferenceDialogFragmentCompat;
 
 import com.powerpoint45.lucidbrowser.Tools;
-import com.powerpoint45.lucidbrowserpro.R;
+import com.powerpoint45.lucidbrowser.R;
 
 import java.util.ArrayList;
 
