@@ -201,7 +201,7 @@
     </PreferenceScreen>
 
     <PreferenceScreen android:title="@string/adblock_settings" android:key="adblock_settings" android:icon="@drawable/ic_ads">
-        <CheckBoxPreference android:defaultValue="true" android:key="useadblocking" android:title="@string/enable_ad_blocking" />
+        <CheckBoxPreference android:defaultValue="false" android:key="useadblocking" android:title="@string/enable_ad_blocking" />
         <CheckBoxPreference android:defaultValue="true"  android:key="hosts_auto_update" android:title="@string/auto_update_hosts" android:summary="@string/auto_update_hosts_summary" />
         <Preference android:title="@string/update_hosts" android:summary="@string/update_hosts_summary" android:key="update_ad_hosts" />
         <Preference android:summary="@string/hosts_attribution" android:selectable="false" />

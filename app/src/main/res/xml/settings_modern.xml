@@ -263,12 +263,12 @@
         <SwitchPreferenceCompat
             android:key="useadblocking"
             android:title="@string/enable_ad_blocking"
-            android:defaultValue="true"/>
+            android:defaultValue="false"/>
 
         <SwitchPreferenceCompat
             android:key="trackerblocking"
             android:title="@string/toggle_tracking_protection"
-            android:defaultValue="true"/>
+            android:defaultValue="false"/>
 
         <SwitchPreferenceCompat
             android:key="hosts_auto_update"

@@ -321,8 +321,10 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     private void applyPremiumRestrictions() {
         if (isPremium()) return;
 
-        // Gate ad blocking section
+        // Gate ad blocking section and individual toggles
         gatePremiumPreference("adblock_settings");
+        gatePremiumSwitch("useadblocking");
+        gatePremiumSwitch("trackerblocking");
 
         // Gate backup theme for premium users only
         gatePremiumPreference("colortheme_backup");
@@ -367,6 +369,18 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             pref.setOnPreferenceClickListener(p -> {
                 PremiumManager.showUpgradeDialog(requireActivity());
                 return true;
+            });
+        }
+    }
+
+    private void gatePremiumSwitch(String key) {
+        SwitchPreferenceCompat switchPref = findPreference(key);
+        if (switchPref != null) {
+            switchPref.setOnPreferenceChangeListener((p, newValue) -> {
+                if ((Boolean) newValue) {
+                    PremiumManager.showUpgradeDialog(requireActivity());
+                }
+                return false;
             });
         }
     }

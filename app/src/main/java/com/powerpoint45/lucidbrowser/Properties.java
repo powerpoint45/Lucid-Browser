@@ -103,9 +103,9 @@ public class Properties {
 	public static void updatePreferences(MainActivity context) {
 		SharedPreferences globalPrefs = MainActivity.globalPrefs;
 
-		Properties.adBlocking = globalPrefs.getBoolean("useadblocking", true);
-		Properties.autoUpdateAdHosts = globalPrefs.getBoolean("hosts_auto_update", true);
-		Properties.trackerBlocking = globalPrefs.getBoolean("trackerblocking", true);
+		Properties.adBlocking = globalPrefs.getBoolean("useadblocking", false);
+		Properties.autoUpdateAdHosts = globalPrefs.getBoolean("hosts_auto_update", false);
+		Properties.trackerBlocking = globalPrefs.getBoolean("trackerblocking", false);
 		Properties.pageDarkMode = globalPrefs.getBoolean("page_dark_mode", false);
 
 		// Updating webpage properties
