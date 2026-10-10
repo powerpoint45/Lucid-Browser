@@ -321,10 +321,11 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     private void applyPremiumRestrictions() {
         if (isPremium()) return;
 
-        // Gate ad blocking section and individual toggles
-        gatePremiumPreference("adblock_settings");
+        // Gate ad blocking individual toggles (section remains visible)
         gatePremiumSwitch("useadblocking");
         gatePremiumSwitch("trackerblocking");
+        greyOutPremiumSwitch("useadblocking");
+        greyOutPremiumSwitch("trackerblocking");
 
         // Gate backup theme for premium users only
         gatePremiumPreference("colortheme_backup");
@@ -382,6 +383,14 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 }
                 return false;
             });
+        }
+    }
+
+    private void greyOutPremiumSwitch(String key) {
+        SwitchPreferenceCompat switchPref = findPreference(key);
+        if (switchPref != null) {
+            switchPref.setSelectable(false);
+            switchPref.setEnabled(false);
         }
     }
 

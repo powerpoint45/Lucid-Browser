@@ -3139,16 +3139,11 @@ public class MainActivity extends AppCompatActivity {
 
 	private void showThemePickerFromSidebar() {
 		java.util.List<ColorTheme> allThemes = ColorThemes.PRESET_THEMES;
-		java.util.List<ColorTheme> themes = new java.util.ArrayList<>();
-		boolean premium = PremiumManager.isPremium(this);
-		for (ColorTheme t : allThemes) {
-			if (premium || !t.isPremium) {
-				themes.add(t);
-			}
-		}
+		java.util.List<ColorTheme> themes = new java.util.ArrayList<>(allThemes);
 		ColorTheme myTheme = ColorThemes.getMyTheme(globalPrefs, this);
-		if (myTheme != null && premium) themes.add(myTheme);
+		if (myTheme != null) themes.add(myTheme);
 		String activeKey = ColorThemes.getActiveThemeKey(globalPrefs, this);
+		boolean premium = PremiumManager.isPremium(this);
 
 		ArrayAdapter<ColorTheme> adapter = new ArrayAdapter<ColorTheme>(
 				this, R.layout.theme_picker_item, themes) {
@@ -3170,6 +3165,11 @@ public class MainActivity extends AppCompatActivity {
 				swatchBg.getBackground().setColorFilter(theme.actionBarColor, android.graphics.PorterDuff.Mode.SRC_IN);
 				swatchAccent.getBackground().setColorFilter(theme.textColor, android.graphics.PorterDuff.Mode.SRC_IN);
 				swatchBar.getBackground().setColorFilter(theme.urlBarColor | 0xFF000000, android.graphics.PorterDuff.Mode.SRC_IN);
+				boolean locked = theme.isPremium && !premium;
+				nameView.setAlpha(locked ? 0.35f : 1f);
+				swatchBg.setAlpha(locked ? 0.35f : 1f);
+				swatchAccent.setAlpha(locked ? 0.35f : 1f);
+				swatchBar.setAlpha(locked ? 0.35f : 1f);
 				return convertView;
 			}
 		};
@@ -3177,12 +3177,17 @@ public class MainActivity extends AppCompatActivity {
 		new MaterialAlertDialogBuilder(this)
 				.setTitle(R.string.theme_picker_title)
 				.setAdapter(adapter, (dialog, which) -> {
-					ColorThemes.applyTheme(themes.get(which), globalPrefs, this);
-					Properties.updatePreferences(this);
-					SetupLayouts.setUpActionBar(SetupLayouts.ACTIONBAR_BROWSER, this);
-					SetupLayouts.colorizeSidebar(this);
-					SetupLayouts.setBarColors(this);
-					notifyTabsChanged();
+					ColorTheme selected = themes.get(which);
+					if (selected.isPremium && !premium) {
+						PremiumManager.showUpgradeDialog(MainActivity.this, MainActivity.this.getResources().getString(selected.nameResId));
+					} else {
+						ColorThemes.applyTheme(selected, globalPrefs, MainActivity.this);
+						Properties.updatePreferences(MainActivity.this);
+						SetupLayouts.setUpActionBar(SetupLayouts.ACTIONBAR_BROWSER, MainActivity.this);
+						SetupLayouts.colorizeSidebar(MainActivity.this);
+						SetupLayouts.setBarColors(MainActivity.this);
+						notifyTabsChanged();
+					}
 				})
 				.setNegativeButton(android.R.string.cancel, null)
 				.show();
