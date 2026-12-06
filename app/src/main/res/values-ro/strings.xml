@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--::::::::::This is the localization file for Romanian::::::::::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<resources>
+    <string name="sidebar_dark">Întunecat</string>
+	<string name="sidebar_light">Luminos</string>
+	<string name="menu_settings">Setări</string>
+	<string name="wallpaper_instructions">Selectează acțiune</string>
+	<string name="search">Căutare</string>
+    <string name="bookmarks">Bookmark-uri</string>
+    <string name="home">Acasă</string>
+	<string name="set_home">Setează drept homepage</string>
+	<string name="share">Partajează</string>
+    <string name="saveimage">Salvează imagine</string>
+	<string name="openinnewtab">Deschide în tab nou</string>
+	<string name="mainsettingstitle">Setări principale</string>
+	<string name="sidebarsettingstitle">Setări bară laterală</string>
+    <string name="advancedsettingstitle">Setări avansate</string>
+	<string name="websettingstitle">Setări navigator internet</string>
+    <string name="fullscreentitle">Fullscreen</string>
+	<string name="fullscreensummary">Show or hide the Status Bar</string>
+	<string name="transparentnavtitle">Transparent Navigation Bar</string>
+	<string name="transparentnavsummary">Enable or Disable transparent Navigation Bar</string>
+	<string name="transparentstatustitle">Transparent Status Bar</string>
+	<string name="transparentstatussummary">Enable or Disable transparent Status Bar</string>
+    <string name="sidebarthemetitle">Sidebar Theme</string>
+	<string name="sidebarthemesummary">Set the Sidebar Theme</string>
+    <string name="resettitle">Restore settings to default</string>
+	<string name="resetsummary">Reset all the settings to their default value</string>
+    <string name="showbackgroundonurlbartitle">Show Backdrop on URL bar</string>
+	<string name="showbackgroundonurlbarsummary">Adds a backdrop to the URL bar</string>
+    <string name="clearhistorytitle">Clear History</string>
+	<string name="clearcachetitle">Clear Cache</string>
+	<string name="clearcookiestitle">Clear Cookies</string>
+    <string name="complete">action completed</string>
+	<string name="failed">action failed</string>
+    <string name="savedimage">saved image to</string>
+    <string name="cat_title_appearance">Appearance</string>
+    <string name="cat_title_tools">Tools</string>
+    <string name="cat_title_setup">Setup</string>
+    <string name="urlbarcolortitle">URL bar color</string>
+	<string name="urlbarcolorsummary">Set the background color of the URL bar</string>
+	<string name="clearonexittitle">Clear browser traces on exit</string>
+	<string name="clearonexitsummary">Exiting browser clears history, cache and cookies</string>
+    <string name="sidebar_custom">Custom</string>
+	<string name="sidebarcolortitle">Sidebar Color</string>
+	<string name="sidebarcolorsummary">Set the color of the sidebar</string>
+	<string name="sidebartextcolortitle">Sidebar Text Color</string>
+	<string name="sidebartextcolorsummary">Set the text color of the sidebar</string>
+	<string name="desktopviewtitle">Enable Desktop View</string>
+	<string name="desktopviewsummary">Display web pages like a desktop browser</string>
+    <string name="cat_title_content">Content</string>
+	<string name="enablecookies">Allow Cookies</string>
+    <string name="enableimages">Load Images</string>
+    <string name="urlbardefault">Enter Search or Address</string>
+	<string name="exit">Exit</string>
+	<string name="font_size_title">Font Size</string>
+	<string name="font_size_summary">Set the text font size</string>
+	<string name="sidebar_switched_title">Switch sidebar location</string>
+	<string name="sidebar_switched_summary">Sidebars will switch sides on the screen</string>
+    <string name="copyurl">Copy Link</string>
+    <string name="remove">Remove</string>
+    <string name="sslUntrustedTitle">SSL Certificate is not trusted</string>
+	<string name="sslUntrustedMessage" formatted="false">The webpage at\n\n%s\n\nhas a self-signed SSL certificate.</string>
+	<string name="sslIdMismatchTitle">SSL Certificate not valid for this webpage</string>
+	<string name="sslIdMismatchMessage" formatted="false">The webpage at\n\n%1s\n\nhas a SSL certificate that is only valid for %2s.</string>
+	<string name="sslExpiredTitle">SSL Certificate has expired</string>
+	<string name="sslExpiredMessage" formatted="false">The webpage at\n\n%1s\n\nhas an expired SSL certificate. It expired after %2s.</string>
+	<string name="sslNotYetValidTitle">SSL Certificate is not yet valid</string>
+	<string name="sslNotYetValidMessage" formatted="false">The webpage at\n\n%1s\n\nhas an SSL certificate that is not yet valid. It will be valid from %2s.</string>
+	<string name="sslWebsiteWarning">The webpage is possibly unsafe as the certificate cannot be verified. Please proceed with caution.</string>
+	<string name="sslProceedQuestion">Do you want to accept this certificate?</string>
+    <string name="close_tabs_on_exit_title">Închide tab-urile la ieșire</string>
+	<string name="close_tabs_on_exit_summary">Ieșirea din navigatorul web va închide toate tab-urile</string>
+	<string name="edit">Editează</string>
+	<string name="edit_bookmark">Editează bookmark</string>
+	<string name="toggle_desktop_mode">Comută în modul desktop</string>
+	<string name="find_in_page">Găsește pe pagină</string>
+	<string name="confirm_exit_text">Cu siguranță doriți să ieșiți?</string>
+    <string name="exit_confirmation_title">Confirmă ieșirea</string>
+	<string name="exit_confirmation_summary">Bifează pentru a activa confirmarea de ieșire</string>
+    <string name="holoDarkTitle">Folosește tema întunecată</string>
+	<string name="holoDarkSummary">Verifică posibilitatea de a folosi o temă întunecată pentru setări și bookmark-uri (Setări vor fi repornite pentru a aplica tema)</string>
+    <string name="remove_browsing_traces">Remove browser traces…</string>
+	<string name="disable_suggestions_title">Dezactivați sugestiile de căutare</string>
+    <string name="move_here">MUTĂ AICI</string>
+	<string name="add_bookmark_folder">Adăugați director nou</string>
+	<string name="add_bookmark_folder_hint">Introduceți numele directorului nou…</string>
+	<string name="edit_bookmark_folder">Editează directorul cu bookmark-uri</string>
+	<string name="remove_bookmark_folder_confirm">Doriți eliminarea acestui director? Conținutul acestuia va fi șters.</string>
+	<string name="bookmark_move">Mută</string>
+    <string name="step_browser_sidebar_title">Bară laterală navigator web</string>
+	<string name="step_browser_sidebar_summary">Accesați navigatorul web Access the browser sidebar by swiping from the edge of the screen</string>
+    <string name="search_engine">Moto căutare</string>
+
+    <!--Adăugat la 23-09-17-->
+
+    <!--Adăugat la 05-10-17-->
+
+    <!-- 13-08-18 Orice mențiune despre ActionBar a fost schimbată în Bară de căutare -->
+	<string name="actionbarcolortitle">Culoare Bară de căutare</string>
+	<string name="actionbarcolorsummary">Setați culoarea barei de căutare</string>
+	<string name="actionbar_item_color_title">Culoare element Bară de căutare</string>
+	<string name="actionbar_item_color_summary">Setați culoarea elementelor din bara de căutare</string>
+
+    <!--Adăugat la 13-08-18-->
+    <string name="searchbar_settings">Setări bara de căutare</string>
+
+    <!--Adăugat la 27-11-18-->
+
+    <!--Nu mai este folosit-->
+
+    <!-- 12-03-22 -->
+
+    <!-- 04-09-22 -->
+
+    <!--11-02-22 -->
+
+    <!--03-14-23 -->
+
+    <string name="download_started">Descărcarea a început</string>
+	<string name="choose_upload">Alegeți fișierul pentru încărcare</string>
+    <string name="backup_title">Introduceți titlul de backup</string>
+    <string name="history">Istoric</string>
+
+    <!--Adăugat la 22-11-16-->
+	<string name="no_bookmarks">Nu s-au găsit semne de carte</string>
+	<string name="export_bookmarks">Exportare semne de carte</string>
+	<string name="import_bookmarks">Importare semne de carte</string>
+	<string name="import_bookmarks_external">Importare semne de carte din browsere externe</string>
+	<string name="bookmark_settings">Setări semne de carte</string>
+	<string name="delete_bookmarks">Ștergere toate semnele de carte</string>
+
+	<!--Adăugat la 12-12-16-->
+
+    <!--Adăugat la 21-1-17-->
+    <string name="export_bookmarks_summary">Exportați semnele de carte în fișier</string>
+	<string name="import_bookmarks_summary">Importați semne de carte din fișier</string>
+
+	<!--Adăugat la 10-2-17-->
+
+    <!--Adăugat la 9-8-17-->
+	<string name="adblock_hosts_file_loaded">Fișierul de gazde pentru blocarea reclamelor a fost actualizat!</string>
+	<string name="adblock_hosts_file_failed_to_load">Eroare la încărcarea gazdelor pentru blocarea reclamelor</string>
+	<string name="toggle_adblock">Comută blocarea reclamelor</string>
+	<string name="adblock_settings">Setări pentru blocarea reclamelor</string>
+	<string name="update_hosts">Actualizează gazdele pentru blocarea reclamelor</string>
+	<string name="update_hosts_summary">Obțineți cel mai recent fișier de gazde pentru blocarea reclamelor</string>
+	<string name="auto_update_hosts">Actualizare automată a fișierului de gazde pentru blocarea reclamelor</string>
+	<string name="enable_ad_blocking">Activează blocarea reclamelor</string>
+	<string name="auto_update_hosts_summary">Actualizează fișierul de gazde la fiecare 24 de ore</string>
+	<string name="hosts_attribution">Fișierul de gazde pentru blocarea reclamelor este furnizat de AdAway (github.com/AdAway/)</string>
+	<string name="enable_tabs_summary">Comutați rapid între file din partea de jos a ecranului</string>
+	<string name="use_quick_tabs">Utilizați file rapide</string>
+
+
+</resources>

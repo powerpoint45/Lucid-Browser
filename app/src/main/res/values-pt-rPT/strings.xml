@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--:::::::values-pt-PT:::::::::::::::::::::::::::::::::::::::::::::-->
+<!--:::::::This is the localization file for Portuguese Portugal::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<resources>
+	
+	<string name="sslIdMismatchMessage" formatted="false">A página \n\n%1s\n\ntem um certificado SSL que é válido apenas por %2s.</string>
+	<string name="sslExpiredMessage" formatted="false">A página \n\n%1s\n\ntem o certificado SSL expirado. Expirou em %2s.</string>
+	<string name="sslNotYetValidMessage" formatted="false">A página \n\n%1s\n\ntem um certificado SSL que ainda não é válido. será válido a partir de %2s.</string>
+	<string name="sslUntrustedMessage" formatted="false">A página \n\n%s\n\ntem um certificado SSL auto assinado.</string>
+
+    <string name="sidebar_dark">Escuro</string>
+	<string name="sidebar_light">Claro</string>
+    <string name="menu_settings">Definições</string>
+	<string name="wallpaper_instructions">Selecionar ação</string>
+	<string name="search">Pesquisa</string>
+    <string name="bookmarks">Marcadores</string>
+    <string name="home">Início</string>
+	<string name="set_home">Definir como página de início</string>
+	<string name="share">Partilhar</string>
+    <string name="saveimage">Savar Imagem</string>
+	<string name="openinnewtab">Abrir num novo separador</string>
+	<string name="mainsettingstitle">Configurações principais</string>
+	<string name="sidebarsettingstitle">Definições da barra lateral</string>
+    <string name="advancedsettingstitle">Definições avançadas</string>
+	<string name="websettingstitle">Definições do navegador</string>
+    <string name="actionbarcolortitle">Cor da barra de ação</string>
+	<string name="actionbarcolorsummary">Define a cor da barra de ação</string>
+    <string name="fullscreentitle">Modo de ecrã inteiro</string>
+	<string name="fullscreensummary">Mostra ou esconde a barra de estado</string>
+	<string name="transparentnavtitle">Barra de navegação transparente</string>
+	<string name="transparentnavsummary">Ativa ou desativa a transparência da barra de navegação</string>
+	<string name="transparentstatustitle">Barra de estado transparente</string>
+	<string name="transparentstatussummary">Ativa ou desativa a barra de estado transparente</string>
+    <string name="sidebarthemetitle">Tema da barra lateral</string>
+	<string name="sidebarthemesummary">Define o tema da barra lateral</string>
+    <string name="resettitle">Restaurar definições do lançador</string>
+	<string name="resetsummary">Restaura todas as definições para o seu valor inicial</string>
+    <string name="showbackgroundonurlbartitle">Mostrar pano de fundo na barra de URL</string>
+	<string name="showbackgroundonurlbarsummary">Adiciona um pano de fundo à barra de URL</string>
+    <string name="clearhistorytitle">Limpar histórico</string>
+	<string name="clearcachetitle">Apagar cache</string>
+	<string name="clearcookiestitle">Apagar cookies</string>
+    <string name="complete">Ação concluídad</string>
+	<string name="failed">Ação falhada</string>
+    <string name="savedimage">imagem salva em</string>
+    <string name="cat_title_appearance">Aparência</string>
+    <string name="cat_title_tools">Ferramentas</string>
+    <string name="cat_title_setup">Configuração</string>
+    <string name="urlbarcolortitle">Cor da barra de URL</string>
+	<string name="urlbarcolorsummary">Define a cor de fundo da barra de URL</string>
+	<string name="clearonexittitle">Limpar traços do navegador ao sair</string>
+	<string name="clearonexitsummary">A saída do navegador limpará o histórico, cache e cookies</string>
+    <string name="sidebar_custom">Prsonalisar</string>
+	<string name="sidebarcolortitle">Cor da barra lateral</string>
+	<string name="sidebarcolorsummary">define a cor da barra lateral</string>
+	<string name="sidebartextcolortitle">Cor do texto da barra lateral</string>
+	<string name="sidebartextcolorsummary">Define a cor do texto da barra lateral</string>
+	<string name="desktopviewtitle">Mostrar página completa</string>
+	<string name="desktopviewsummary">Mostra as páginas como no computador</string>
+    <string name="cat_title_content">Conteúdo</string>
+	<string name="enablecookies">Permitir Cookies</string>
+    <string name="enableimages">Carregar Imagens</string>
+    <string name="urlbardefault">Introduza endereço ou pesquisa</string>
+	<string name="font_size_title">Tamanho da fonte</string>
+	<string name="font_size_summary">Define o tamanho do texto</string>
+	<string name="sidebar_switched_title">Mudar a localização da barra lateral</string>
+	<string name="sidebar_switched_summary">Altera o lado de onde a barra lateral surge</string>
+	<string name="exit">Sair</string>
+    <string name="copyurl">Copiar Ligação</string>
+    <string name="remove">Remover</string>
+    <string name="sslUntrustedTitle">O certificado SSL não é de confiança</string>
+	<string name="sslIdMismatchTitle">O certificado SSL não é válido para esta página</string>
+	
+	<string name="sslExpiredTitle">O certificado SSL expirou</string>
+
+	<string name="sslNotYetValidTitle">O certificado SSL ainda não é válido</string>
+	
+	<string name="sslWebsiteWarning">Esta página pode não ser segura, uma vez que o certificado SSL não pode ser verificado. Por favor, proceda com caução.</string>
+	<string name="sslProceedQuestion">Pretende aceitar este certificado?</string>
+    <string name="close_tabs_on_exit_title">Fechar separadores ao sair</string>
+	<string name="close_tabs_on_exit_summary">Sair do navegador fechará todos os separadores</string>
+	<string name="edit">Editar</string>
+	<string name="edit_bookmark">Editar marcadores</string>
+	<string name="toggle_desktop_mode">Alternar para modo desktop</string>
+	<string name="find_in_page">Procurar na página</string>
+	<string name="confirm_exit_text">Tem a certeza que pretende sair?</string>
+    <string name="exit_confirmation_title">Confirmação de saída</string>
+	<string name="exit_confirmation_summary">Deseja ver uma confirmação de saída ao sair?</string>
+    <string name="holoDarkTitle">Usar tema escuro</string>
+	<string name="holoDarkSummary">Escolha esta opção se desejar usar um tema escuro para as definições e marcadores (Isto irá reiniciar as definições para aplicar o tema)</string>
+    <string name="remove_browsing_traces">A remover traços do navegador…</string>
+	<string name="disable_suggestions_title">Desabilitar sugestões de pesquisa</string>
+    <string name="add_bookmark_folder">Adicionar nova pasta</string>
+	<string name="add_bookmark_folder_hint">Introduza um nome para a nova pasta…</string>
+	<string name="edit_bookmark_folder">Editar pasta de marcadores</string>
+	<string name="remove_bookmark_folder_confirm">Tem a certeza que pretende remover esta pasta? Os seus conteúdos também serão apagados.</string>
+	<string name="bookmark_move">Mover</string>
+	<string name="move_here">MOVER AQUI</string>
+    <string name="step_browser_sidebar_title">Barra lateral do navegador</string>
+	<string name="step_browser_sidebar_summary">Aceda à barra lateral do navegador deslizando o dedo desde a beira do ecrã</string>
+    <string name="search_engine">Motor de pesquisa</string>
+    <string name="actionbar_item_color_title">Cor dos items na barra de ação</string>
+	<string name="actionbar_item_color_summary">Define a cor dos items na barra de ação</string>
+    <string name="download_started">Transferência iniciada</string>
+	<string name="choose_upload">Escolha o ficheiro a ser enviado</string>
+    <string name="backup_title">Insira um nome da cópia de segurança</string>
+    <string name="history">Histórico</string>
+
+    <string name="no_bookmarks">Não foram encontrados marcadores</string>
+	<string name="export_bookmarks">Exportar marcadores</string>
+	<string name="import_bookmarks">Importar marcadores</string>
+	<string name="import_bookmarks_external">Importar marcadores de navegadores Externos</string>
+	<string name="bookmark_settings">Definições de marcadores</string>
+	<string name="delete_bookmarks">Apagar todos os marcadores</string>
+
+    <string name="export_bookmarks_summary">Exportar marcadores para um ficheiro</string>
+	<string name="import_bookmarks_summary">Importar marcadores de um ficheiro</string>
+	<string name="enable_tabs_summary">Alterne rapidamente entre abas na parte inferior da tela</string>
+	<string name="use_quick_tabs">Usar abas rápidas</string>
+    <!-- 3-12-22 -->
+
+    <!-- 9-04-22 -->
+
+    <!--11-02-22 -->
+
+    <!--03-14-23 -->
+
+</resources>

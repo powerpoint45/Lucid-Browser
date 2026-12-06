@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--::::::::::This is the localization file for Hungarian:::::::::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+<resources>
+	<string name="sslIdMismatchMessage" formatted="false">Az %1s weboldalon\n\n%2s\n\ncsak a %2s számára érvényes SSL tanúsítvány van.</string>
+	<string name="sslExpiredMessage" formatted="false">Az %1s weboldalon\n\n%2s\n\nlejárt SSL tanúsítvány van. %2s után járt le.</string>
+	<string name="sslNotYetValidMessage" formatted="false">Az %1s weboldalon\n\n%2s\n\nolyan SSL tanúsítvány van, amely még nem érvényes. %2s óta lesz érvényes.</string>
+	<string name="sslUntrustedMessage" formatted="false">Az %s weboldalon\n\nönaláírt SSL tanúsítvány található.</string>
+
+    <!-- Hungarian -->
+    <!-- Hungarian -->
+    <!--Added 9-23-17-->
+
+    <!--Added 10-5-17-->
+
+    <string name="share">Megosztás</string>
+
+
+    <string name="sidebar_dark">"Sötét"</string>
+	<string name="sidebar_light">"Világos"</string>
+	<string name="menu_settings">"Beállítások"</string>
+	<string name="wallpaper_instructions">"Háttérkép instrukciók"</string>
+	<string name="search">"Keresés"</string>
+    <string name="bookmarks">"Könyvjelzők"</string>
+    <string name="home">"Kezdőlap"</string>
+	<string name="set_home">"Kezdőlap beállítása"</string>
+    <string name="saveimage">"Kép mentése"</string>
+	<string name="openinnewtab">"Megnyitás új lapon"</string>
+	<string name="mainsettingstitle">"Fő beállítások"</string>
+	<string name="sidebarsettingstitle">"Oldalsáv beállítások"</string>
+    <string name="advancedsettingstitle">"További beállítások"</string>
+	<string name="websettingstitle">"Böngésző beállítások"</string>
+    <string name="fullscreentitle">"Teljes képernyő"</string>
+	<string name="fullscreensummary">"Értesítési sáv megjelenítése vagy elrejtése"</string>
+	<string name="transparentnavtitle">"Átlátszó navigációs sáv"</string>
+	<string name="transparentnavsummary">"Átlátszó navigációs sáv engedélyezése vagy letiltása"</string>
+	<string name="transparentstatustitle">"Átlátszó értesítési sáv"</string>
+	<string name="transparentstatussummary">"Átlátszó értesítési sáv engedélyezése vagy letiltása"</string>
+    <string name="sidebarthemetitle">"Oldalsáv téma"</string>
+	<string name="sidebarthemesummary">"Állítsa be a oldalsáv témáját"</string>
+    <string name="resettitle">"Beállítások visszaállítása az alapértelmezettre"</string>
+	<string name="resetsummary">"Állítsa vissza az összes beállítást az alapértelmezett értékre"</string>
+
+
+    <!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+	<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+	<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+	<!--::::::The above strings are already translated into Hungarian::::::::::::::::-->
+	<!--::::::Everything below here needs to be translated into Hungarian::::::::::::-->
+	<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+	<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+	<!--::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+
+    <string name="showbackgroundonurlbartitle">"URL sáv háttér mutatása"</string>
+	<string name="showbackgroundonurlbarsummary">"Háttér hozzáadása az URL sávhoz"</string>
+    <string name="clearhistorytitle">"Előzmények törlése"</string>
+	<string name="clearcachetitle">"Cache törlése"</string>
+	<string name="clearcookiestitle">"Cookie-k törlése"</string>
+    <string name="complete">"Kész"</string>
+	<string name="failed">"Sikertelen"</string>
+    <string name="savedimage">"Mentett képek"</string>
+    <string name="cat_title_appearance">"Kinézet"</string>
+    <string name="cat_title_tools">"Eszközök"</string>
+    <string name="cat_title_setup">"Beállítás"</string>
+    <string name="urlbarcolortitle">"URL sáv színe"</string>
+	<string name="urlbarcolorsummary">"Állítsa be az URL sáv színét"</string>
+	<string name="clearonexittitle">"Kilépéskor törölje az előzményeket"</string>
+	<string name="clearonexitsummary">"Kilépéskor a böngésző törli az előzményeket, cache-t és a cookie-kat"</string>
+    <string name="sidebar_custom">"Módosított"</string>
+	<string name="sidebarcolortitle">"Oldalsáv színe"</string>
+	<string name="sidebarcolorsummary">"Állítsa be az oldalsáv színét"</string>
+	<string name="sidebartextcolortitle">"Oldalsáv szövegszín"</string>
+	<string name="sidebartextcolorsummary">"Állítsa be az oldalsáv szövegének a színét"</string>
+	<string name="desktopviewtitle">"Asztali nézet bekapcsolása"</string>
+	<string name="desktopviewsummary">"Weboldalak asztali módban való megjelenítése"</string>
+    <string name="cat_title_content">"Tartalom"</string>
+	<string name="enablecookies">"Cookie-k engedélyezése"</string>
+    <string name="enableimages">"Képek betöltése"</string>
+    <string name="urlbardefault">"Keresés"</string>
+	<string name="font_size_title">"Betűtípus mérete"</string>
+	<string name="font_size_summary">"Állítsa be a betűtípus méretét"</string>
+	<string name="sidebar_switched_title">"Oldalsáv helyzetének váltása"</string>
+	<string name="sidebar_switched_summary">"Válassza ki melyik oldalon legyen az oldalsáv"</string>
+	<string name="exit">"Kilépés"</string>
+    <string name="copyurl">"Link másolása"</string>
+    <string name="remove">"Eltávolítás"</string>
+    <string name="sslUntrustedTitle">"SSL tanúsítvány nem megbízható"</string>
+	<string name="sslIdMismatchTitle">"SSL tanúsítvány nem érvényes ezen a webhelyen"</string>
+	
+	<string name="sslExpiredTitle">"SSL tanúsítvány lejárt"</string>
+
+	<string name="sslNotYetValidTitle">"SSL tanúsítvány nem érvényes"</string>
+	
+	<string name="sslWebsiteWarning">"Ez a weboldal lehet, hogy nem biztonságos mert a tanúsítvány nem ellenőrizhető.Kérjük körültekintően járjon el."</string>
+	<string name="sslProceedQuestion">"Biztosan elszeretné fogadni ezt a tanúsítványt?"</string>
+    <string name="close_tabs_on_exit_title">"Fülek bezárása kilépéskor"</string>
+	<string name="close_tabs_on_exit_summary">"Az összes fül bezárása a böngészőből való kilépéskor"</string>
+	<string name="edit">"Szerkesztés"</string>
+	<string name="edit_bookmark">"Könyvjelzők szerkesztése"</string>
+	<string name="toggle_desktop_mode">"Váltás asztali nézetre"</string>
+	<string name="find_in_page">"Keresés az oldalon"</string>
+	<string name="confirm_exit_text">"Biztosan ki akar lépni?"</string>
+    <string name="exit_confirmation_title">"Kilépés megerősítése"</string>
+	<string name="exit_confirmation_summary">"Jelölje ki a kilépés megerősítéséhez"</string>
+    <string name="holoDarkTitle">"Sötét téma használata"</string>
+	<string name="holoDarkSummary">"Jelölje ki a sötét téma használatához a beállításokban és a könyvjelzőkben.(Újraindítás szükséges a téma aktiválásához)"</string>
+    <string name="remove_browsing_traces">"Böngészési előzmények eltávolítása"</string>
+	<string name="disable_suggestions_title">"Keresési javaslatok kikapcsolása"</string>
+    <string name="add_bookmark_folder">"Új mappa hozzáadása"</string>
+	<string name="add_bookmark_folder_hint">"Adja meg az új mappa nevét..."</string>
+	<string name="edit_bookmark_folder">"Könyvjelző mappa szerkesztése"</string>
+	<string name="remove_bookmark_folder_confirm">"Biztosan el szeretné távolítani a mappát? A tartalma törölve lesz." </string>
+	<string name="bookmark_move">"Mozgatás"</string>
+	<string name="move_here">"Mozgatás ide"</string>
+    <string name="step_browser_sidebar_title">"Böngésző oldalsáv"</string>
+	<string name="step_browser_sidebar_summary">"Hozzáférés a böngésző oldalsávhoz. Húzza el a képernyő széléről az oldalsáv eléréséhez."</string>
+    <string name="search_engine">"Keresőmotor"</string>
+    <string name="download_started">"Letöltés megkezdése"</string>
+	<string name="choose_upload">"Válasszon ki egy fájlt a feltöltéshez"</string>
+    <string name="backup_title">"Írja be a mentés címét"</string>
+    <string name="history">"Előzmények"</string>
+
+    <string name="no_bookmarks">"Könyvjelző nem található"</string>
+    <string name="export_bookmarks">"Könyvjelzők exportálása"</string>
+    <string name="import_bookmarks">"Könyvjelzők importálása"</string>
+    <string name="import_bookmarks_external">"Könyvjelzők importálása a külső böngészőkből"</string>
+    <string name="bookmark_settings">"Könyvjelző beállítások"</string>
+    <string name="delete_bookmarks">"Az összes könyvjelző törlése"</string>
+
+    <string name="export_bookmarks_summary">"Könyvjelzők exportálása fájlba"</string>
+    <string name="import_bookmarks_summary">"Könyvjelzők importálása fájlba"</string>
+
+
+    <string name="searchbar_settings">"Keresősáv beállításai"</string>
+
+    <string name="actionbarcolortitle">"Keresősáv színe"</string>
+	<string name="actionbarcolorsummary">"Állítsa be a keresősáv színét"</string>
+	<string name="actionbar_item_color_title">"Keresősáv elemeinek a színe"</string>
+	<string name="actionbar_item_color_summary">"Állítsa be a keresősáv elemeinek a színét"</string>
+
+    <!-- 3-12-22 -->
+
+    <!-- 9-04-22 -->
+
+    <!--11-02-22 -->
+
+    <!--03-14-23 -->
+
+	<string name="adblock_hosts_file_loaded">A reklámblokkoló host fájl frissítve!</string>
+	<string name="adblock_hosts_file_failed_to_load">Hiba a reklámblokkoló hostok betöltésekor</string>
+	<string name="toggle_adblock">Reklámblokkolás ki-/bekapcsolása</string>
+	<string name="adblock_settings">Reklámblokkolás beállításai</string>
+	<string name="update_hosts">Reklámblokkoló hostok frissítése</string>
+	<string name="update_hosts_summary">Legújabb reklámblokkoló host fájl beszerzése</string>
+	<string name="auto_update_hosts">Reklámblokkoló host fájl automatikus frissítése</string>
+	<string name="enable_ad_blocking">Reklámblokkolás aktiválása</string>
+	<string name="auto_update_hosts_summary">Host fájl frissítése 24 óránként</string>
+	<string name="hosts_attribution">A reklámblokkoló host fájlt az AdAway biztosítja (github.com/AdAway/)</string>
+
+	<string name="enable_tabs_summary">Váltás a lapok között gyorsan a képernyő aljáról</string>
+	<string name="use_quick_tabs">Gyors lapok használata</string>
+
+</resources>
