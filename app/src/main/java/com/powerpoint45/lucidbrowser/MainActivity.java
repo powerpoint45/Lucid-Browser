@@ -468,7 +468,7 @@ public class MainActivity extends AppCompatActivity {
 		} else if (viewId == R.id.browser_share) {
 			Intent sharingIntent = new Intent(Intent.ACTION_SEND);
 			sharingIntent.setType("text/plain");
-			sharingIntent.putExtra(Intent.EXTRA_SUBJECT, "Link");
+			sharingIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_link_subject));
 			sharingIntent.putExtra(Intent.EXTRA_TEXT, WV.getUrl());
 			startActivity(Intent.createChooser(sharingIntent, getResources().getString(R.string.share)));
 		} else if (viewId == R.id.browser_back) {
@@ -1387,7 +1387,7 @@ public class MainActivity extends AppCompatActivity {
 		if (wv == null) return;
 		PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
 		if (pm == null) return;
-		String jobName = wv.getTitle() != null ? wv.getTitle() : "Web Page";
+		String jobName = wv.getTitle() != null ? wv.getTitle() : getString(R.string.print_job_default_name);
 		pm.print(jobName, wv.createPrintDocumentAdapter(jobName), new PrintAttributes.Builder().build());
 	}
 
@@ -1696,7 +1696,7 @@ public class MainActivity extends AppCompatActivity {
 			dismissDialog();
 			String url = ((LinearLayout) v.getParent()).getTag().toString();
 			ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-			ClipData clip = ClipData.newPlainText("URL", url);
+			ClipData clip = ClipData.newPlainText(getString(R.string.clipboard_url_label), url);
 			assert clipboard != null;
 			clipboard.setPrimaryClip(clip);
 		}
@@ -2112,7 +2112,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-	private void notifyTabsChanged() {
+	protected void notifyTabsChanged() {
 		browserListView.post(() -> browserListViewAdapter.notifyDataSetChanged());
 		SetupLayouts.updateSidebarTabCount(this);
 	}
@@ -2426,7 +2426,7 @@ public class MainActivity extends AppCompatActivity {
 			title = wv.getUrl();
 		}
 		if (title == null || title.isEmpty()) {
-			title = "New Tab";
+			title = getString(R.string.new_tab_title);
 		}
 
 		String url = wv.getUrl();
@@ -2522,7 +2522,7 @@ public class MainActivity extends AppCompatActivity {
 		for (int i = 0; i < tabsChipGroup.getChildCount(); i++) {
 			Chip chip = (Chip) tabsChipGroup.getChildAt(i);
 			chip.setTag(i);
-			chip.setText("Tab " + (i + 1));
+			chip.setText(getString(R.string.tab_chip_label, i + 1));
 		}
 	}
 
@@ -2770,7 +2770,7 @@ public class MainActivity extends AppCompatActivity {
 					String entry = consoleLog.get(idx);
 					ClipboardManager cb = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
 					if (cb != null) {
-						cb.setPrimaryClip(ClipData.newPlainText("Console", entry));
+						cb.setPrimaryClip(ClipData.newPlainText(getString(R.string.error_console), entry));
 					}
 					Toast.makeText(MainActivity.this, getString(R.string.js_console_copied), Toast.LENGTH_SHORT).show();
 				}
@@ -2884,7 +2884,7 @@ public class MainActivity extends AppCompatActivity {
 				}
 				ClipboardManager cb = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
 				if (cb != null) {
-					cb.setPrimaryClip(ClipData.newPlainText("Console", all.toString()));
+					cb.setPrimaryClip(ClipData.newPlainText(getString(R.string.error_console), all.toString()));
 				}
 				Toast.makeText(MainActivity.this,
 					getString(R.string.js_console_copied_all, consoleLog.size()),

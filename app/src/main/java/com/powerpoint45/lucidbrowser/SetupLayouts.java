@@ -634,7 +634,7 @@ public class SetupLayouts extends MainActivity {
 		TextView tv = sidebarHeader.findViewById(R.id.sidebar_tab_count);
 		if (tv == null) return;
 		int n = activity.webWindows != null ? activity.webWindows.size() : 0;
-		tv.setText(n + (n == 1 ? " Tab" : " Tabs"));
+		tv.setText(activity.getString(n == 1 ? R.string.sidebar_tab_count_one : R.string.sidebar_tab_count_other, n));
 	}
 	
 	
@@ -807,6 +807,8 @@ public class SetupLayouts extends MainActivity {
 											.addView(activity.webWindows.get(activity.webWindows.size() - 1));
 									((EditText) activity.barHolder.findViewById(R.id.browser_searchbar)).setText(intent.getDataString());
 									activity.browserListViewAdapter.notifyDataSetChanged();
+									activity.refreshTabs();
+									activity.notifyTabsChanged();
 									Log.d("LB", "onCreate ACTION_VIEW");
 								}
 
@@ -1000,7 +1002,7 @@ public class SetupLayouts extends MainActivity {
 			java.security.cert.X509Certificate x509 = getX509Certificate(cert);
 			StringBuilder msg = new StringBuilder();
 			if (x509 != null) {
-				msg.append("Version\n").append("V").append(x509.getVersion()).append("\n\n");
+				msg.append(activity.getString(R.string.cert_version)).append("\nV").append(x509.getVersion()).append("\n\n");
 				String serial = x509.getSerialNumber().toString(16).toUpperCase();
 				if (serial.length() % 2 != 0) serial = "0" + serial;
 				StringBuilder serialFmt = new StringBuilder();
@@ -1008,8 +1010,8 @@ public class SetupLayouts extends MainActivity {
 					if (i > 0 && i % 2 == 0) serialFmt.append(':');
 					serialFmt.append(serial.charAt(i));
 				}
-				msg.append("Serial number\n").append(serialFmt).append("\n\n");
-				msg.append("Subject\n").append(x509.getSubjectDN().getName()).append("\n\n");
+				msg.append(activity.getString(R.string.cert_serial_number)).append("\n").append(serialFmt).append("\n\n");
+				msg.append(activity.getString(R.string.cert_subject)).append("\n").append(x509.getSubjectDN().getName()).append("\n\n");
 				try {
 					java.util.Collection<java.util.List<?>> sans = x509.getSubjectAlternativeNames();
 					if (sans != null && !sans.isEmpty()) {
@@ -1017,23 +1019,23 @@ public class SetupLayouts extends MainActivity {
 						for (java.util.List<?> san : sans) {
 							Integer type = (Integer) san.get(0);
 							String val = san.get(1).toString();
-							if (type == 2) sanStr.append("DNS: ").append(val).append("\n");
-							else if (type == 7) sanStr.append("IP: ").append(val).append("\n");
+							if (type == 2) sanStr.append(activity.getString(R.string.cert_san_dns, val)).append("\n");
+							else if (type == 7) sanStr.append(activity.getString(R.string.cert_san_ip, val)).append("\n");
 							else sanStr.append(val).append("\n");
 						}
-						msg.append("Subject Alternative Names\n").append(sanStr).append("\n");
+						msg.append(activity.getString(R.string.cert_san)).append("\n").append(sanStr).append("\n");
 					}
 				} catch (Exception ignored) {}
-				msg.append("Issuer\n").append(x509.getIssuerDN().getName()).append("\n\n");
-				msg.append("Valid from\n").append(x509.getNotBefore()).append("\n\n");
-				msg.append("Valid to\n").append(x509.getNotAfter()).append("\n\n");
-				msg.append("Signature algorithm\n").append(x509.getSigAlgName()).append("\n\n");
+				msg.append(activity.getString(R.string.cert_issuer)).append("\n").append(x509.getIssuerDN().getName()).append("\n\n");
+				msg.append(activity.getString(R.string.cert_valid_from)).append("\n").append(x509.getNotBefore()).append("\n\n");
+				msg.append(activity.getString(R.string.cert_valid_to)).append("\n").append(x509.getNotAfter()).append("\n\n");
+				msg.append(activity.getString(R.string.cert_signature_algorithm)).append("\n").append(x509.getSigAlgName()).append("\n\n");
 				java.security.PublicKey pk = x509.getPublicKey();
-				msg.append("Public key algorithm\n").append(pk.getAlgorithm()).append("\n\n");
+				msg.append(activity.getString(R.string.cert_public_key_algorithm)).append("\n").append(pk.getAlgorithm()).append("\n\n");
 				if (pk instanceof java.security.interfaces.RSAPublicKey) {
 					java.security.interfaces.RSAPublicKey rsa = (java.security.interfaces.RSAPublicKey) pk;
-					msg.append("Key size\n").append(rsa.getModulus().bitLength()).append("-bit\n\n");
-					msg.append("Public exponent\n").append(rsa.getPublicExponent()).append("\n\n");
+					msg.append(activity.getString(R.string.cert_key_size)).append("\n").append(rsa.getModulus().bitLength()).append("-bit\n\n");
+					msg.append(activity.getString(R.string.cert_public_exponent)).append("\n").append(rsa.getPublicExponent()).append("\n\n");
 					String mod = rsa.getModulus().toString(16).toUpperCase();
 					if (mod.length() % 2 != 0) mod = "0" + mod;
 					StringBuilder modFmt = new StringBuilder();
@@ -1041,62 +1043,62 @@ public class SetupLayouts extends MainActivity {
 						if (i > 0 && i % 2 == 0) modFmt.append(i % 32 == 0 ? '\n' : ':');
 						modFmt.append(mod.charAt(i));
 					}
-					msg.append("Modulus\n").append(modFmt).append("\n\n");
+					msg.append(activity.getString(R.string.cert_modulus)).append("\n").append(modFmt).append("\n\n");
 				} else if (pk instanceof java.security.interfaces.ECPublicKey) {
 					java.security.interfaces.ECPublicKey ec = (java.security.interfaces.ECPublicKey) pk;
-					msg.append("Key size\n").append(ec.getParams().getCurve().getField().getFieldSize()).append("-bit\n\n");
+					msg.append(activity.getString(R.string.cert_key_size)).append("\n").append(ec.getParams().getCurve().getField().getFieldSize()).append("-bit\n\n");
 					java.security.spec.ECPoint w = ec.getW();
-					msg.append("Public point X\n").append(w.getAffineX().toString(16).toUpperCase()).append("\n\n");
-					msg.append("Public point Y\n").append(w.getAffineY().toString(16).toUpperCase()).append("\n\n");
+					msg.append(activity.getString(R.string.cert_public_point_x)).append("\n").append(w.getAffineX().toString(16).toUpperCase()).append("\n\n");
+					msg.append(activity.getString(R.string.cert_public_point_y)).append("\n").append(w.getAffineY().toString(16).toUpperCase()).append("\n\n");
 				} else {
 					String b64 = android.util.Base64.encodeToString(pk.getEncoded(), android.util.Base64.DEFAULT);
-					msg.append("Public key (Base64)\n").append(b64).append("\n");
+					msg.append(activity.getString(R.string.cert_public_key_base64)).append("\n").append(b64).append("\n");
 				}
 				boolean[] ku = x509.getKeyUsage();
 				if (ku != null) {
-					String[] kuNames = {"Digital Signature","Non Repudiation","Key Encipherment",
-							"Data Encipherment","Key Agreement","Key Cert Sign","CRL Sign",
-							"Encipher Only","Decipher Only"};
+					String[] kuNames = {activity.getString(R.string.cert_ku_digital_signature),activity.getString(R.string.cert_ku_non_repudiation),activity.getString(R.string.cert_ku_key_encipherment),
+							activity.getString(R.string.cert_ku_data_encipherment),activity.getString(R.string.cert_ku_key_agreement),activity.getString(R.string.cert_ku_key_cert_sign),activity.getString(R.string.cert_ku_crl_sign),
+							activity.getString(R.string.cert_ku_encipher_only),activity.getString(R.string.cert_ku_decipher_only)};
 					StringBuilder kuStr = new StringBuilder();
 					for (int i = 0; i < ku.length && i < kuNames.length; i++)
 						if (ku[i]) { if (kuStr.length() > 0) kuStr.append(", "); kuStr.append(kuNames[i]); }
 					if (kuStr.length() > 0)
-						msg.append("Key usage\n").append(kuStr).append("\n\n");
+						msg.append(activity.getString(R.string.cert_key_usage)).append("\n").append(kuStr).append("\n\n");
 				}
 				try {
 					java.util.List<String> ekus = x509.getExtendedKeyUsage();
 					if (ekus != null && !ekus.isEmpty()) {
 						java.util.Map<String,String> oidNames = new java.util.HashMap<>();
-						oidNames.put("1.3.6.1.5.5.7.3.1","TLS Web Server Authentication");
-						oidNames.put("1.3.6.1.5.5.7.3.2","TLS Web Client Authentication");
-						oidNames.put("1.3.6.1.5.5.7.3.3","Code Signing");
-						oidNames.put("1.3.6.1.5.5.7.3.4","Email Protection");
+						oidNames.put("1.3.6.1.5.5.7.3.1",activity.getString(R.string.cert_eku_server_auth));
+						oidNames.put("1.3.6.1.5.5.7.3.2",activity.getString(R.string.cert_eku_client_auth));
+						oidNames.put("1.3.6.1.5.5.7.3.3",activity.getString(R.string.cert_eku_code_signing));
+						oidNames.put("1.3.6.1.5.5.7.3.4",activity.getString(R.string.cert_eku_email_protection));
 						StringBuilder ekuStr = new StringBuilder();
 						for (String oid : ekus) {
 							if (ekuStr.length() > 0) ekuStr.append("\n");
 							ekuStr.append(oidNames.containsKey(oid) ? oidNames.get(oid) : oid);
 						}
-						msg.append("Extended key usage\n").append(ekuStr).append("\n\n");
+						msg.append(activity.getString(R.string.cert_extended_key_usage)).append("\n").append(ekuStr).append("\n\n");
 					}
 				} catch (Exception ignored) {}
 				int bc = x509.getBasicConstraints();
-				msg.append("CA certificate\n").append(bc >= 0 ? "Yes" : "No").append("\n\n");
+				msg.append(activity.getString(R.string.cert_ca)).append("\n").append(bc >= 0 ? activity.getString(R.string.cert_yes) : activity.getString(R.string.cert_no)).append("\n\n");
 				try {
 					byte[] der = x509.getEncoded();
 					java.security.MessageDigest sha1 = java.security.MessageDigest.getInstance("SHA-1");
 					java.security.MessageDigest sha256 = java.security.MessageDigest.getInstance("SHA-256");
-					msg.append("SHA-1 fingerprint\n").append(hexColons(sha1.digest(der))).append("\n\n");
-					msg.append("SHA-256 fingerprint\n").append(hexColons(sha256.digest(der)));
+					msg.append(activity.getString(R.string.cert_sha1_fingerprint)).append("\n").append(hexColons(sha1.digest(der))).append("\n\n");
+					msg.append(activity.getString(R.string.cert_sha256_fingerprint)).append("\n").append(hexColons(sha256.digest(der)));
 				} catch (Exception ignored) {}
 			} else {
 				SslCertificate.DName issuedTo = cert.getIssuedTo();
 				SslCertificate.DName issuedBy = cert.getIssuedBy();
-				msg.append("Subject\nCN=").append(issuedTo.getCName());
+				msg.append(activity.getString(R.string.cert_subject)).append("\nCN=").append(issuedTo.getCName());
 				if (!issuedTo.getOName().isEmpty()) msg.append(", O=").append(issuedTo.getOName());
-				msg.append("\n\nIssuer\nCN=").append(issuedBy.getCName());
+				msg.append("\n\n").append(activity.getString(R.string.cert_issuer)).append("\nCN=").append(issuedBy.getCName());
 				if (!issuedBy.getOName().isEmpty()) msg.append(", O=").append(issuedBy.getOName());
-				msg.append("\n\nValid from\n").append(cert.getValidNotBefore());
-				msg.append("\n\nValid to\n").append(cert.getValidNotAfter());
+				msg.append("\n\n").append(activity.getString(R.string.cert_valid_from)).append("\n").append(cert.getValidNotBefore());
+				msg.append("\n\n").append(activity.getString(R.string.cert_valid_to)).append("\n").append(cert.getValidNotAfter());
 			}
 			builder.setTitle(activity.getString(R.string.security_secure));
 			builder.setMessage(msg.toString());
@@ -1115,8 +1117,8 @@ public class SetupLayouts extends MainActivity {
 		if (url == null || url.isEmpty()) url = wv != null ? wv.lastValidUrl : null;
 		if (url == null || url.isEmpty()) {
 			MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
-			builder.setTitle("Cookies");
-			builder.setMessage("No page loaded.");
+			builder.setTitle(R.string.security_icon_cookies);
+			builder.setMessage(R.string.cookies_no_page_loaded);
 			builder.setPositiveButton(android.R.string.ok, null);
 			builder.show();
 			return;
@@ -1126,7 +1128,7 @@ public class SetupLayouts extends MainActivity {
 		final String host = Tools.extractHost(url);
 		final CookieManager cm = CookieManager.getInstance();
 		MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
-		builder.setTitle("Cookies");
+		builder.setTitle(R.string.security_icon_cookies);
 
 		LinearLayout container = new LinearLayout(activity);
 		container.setOrientation(LinearLayout.VERTICAL);
@@ -1134,7 +1136,7 @@ public class SetupLayouts extends MainActivity {
 
 		// Show loading state
 		TextView loadingTv = new TextView(activity);
-		loadingTv.setText("Loading cookies\u2026");
+		loadingTv.setText(R.string.cookies_loading);
 		loadingTv.setPadding(0, 24, 0, 24);
 		loadingTv.setGravity(android.view.Gravity.CENTER);
 		container.addView(loadingTv);
@@ -1193,7 +1195,7 @@ public class SetupLayouts extends MainActivity {
 
 		if (!cookieMap.isEmpty()) {
 			TextView hostHeader = new TextView(activity);
-			hostHeader.setText("Cookies for " + host);
+			hostHeader.setText(activity.getString(R.string.cookies_for_host, host));
 			hostHeader.setTypeface(null, Typeface.BOLD);
 			hostHeader.setTextSize(16f);
 			hostHeader.setTextColor(Color.BLACK);
@@ -1226,7 +1228,7 @@ public class SetupLayouts extends MainActivity {
 				String value = entry.getValue() != null ? entry.getValue() : "";
 				TextView valueTv = new TextView(activity);
 				if (value.length() > 80) value = value.substring(0, 77) + "...";
-				valueTv.setText("Value: " + value);
+				valueTv.setText(activity.getString(R.string.cookie_value, value));
 				valueTv.setTextColor(Color.GRAY);
 				valueTv.setTextSize(12f);
 
@@ -1259,7 +1261,7 @@ public class SetupLayouts extends MainActivity {
 			btnRow.setPadding(0, 16, 0, 0);
 
 			android.widget.Button clearSelected = new android.widget.Button(activity);
-			clearSelected.setText("Clear Selected");
+			clearSelected.setText(R.string.cookies_clear_selected);
 			clearSelected.setMinWidth(0);
 			clearSelected.setOnClickListener(v -> {
 				for (int i = 0; i < list.getChildCount(); i++) {
@@ -1283,7 +1285,7 @@ public class SetupLayouts extends MainActivity {
 			btnRow.addView(clearSelected, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
 			android.widget.Button clearAll = new android.widget.Button(activity);
-			clearAll.setText("Clear All");
+			clearAll.setText(R.string.site_settings_list_clear_all);
 			clearAll.setMinWidth(0);
 			clearAll.setPadding(16, 0, 0, 0);
 			clearAll.setOnClickListener(v -> {
@@ -1300,7 +1302,7 @@ public class SetupLayouts extends MainActivity {
 			container.addView(btnRow);
 		} else {
 			TextView empty = new TextView(activity);
-			empty.setText("No cookies for this site.");
+			empty.setText(R.string.cookies_empty);
 			empty.setPadding(0, 24, 0, 24);
 			empty.setGravity(android.view.Gravity.CENTER);
 			container.addView(empty);

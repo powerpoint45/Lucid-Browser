@@ -22,7 +22,7 @@
             android:src="@drawable/ic_nav_back"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:tint="@color/text_primary"
-            android:contentDescription="Back"
+            android:contentDescription="@string/pwa_back"
             android:padding="12dp" />
 
         <TextView
@@ -47,7 +47,7 @@
             android:src="@drawable/ic_sidebar_exit"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:tint="@color/text_secondary"
-            android:contentDescription="Open in Lucid Browser"
+            android:contentDescription="@string/pwa_open_in_browser"
             android:padding="12dp" />
 
     </RelativeLayout>

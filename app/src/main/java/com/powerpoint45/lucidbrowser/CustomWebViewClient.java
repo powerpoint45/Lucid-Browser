@@ -74,7 +74,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
         // Play Store / market (must check before generic https)
         if (url.startsWith("market://") || url.startsWith("https://play.google.com/store/")) {
             view.stopLoading();
-            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, "Play Store");
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, view.getContext().getString(R.string.external_app_play_store));
             return true;
         }
 
@@ -89,19 +89,19 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
         if (url.startsWith("https://maps.google.") || url.startsWith("intent://maps.google.")) {
             String mapsUrl = url.replace("intent://", "https://");
             if (mapsUrl.contains("#Intent;")) mapsUrl = mapsUrl.substring(0, mapsUrl.indexOf("#Intent;"));
-            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(mapsUrl)), mapsUrl, "Maps");
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(mapsUrl)), mapsUrl, view.getContext().getString(R.string.external_app_maps));
             return true;
         }
 
         // Email
         if (url.startsWith("mailto:")) {
-            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, "email app");
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, view.getContext().getString(R.string.external_app_email));
             return true;
         }
 
         // Phone
         if (url.startsWith("tel:")) {
-            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, "phone dialer");
+            showIntentDialog(view, url, new Intent(Intent.ACTION_VIEW, Uri.parse(url)), null, view.getContext().getString(R.string.external_app_phone));
             return true;
         }
 
@@ -110,7 +110,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
             Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
             String fallback = intent.getStringExtra("browser_fallback_url");
             MainActivity act = activityRef.get();
-            String appName = "an external app";
+            String appName = view.getContext().getString(R.string.external_app_unknown);
             if (act != null) {
                 ResolveInfo info = act.getPackageManager().resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
                 if (info != null) {
@@ -526,7 +526,7 @@ public class CustomWebViewClient extends WebViewClient implements DownloadListen
             }
 
             if (!isSSLSnackShowing()) {
-                String title = "SSL Error detected";
+                String title = act.getString(R.string.ssl_error_detected);
                 String msg = "";
                 String url = "";
 

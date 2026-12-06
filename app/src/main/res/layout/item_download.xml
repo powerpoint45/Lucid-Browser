@@ -64,7 +64,7 @@
         android:src="@drawable/ic_sidebar_download"
         android:padding="10dp"
         app:tint="@color/accent_primary"
-        android:contentDescription="Open file"/>
+        android:contentDescription="@string/download_open_file"/>
 
     <ImageButton
         android:id="@+id/dl_item_delete"
@@ -74,6 +74,6 @@
         android:src="@drawable/ic_delete"
         android:padding="10dp"
         app:tint="?android:attr/textColorSecondary"
-        android:contentDescription="Delete"/>
+        android:contentDescription="@string/download_delete"/>
 
 </LinearLayout>

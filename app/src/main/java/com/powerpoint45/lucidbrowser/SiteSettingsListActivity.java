@@ -122,21 +122,21 @@ public class SiteSettingsListActivity extends AppCompatActivity {
             List<String> overrides = new ArrayList<>();
 
             if (settings.isOverridden(settings.blockCookies))
-                overrides.add("block cookies");
+                overrides.add(getString(R.string.site_override_block_cookies));
             if (settings.isOverridden(settings.blockImages))
-                overrides.add("block images");
+                overrides.add(getString(R.string.site_override_block_images));
             if (settings.isOverridden(settings.blockJavaScript))
-                overrides.add("block JS");
+                overrides.add(getString(R.string.site_override_block_js));
             if (settings.isOverridden(settings.desktopMode))
-                overrides.add("desktop mode");
+                overrides.add(getString(R.string.site_override_desktop_mode));
             if (settings.isOverridden(settings.adBlockOverride))
-                overrides.add("ad block");
+                overrides.add(getString(R.string.site_override_ad_block));
             if (settings.isOverridden(settings.trackerBlockOverride))
-                overrides.add("tracker block");
+                overrides.add(getString(R.string.site_override_tracker_block));
             if (settings.isOverridden(settings.readerMode))
-                overrides.add("reader mode");
+                overrides.add(getString(R.string.site_override_reader_mode));
             if (settings.isOverridden(settings.darkModeOverride))
-                overrides.add("dark mode");
+                overrides.add(getString(R.string.site_override_dark_mode));
 
             holder.overridesText.setText(String.join(", ", overrides));
             holder.deleteBtn.setColorFilter(Properties.appProp.primaryIntColor, PorterDuff.Mode.SRC_IN);

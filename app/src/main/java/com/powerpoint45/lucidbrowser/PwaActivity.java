@@ -115,13 +115,13 @@ public class PwaActivity extends AppCompatActivity {
 
         if (url.startsWith("mailto:")) {
             intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            appDescription = "email app";
+            appDescription = getString(R.string.external_app_email);
         } else if (url.startsWith("tel:")) {
             intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            appDescription = "phone dialer";
+            appDescription = getString(R.string.external_app_phone);
         } else if (url.startsWith("market://")) {
             intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            appDescription = "Play Store";
+            appDescription = getString(R.string.external_app_play_store);
         } else {
             try {
                 intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);

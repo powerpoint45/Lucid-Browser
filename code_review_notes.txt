@@ -1,0 +1,67 @@
+CODE REVIEW NOTES
+=================
+Review date: 2026-12-06
+Branch: master
+Base commit: 7a1fe969 (Show all themes in sidebar and settings, grey out premium ones)
+Scope: uncommitted working-tree changes (6 Java files, AndroidManifest.xml, XML resources)
+Build system: Gradle (Android), verified with JDK 17 (JAVA_HOME=/usr/lib/jvm/java-17-openjdk)
+
+--- CRITICAL ---
+
+1. Compile error: private method access across classes
+   File: app/src/main/java/com/powerpoint45/lucidbrowser/SetupLayouts.java:811
+   Issue: `activity.notifyTabsChanged()` fails to compile because notifyTabsChanged()
+   is declared `private` in MainActivity (MainActivity.java:2115) and SetupLayouts is
+   a separate top-level class (private members are not accessible from subclass code).
+   Severity: CRITICAL (build blocker)
+   Fix applied: changed modifier to `protected` in MainActivity.java:2115.
+   Verified: ./gradlew compileDebugJavaWithJavac -> BUILD SUCCESSFUL.
+
+--- MEDIUM ---
+
+2. PwaActivity exported="false" may break pinned PWA shortcuts
+   File: app/src/main/AndroidManifest.xml (PwaActivity declaration)
+   Issue: The change removes the http/https VIEW intent-filter (good — previously any
+   app or webpage could launch PwaActivity with an arbitrary URL) and sets
+   exported="false". In-app explicit launches (MainActivity.java:1331) are unaffected,
+   but pinned standalone PWA shortcuts (MainActivity.createPinShortcut ->
+   ShortcutManagerCompat.requestPinShortcut) and the legacy INSTALL_SHORTCUT fallback
+   launch PwaActivity from the launcher process (different UID), which may be denied
+   for a non-exported activity depending on Android version.
+   Severity: MEDIUM (potential regression, needs on-device verification)
+   Suggested action: test a pinned standalone PWA shortcut on a real device. If it
+   fails, declare `android:exported="true"` WITHOUT any intent-filter (still safe —
+   no implicit http/https filter, only explicit same-package-style intents).
+
+3. Missing locale translations for console-copy toasts
+   File: app/src/main/res/values/strings.xml:332-333 (js_console_copied,
+   js_console_copied_all)
+   Issue: keys existed only in the base locale; toasts at MainActivity.java:2775 and
+   :2890 showed English text in all 16 locales.
+   Severity: MEDIUM
+   Fix applied: added translations to all 16 locale folders. Verified 16/16.
+
+--- LOW ---
+
+4. IDE file staged for commit
+   File: .idea/LucidBrowser2Classic.iml (staged via git add)
+   Issue: IDE artifact staged alongside source changes.
+   Suggested action: `git restore --staged .idea/LucidBrowser2Classic.iml` (and
+   consider adding .idea/ to .gitignore).
+
+--- Verified clean ---
+
+- No secrets in diff (only public X.509 OIDs 1.3.6.1.5.5.7.3.x).
+- No hardcoded user-facing strings remain in the diff — all extracted to @string/
+  resources; every referenced key exists in base values + all 16 locales.
+- CustomWebViewClient.java:529 `act.getString(R.string.ssl_error_detected)` — `act`
+  is null-checked at lines 521-525 before use. No NPE.
+- SiteSettingsListActivity getString() calls run in onBindViewHolder (UI thread). Safe.
+- No debug flags enabled, no new logging in hot paths
+  (Log.d("LB", "onCreate ACTION_VIEW") at SetupLayouts.java:813 is pre-existing).
+- All values*/strings.xml files XML-well-formed.
+
+--- Summary ---
+CRITICAL: 1 (fixed)
+MEDIUM:   2 (1 fixed, 1 flagged for on-device testing)
+LOW:      1

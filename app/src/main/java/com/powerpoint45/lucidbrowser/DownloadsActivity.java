@@ -5,20 +5,28 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.app.DownloadManager;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.ColorUtils;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -48,18 +56,46 @@ public class DownloadsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_downloads);
 
+        int toolbarBg = Properties.appProp.actionBarColor;
+        int textColor = Properties.appProp.primaryIntColor;
+
+        findViewById(R.id.dl_status_pad).setBackgroundColor(toolbarBg);
+
         Toolbar toolbar = findViewById(R.id.dl_toolbar);
+        toolbar.setBackgroundColor(toolbarBg);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            getWindow().setStatusBarColor(toolbarBg);
+        }
+        WindowInsetsControllerCompat insets =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        insets.setAppearanceLightStatusBars(isLightColor(toolbarBg));
+
+        toolbar.setTitleTextColor(textColor);
         setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle(R.string.downloads);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setTitle(R.string.downloads);
+        }
+        if (toolbar.getNavigationIcon() != null)
+            toolbar.getNavigationIcon().setColorFilter(textColor, PorterDuff.Mode.SRC_IN);
+        if (toolbar.getOverflowIcon() != null)
+            toolbar.getOverflowIcon().setColorFilter(textColor, PorterDuff.Mode.SRC_IN);
 
         emptyView = findViewById(R.id.dl_empty);
+        emptyView.setTextColor(ColorUtils.setAlphaComponent(textColor, 153));
         recyclerView = findViewById(R.id.dl_rv);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new DownloadsAdapter();
         recyclerView.setAdapter(adapter);
 
         loadDownloads();
+    }
+
+    private static boolean isLightColor(int color) {
+        double luminance = 0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color);
+        return luminance > 140;
     }
 
     private void loadDownloads() {
@@ -152,9 +188,16 @@ public class DownloadsActivity extends AppCompatActivity {
         @Override
         public void onBindViewHolder(@NonNull VH h, int position) {
             DownloadItem item = items.get(position);
+            int textColor = Properties.appProp.primaryIntColor;
             h.name.setText(item.fileName);
+            h.name.setTextColor(textColor);
             h.url.setText(extractDomain(item.url));
+            h.url.setTextColor(ColorUtils.setAlphaComponent(textColor, 140));
             h.time.setText(item.time);
+            h.time.setTextColor(ColorUtils.setAlphaComponent(textColor, 100));
+            h.icon.setColorFilter(textColor, PorterDuff.Mode.SRC_IN);
+            h.open.setColorFilter(textColor, PorterDuff.Mode.SRC_IN);
+            h.delete.setColorFilter(ColorUtils.setAlphaComponent(textColor, 140), PorterDuff.Mode.SRC_IN);
             h.open.setOnClickListener(v -> openFile(item));
             h.delete.setOnClickListener(v -> deleteItem(item, h.getAdapterPosition()));
         }
@@ -164,12 +207,14 @@ public class DownloadsActivity extends AppCompatActivity {
 
         class VH extends RecyclerView.ViewHolder {
             TextView name, url, time;
+            ImageView icon;
             ImageButton open, delete;
             VH(View v) {
                 super(v);
                 name   = v.findViewById(R.id.dl_item_name);
                 url    = v.findViewById(R.id.dl_item_url);
                 time   = v.findViewById(R.id.dl_item_time);
+                icon   = v.findViewById(R.id.dl_item_icon);
                 open   = v.findViewById(R.id.dl_item_open);
                 delete = v.findViewById(R.id.dl_item_delete);
             }
