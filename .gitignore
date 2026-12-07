@@ -5,3 +5,6 @@ build/
 local.properties
 .idea/
 *.apk
+
+.opencode/
+/app/release/
