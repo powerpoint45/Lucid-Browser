@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucid Browser 2 Classic - Documentation</title>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #111827; --muted: #6b7280;
+      --border: #e5e7eb; --accent: #2563eb;
+    }
+    [data-theme="dark"] {
+      --bg: #111827; --fg: #f3f4f6; --muted: #9ca3af;
+      --border: #1f2937; --accent: #60a5fa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--fg); padding: 2rem; max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--muted); margin-bottom: 2rem; }
+    .meta { color: var(--muted); font-size: 0.875rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .section { margin-bottom: 2rem; }
+    .section h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+    .section p { color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .theme-toggle { position: fixed; top: 1rem; right: 1rem; padding: 0.5rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--bg); color: var(--fg); cursor: pointer; }
+    .back-link { display: inline-block; margin-top: 2rem; padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 0.5rem; color: var(--muted); }
+  </style>
+  <script>
+    (function() {
+      const saved = localStorage.getItem('pm-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      else if (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.setAttribute('data-theme', 'dark');
+      window.toggleTheme = function() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('pm-theme', next); } catch(e) {}
+      };
+    })();
+  </script>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌐</button>
+
+  <h1>Lucid Browser 2 Classic</h1>
+  <p class="subtitle">Classic browser for Android</p>
+  <p class="meta">Generated December 20, 2026 07:41 </p>
+
+  <div class="section">
+    <h2>Project Overview</h2>
+    <p>Classic browser for Android. This documentation page provides an index to project resources and files.</p>
+  </div>
+
+  <div class="section">
+    <h2>Links</h2>
+    <ul>
+      <li><a href="../../../../projects-manager-site/apps.html" target="_blank">View in Apps Catalog</a></li>
+    </ul>
+  </div>
+
+  <a class="back-link" href="../../../../projects-manager-site/apps.html">← Back to Catalog</a>
+</body>
+</html>
